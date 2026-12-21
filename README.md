@@ -1,0 +1,87 @@
+# Equipment3D
+
+Interactive 3D teaching models of chemical process equipment. Every viewer is one HTML file that works offline. Open it from a USB stick, a shared drive, a slide deck or a web page.
+
+โมเดล 3 มิติเชิงสอนของอุปกรณ์ในกระบวนการเคมี แต่ละตัวเป็นไฟล์ HTML ไฟล์เดียว เปิดออฟไลน์ได้ มีการ์ดชิ้นส่วน ภาพแยกชิ้น ภาพตัด เส้นทางการไหล ขั้นตอนถอดตามงานจริงพร้อม LOTO แผงคำนวณสดที่ตรวจกับตัวอย่างในตำรา อาการเสีย และ quiz ใช้ได้ทั้งภาษาไทยและอังกฤษ
+
+| Viewer | Anchor worked example | Book check |
+|---|---|---|
+| `pump.html`: centrifugal pump, API 610 OH1 | Towler & Sinnott (2022) Ex 20.6–20.8; API 610; ASME B73.1M | 9 / 13 pass |
+| `hx-aes.html`: shell & tube heat exchanger, TEMA AES | Towler & Sinnott (2022) Ex 19.3; TEMA (2019) | 13 / 17 pass |
+| `tray-column.html`: sieve-tray distillation column | Towler & Sinnott (2022) Ex 17.6; Kister (1990) | 23 / 34 pass |
+
+Each viewer has a **Book check** tab. It compares the live calculation with the textbook answer: 0.5 % tolerance for formula values, 2 % for chart readings. Every point that fails is shown as FAIL with the reason. Several are errors or inconsistencies in the book itself. Nothing was tuned to pass.
+
+Every model is a **teaching composite**. Sizes come from the worked example, and parts and procedures come from the cited textbooks and standards. It is not a vendor design. Dimensions that are only visual are labelled as such on the part cards. Always follow the site's own procedures for real work.
+
+## Use
+
+- **Open a viewer**: double-click `dist/index.html` (the catalogue) or any `dist/*.html`. No installation and no internet are needed.
+- **Language**: TH | EN switch in the toolbar, or `?lang=th` / `?lang=en`.
+- **URL parameters**:
+  - `?embed=1`: compact toolbar for iframes.
+  - `?start=cut|flow|explode|field|perf|faults|quiz|parts`: open in a given mode.
+  - `&step=N`: start at field step N (with `start=field`).
+- **Web**: the same files are mirrored in `docs/` for GitHub Pages (Settings → Pages → branch `main`, folder `/docs`).
+
+## Embedding in a slide deck
+
+1. Copy the `dist/` folder next to the deck and rename it `equipment3d/`:
+   ```
+   my-lecture/
+     lecture.html
+     equipment3d/   (index.html, pump.html, …, manifest.js, thumbs/, embed/)
+   ```
+2. On a slide, add a placeholder with a still image inside:
+   ```html
+   <div class="eq3d-embed" data-eq="tray-column" data-start="cut" data-lang="th" style="width:100%;aspect-ratio:16/9">
+     <img class="eq3d-still" src="data:image/jpeg;base64,…"></div>
+   ```
+   `python dist/embed/eq3d_embed.py --eq tray-column --folder equipment3d --start cut` prints this placeholder with the thumbnail inlined. Add `--loader` to also print the loader.
+3. Paste the contents of `embed/eq3d-loader.js` once in the deck, inside a `<script>` after the slides. Paste it inline; do not link it from the folder, because then a deck without the folder cannot show its note. The catalogue's "Deck embed code" button gives the placeholder and the loader together. Once a viewer has been clicked, the arrow keys go to it; click outside the viewer to change slides again.
+
+**What the loader does**
+- It reads `equipment3d/manifest.js`. If the folder is missing (for example, the deck was e-mailed on its own), it keeps the still image and adds a short note.
+- It creates the viewer when its slide becomes active (class `active` on the closest `.slide`) and removes it when you leave the slide. A deck with several models therefore never holds more than one 3D view at a time.
+- It works from `file://` and from a web server. `docs/embed-example.html` is a working example.
+
+## Build from source
+
+```
+npm ci                 # three 0.187, esbuild
+node build.mjs all     # dist/*.html, dist/index.html, dist/manifest.*, dist/embed/, dist/LICENSE.txt, docs/
+```
+
+The thumbnails in `dist/thumbs/` are committed images rendered from the viewers (the rendering script needs a headless browser and is not published). Without them the catalogue is built without pictures.
+
+| Path | Contents |
+|---|---|
+| `engine/` | Shared viewer (Three.js): parts, exploded and cutaway views, flow, field mode with LOTO, performance panel, faults, quiz, TH/EN. Also the catalogue builder and the deck loader. |
+| `equipment/<name>/` | Per equipment: `spec.js` (geometry, part cards, field steps, faults, quiz, panel) and `model.js` (calculation and test points). `equipment/*_charts.json` holds the textbook charts, digitized from the vector figures. |
+
+`calculations-equipment3d.xlsx` repeats every worked-example calculation with live formulas. Its `*_Check` sheets show viewer = workbook for every test point.
+
+## Sources
+
+- Towler, G., & Sinnott, R. (2022). *Chemical engineering design* (3rd ed.). Butterworth-Heinemann.
+- Kister, H. Z. (1990). *Distillation operation*. McGraw-Hill.
+- Karassik, I. J., Messina, J. P., Cooper, P., & Heald, C. C. (2008). *Pump handbook* (4th ed.). McGraw-Hill.
+- Girdhar, P., & Moniz, O. (2005). *Practical centrifugal pumps*. Newnes.
+- Menon, E. S. (2005). *Piping calculations manual*. McGraw-Hill.
+- American Petroleum Institute. (2004). *API Std 610* (10th ed.). ASME. (1991). *B73.1M-1991*.
+- ADNOC. *AGES-SP-05-001 Centrifugal pumps specification*, Rev. 1.
+- Tubular Exchanger Manufacturers Association. (2019). *TEMA Standards* (10th ed.).
+- OSHA. 29 CFR 1910.146 and 1910.147.
+
+Each part card, field step and fault gives the page it rests on.
+
+## Licence
+
+- **Code**: MIT. This covers `engine/` (including the deck loader in `engine/embed/`), `build.mjs`, `equipment/*/model.js` and `equipment/*/entry.js`.
+- **Content**: CC BY-NC 4.0. This covers the teaching text, the model specifications in `equipment/*/spec.js`, the chart data in `equipment/*.json`, the thumbnails, the workbook and this README.
+- **Built viewers** (`dist/*.html`, `docs/*.html`) combine both. Distribute them under CC BY-NC 4.0; the code inside stays MIT from its source files.
+- **Three.js** is MIT (© 2010–2026 three.js authors).
+
+See `LICENSE`.
+
+© 2026 Apinan Soottitantawat, Department of Chemical Engineering, Faculty of Engineering, Chulalongkorn University.

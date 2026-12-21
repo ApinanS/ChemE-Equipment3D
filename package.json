@@ -1,0 +1,16 @@
+{
+  "name": "cheme-equipment3d",
+  "version": "1.0.0",
+  "description": "Equipment3D: offline 3D teaching viewers of chemical process equipment",
+  "scripts": {
+    "build": "node build.mjs all"
+  },
+  "author": "Apinan Soottitantawat",
+  "license": "(MIT AND CC-BY-NC-4.0)",
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  },
+  "type": "module",
+  "private": true
+}

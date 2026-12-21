@@ -1,0 +1,408 @@
+// Equipment3D engine — one viewer for every unit operation (Three.js 0.187, bundled offline)
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { drawChart } from './chart.js';
+import CSS from './style.css';
+
+const UI = {
+  stop: { th: 'หยุด', en: 'Pause' }, play: { th: 'เล่น', en: 'Play' },
+  assemble: { th: 'ประกอบ', en: 'Assemble' }, explode: { th: 'แยกชิ้น', en: 'Explode' },
+  field: { th: 'ถอดตามงานจริง', en: 'Field disassembly' }, cut: { th: 'ตัดภาพ', en: 'Cutaway' },
+  flow: { th: 'การไหล', en: 'Flow' }, parts: { th: 'ชิ้นส่วน', en: 'Parts' }, faults: { th: 'อาการเสีย', en: 'Faults' },
+  quiz: { th: 'Quiz', en: 'Quiz' }, perf: { th: 'สมรรถนะ', en: 'Performance' }, refs: { th: 'อ้างอิง', en: 'References' },
+  tools: { th: 'เครื่องมือ', en: 'Tools' }, fps: { th: 'แสดง fps', en: 'Show fps' }, reset: { th: 'มุมมองเริ่มต้น', en: 'Reset view' },
+  next: { th: 'ถัดไป', en: 'Next' }, prev: { th: 'ก่อนหน้า', en: 'Back' }, step: { th: 'ขั้น', en: 'Step' },
+  close: { th: 'ปิด', en: 'Close' }, material: { th: 'วัสดุ', en: 'Material' }, func: { th: 'หน้าที่', en: 'Function' },
+  ref: { th: 'อ้างอิง', en: 'Source' }, visual: { th: 'สัดส่วนเชิงภาพ (ไม่ใช่ค่าออกแบบ)', en: 'Visual proportion (not a design value)' },
+  quizQ: { th: 'ชิ้นที่ไฮไลต์อยู่คืออะไร?', en: 'What is the highlighted part?' },
+  correct: { th: 'ถูกต้อง', en: 'Correct' }, wrong: { th: 'ยังไม่ใช่ คำตอบคือ', en: 'Not quite — it is' },
+  done: { th: 'จบชุดคำถาม', en: 'End of quiz' }, clickHint: { th: 'คลิกชิ้นส่วนเพื่อดูรายละเอียด', en: 'Click a part for details' },
+  flowNote: { th: 'อนุภาคแสดงเส้นทางการไหล ความเร็วเป็นเชิงภาพ', en: 'Particles show the flow path; speed is illustrative' },
+};
+
+export function createViewer(spec) {
+  const params = new URLSearchParams(location.search);
+  const embed = params.get('embed') === '1';
+  const staticMode = params.get('static') === '1';
+  const savedLang = (() => { try { return localStorage.getItem('eq3d.lang'); } catch (e) { return null; } })();
+  let lang = ['th', 'en'].includes(params.get('lang')) ? params.get('lang') : (savedLang === 'en' ? 'en' : 'th');   // ?lang= > last choice > Thai
+  function setLang(l) { lang = l; try { localStorage.setItem('eq3d.lang', l); } catch (e) {} refreshUI(); rerenderPanel(); }
+  const L = o => (o == null ? '' : typeof o === 'string' ? o : (o[lang] ?? o.en ?? o.th ?? ''));
+
+  // ---------- DOM ----------
+  const style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
+  document.body.className = embed ? 'eq embed' : 'eq';
+  const root = el('div', 'eq-root'); document.body.appendChild(root);
+  const stage = el('div', 'eq-stage'); root.appendChild(stage);
+  const head = el('div', 'eq-head'); stage.appendChild(head);
+  const bar = el('div', 'eq-bar'); stage.appendChild(bar);
+  const panel = el('div', 'eq-panel hidden'); root.appendChild(panel);
+  const tagLayer = el('div', 'eq-tags'); stage.appendChild(tagLayer);
+  const foot = el('div', 'eq-foot'); stage.appendChild(foot);
+  const fpsBox = el('div', 'eq-fps hidden'); stage.appendChild(fpsBox);
+
+  // ---------- three ----------
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: staticMode });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.localClippingEnabled = true;
+  stage.insertBefore(renderer.domElement, head);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(spec.background ?? 0xf3f4f6);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 100);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(2, 4, 3); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -2, right: 2, top: 2, bottom: -2, near: 0.1, far: 12 });
+  scene.add(sun, new THREE.HemisphereLight(0xffffff, 0x8a8f99, 0.5));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.ShadowMaterial({ opacity: 0.18 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = spec.floorY ?? 0; floor.receiveShadow = true; scene.add(floor);
+
+  // ---------- cutaway ----------
+  const cutPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+  const capColor = new THREE.Color(spec.capColor ?? 0xb3312a);
+  const cutOn = { value: 0 };   // hatch back faces only while the cutaway is on
+  function prepMaterial(m) {
+    m.side = THREE.DoubleSide; m.clippingPlanes = []; m.clipShadows = true;
+    m.onBeforeCompile = sh => {
+      sh.uniforms.capColor = { value: capColor }; sh.uniforms.cutOn = m.userData.noHatch ? { value: 0 } : cutOn;   // parts the plane does not cut get no hatch
+      sh.fragmentShader = 'uniform vec3 capColor;\nuniform float cutOn;\n' + sh.fragmentShader.replace('#include <dithering_fragment>',
+        `#include <dithering_fragment>
+         if(!gl_FrontFacing && cutOn > 0.5){ float s = step(0.5, fract((gl_FragCoord.x + gl_FragCoord.y) / 9.0));
+           gl_FragColor = vec4(mix(capColor, vec3(0.97,0.93,0.9), s*0.55), 1.0); }`);
+    };
+    return m;
+  }
+  const mats = new Set();
+
+  // ---------- parts ----------
+  const model = new THREE.Group(); scene.add(model);
+  const noHatchCache = new Map();    // one hatch-free copy per material, for parts the cut plane leaves whole
+  function noHatchCopy(mt) {
+    if (Array.isArray(mt)) return mt.map(noHatchCopy);
+    if (!noHatchCache.has(mt)) { const c = mt.clone(); c.userData = { ...mt.userData, noHatch: true, prepped: false }; noHatchCache.set(mt, c); }
+    return noHatchCache.get(mt);
+  }
+  const parts = new Map();          // id -> {def, obj, base, cur, target}
+  for (const def of spec.parts) {
+    let obj = def.build(THREE), spinner = null;
+    if (def.spin) {                 // turn about the machine's shaft axis, not about the world origin
+      const [ay, az] = spec.spinAxis ?? [0, 0];
+      const inner = new THREE.Group(); inner.position.set(0, -ay, -az); inner.add(obj);
+      spinner = new THREE.Group(); spinner.position.set(0, ay, az); spinner.add(inner);
+      obj = new THREE.Group(); obj.add(spinner);
+    }
+    obj.userData.partId = def.id;
+    obj.traverse(o => {
+      if (o.isMesh) {
+        if (def.noCut) o.material = noHatchCopy(o.material);
+        o.castShadow = !def.noShadow; o.receiveShadow = true; o.userData.partId = def.id;
+        const arr = Array.isArray(o.material) ? o.material : [o.material];
+        arr.forEach(m => { if (!m.userData.prepped) { prepMaterial(m); m.userData.prepped = true; mats.add(m); } });
+      }
+    });
+    model.add(obj);
+    parts.set(def.id, { def, obj, spinner, base: obj.position.clone(), off: new THREE.Vector3(), target: new THREE.Vector3() });
+  }
+  {                                  // fit sun, shadow area and floor to the model size (pump ~1.6 m, HX ~6.5 m)
+    const bb = new THREE.Box3().setFromObject(model), c = bb.getCenter(new THREE.Vector3()), size = bb.getSize(new THREE.Vector3()).length();
+    const k = Math.max(1, size / 2.5), e = Math.max(2, size * 0.75);
+    sun.position.set(c.x + 2 * k, c.y + 4 * k, c.z + 3 * k); sun.target.position.copy(c); scene.add(sun.target);
+    Object.assign(sun.shadow.camera, { left: -e, right: e, top: e, bottom: -e, near: 0.1, far: 12 * k }); sun.shadow.camera.updateProjectionMatrix();
+    floor.scale.setScalar(Math.max(1, size / 4));
+  }
+
+  // ---------- state ----------
+  const S = { playing: !staticMode, explode: 0, explodeTarget: 0, mode: 'view', cut: false, flow: false,
+    selected: null, step: 0, quizIdx: 0, quizOrder: [], speed: 1, t: 0, showFps: false };
+
+  // ---------- camera ----------
+  function frame() {
+    const box = new THREE.Box3().setFromObject(model); const c = box.getCenter(new THREE.Vector3());
+    const r = box.getSize(new THREE.Vector3()).length() * 0.5;
+    const dir = new THREE.Vector3(...(spec.viewDir ?? [0.9, 0.55, 1.2])).normalize();
+    const dist = r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * (spec.viewDist ?? 1.0) / Math.min(1, camera.aspect);
+    controls.target.copy(c); camera.position.copy(c).addScaledVector(dir, dist);
+    camera.near = r / 50; camera.far = r * 30; camera.updateProjectionMatrix(); controls.update();
+    floor.position.y = box.min.y - 0.001;
+  }
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false);
+    renderer.domElement.style.width = w + 'px'; renderer.domElement.style.height = h + 'px';
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage);
+
+  // ---------- picking ----------
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let downAt = null;
+  renderer.domElement.addEventListener('pointerdown', e => downAt = [e.clientX, e.clientY]);
+  renderer.domElement.addEventListener('pointerup', e => {
+    if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5) return;
+    const id = pick(e); if (S.mode === 'quiz') return quizAnswer(id, true);
+    if (id) select(id); else select(null);
+  });
+  renderer.domElement.addEventListener('pointermove', e => {
+    const id = pick(e); hoverTag.textContent = id ? L(parts.get(id).def.name) : '';
+    hoverTag.style.display = id && S.mode !== 'quiz' ? 'block' : 'none';
+    const r = stage.getBoundingClientRect(); hoverTag.style.left = (e.clientX - r.left + 14) + 'px'; hoverTag.style.top = (e.clientY - r.top + 10) + 'px';
+  });
+  const hoverTag = el('div', 'eq-hover'); stage.appendChild(hoverTag);
+  function pick(e) {
+    const r = renderer.domElement.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const hits = ray.intersectObject(model, true).filter(h => h.object.visible && h.object.userData.partId &&
+      (!S.cut || cutPlane.distanceToPoint(h.point) >= -1e-4 || parts.get(h.object.userData.partId).def.noCut));
+    return hits.length ? hits[0].object.userData.partId : null;
+  }
+  const hl = new THREE.Color(0xf59e0b);
+  const ghostMat = new THREE.MeshStandardMaterial({ color: 0x9ca3af, transparent: true, opacity: 0.18, depthWrite: false });
+  function setGhost(ids) {
+    for (const [id, p] of parts) p.obj.traverse(o => {
+      if (!o.isMesh) return; const ghost = ids && ids.length && !ids.includes(id);
+      if (ghost && !o.userData.ghosted) { o.userData.preGhost = o.material; o.material = ghostMat; o.userData.ghosted = true; o.castShadow = false; }
+      if (!ghost && o.userData.ghosted) { o.material = o.userData.preGhost; o.userData.ghosted = false; o.castShadow = !parts.get(o.userData.partId)?.def.noShadow; }
+    });
+  }
+  function setHighlight(ids) {
+    setGhost(null);
+    for (const [id, p] of parts) p.obj.traverse(o => {
+      if (!o.isMesh) return; const on = ids.includes(id);
+      if (on && !o.userData.hlMat) { o.userData.baseMat = o.material; o.material = o.material.clone(); o.material.emissive = hl; o.material.emissiveIntensity = 0.45; o.material.onBeforeCompile = o.userData.baseMat.onBeforeCompile; o.material.clippingPlanes = o.userData.baseMat.clippingPlanes; o.userData.hlMat = o.material; }
+      if (!on && o.userData.hlMat) { o.material = o.userData.baseMat; o.userData.hlMat = null; }
+    });
+  }
+
+  // ---------- UI ----------
+  const btns = {};
+  function button(key, fn, cls = '') { const b = el('button', 'eq-btn ' + cls); b.onclick = fn; bar.appendChild(b); btns[key] = b; return b; }
+  button('play', () => { S.playing = !S.playing; refreshUI(); }, 'primary');
+  button('explode', () => { if (S.mode === 'field') exitMode(); S.explodeTarget = S.explodeTarget > 0.5 ? 0 : 1; refreshUI(); });
+  button('field', () => S.mode === 'field' ? exitMode() : enterField());
+  button('cut', () => { S.cut = !S.cut; applyCut(); refreshUI(); });
+  if (spec.flowPaths) button('flow', () => { S.flow = !S.flow; flowGroup.visible = S.flow; refreshUI(); });
+  if (spec.perf) button('perf', () => S.mode === 'perf' ? exitMode() : enterPerf());
+  if (spec.faults) button('faults', () => S.mode === 'faults' ? exitMode() : enterFaults());
+  if (spec.quiz) button('quiz', () => S.mode === 'quiz' ? exitMode() : enterQuiz());
+  button('tools', () => toolsMenu.classList.toggle('hidden'));
+  const langSeg = el('div', 'eq-seg'); langSeg.setAttribute('role', 'group'); langSeg.title = 'Language / ภาษา';
+  const langBtns = { th: el('button', 'eq-seg-b'), en: el('button', 'eq-seg-b') };
+  langBtns.th.textContent = 'TH'; langBtns.en.textContent = 'EN';
+  for (const k of ['th', 'en']) { langBtns[k].onclick = () => setLang(k); langSeg.appendChild(langBtns[k]); }
+  bar.appendChild(langSeg);
+  const toolsMenu = el('div', 'eq-menu hidden'); stage.appendChild(toolsMenu);
+  menuItem('parts', () => enterParts()); menuItem('refs', () => enterRefs());
+  menuItem('reset', () => frame()); menuItem('fps', () => { S.showFps = !S.showFps; fpsBox.classList.toggle('hidden', !S.showFps); });
+  function menuItem(k, fn) { const b = el('button', 'eq-mi'); b.dataset.k = k; b.onclick = () => { toolsMenu.classList.add('hidden'); fn(); }; toolsMenu.appendChild(b); }
+  const slider = el('input', 'eq-slider'); Object.assign(slider, { type: 'range', min: 0, max: 1, step: 0.01, value: 0 });
+  slider.oninput = () => { if (S.mode === 'field') exitMode(); S.explodeTarget = S.explode = +slider.value; };
+  foot.appendChild(slider);
+  const hint = el('div', 'eq-hint'); foot.appendChild(hint);
+
+  function refreshUI() {
+    head.innerHTML = `<div class="eq-kicker">${L(spec.kicker)}</div><h1>${L(spec.title)}</h1><div class="eq-sub">${L(spec.subtitle)}</div>`;
+    btns.play.textContent = S.playing ? '■ ' + L(UI.stop) : '▶ ' + L(UI.play);
+    btns.explode.textContent = '⇆ ' + (S.explodeTarget > 0.5 ? L(UI.assemble) : L(UI.explode));
+    btns.field.textContent = L(UI.field); btns.cut.textContent = L(UI.cut);
+    if (btns.flow) btns.flow.textContent = L(UI.flow); if (btns.perf) btns.perf.textContent = L(UI.perf);
+    if (btns.faults) btns.faults.textContent = L(UI.faults); if (btns.quiz) btns.quiz.textContent = L(UI.quiz);
+    btns.tools.textContent = '☰ ' + L(UI.tools); for (const k of ['th', 'en']) { langBtns[k].classList.toggle('on', lang === k); langBtns[k].setAttribute('aria-pressed', lang === k); }
+    for (const [k, b] of Object.entries(btns)) b.classList.toggle('on',
+      (k === 'field' && S.mode === 'field') || (k === 'cut' && S.cut) || (k === 'flow' && S.flow) ||
+      (k === 'perf' && S.mode === 'perf') || (k === 'faults' && S.mode === 'faults') || (k === 'quiz' && S.mode === 'quiz'));
+    toolsMenu.querySelectorAll('.eq-mi').forEach(b => b.textContent = L(UI[b.dataset.k]));
+    const locked = S.mode === 'field'; btns.play.disabled = locked; if (btns.flow) btns.flow.disabled = locked;   // locked out: nothing runs
+    hint.textContent = S.flow && !locked ? L(UI.flowNote) : L(UI.clickHint);
+    document.documentElement.lang = lang;
+  }
+
+  // ---------- panel modes ----------
+  let panelRender = null;
+  function openPanel(fn) { const was = panel.classList.contains('hidden'); panelRender = fn; panel.classList.remove('hidden'); rerenderPanel(); resize(); if (was) frame(); }
+  function rerenderPanel() { if (panelRender) { panel.innerHTML = ''; const x = el('button', 'eq-x'); x.textContent = '×'; x.title = L(UI.close); x.onclick = () => exitMode(); panel.appendChild(x); panelRender(panel); } }
+  function leavePerf() { if (S.mode === 'perf') { if (spec.perf.onClose) spec.perf.onClose(api); S.mode = 'view'; } }   // any way out of Performance resets its live state
+  function leaveField() { leavePerf(); if (S.mode === 'field') { S.step = 0; for (const p of parts.values()) p.target.set(0, 0, 0); lotoTag.visible = false; S.mode = 'view'; if (spec.onStep) spec.onStep(api, -1, null); } }
+  function exitMode() {
+    leaveField();
+    S.mode = 'view'; S.selected = null; setHighlight([]); setGhost(null); S.faultCav = false; panelRender = null; panel.classList.add('hidden'); resize(); frame(); refreshUI();
+  }
+  function select(id) {
+    if (id) leaveField();
+    if (S.mode !== 'view' && S.mode !== 'parts') { if (!id) return; S.mode = 'view'; }
+    S.selected = id; setHighlight(id ? [id] : []);
+    if (!id) { if (S.mode === 'view') { panelRender = null; panel.classList.add('hidden'); resize(); } return; }
+    S.mode = 'view'; openPanel(p => partCard(p, id)); refreshUI();
+  }
+  function srcLine(r) { return r ? `<div class="eq-src">${L(UI.ref)}: ${r === 'visual' ? L(UI.visual) : L(r)}</div>` : ''; }
+  function partCard(p, id) {
+    const d = parts.get(id).def;
+    p.insertAdjacentHTML('beforeend', `<h2>${L(d.name)}</h2>${d.tag ? `<div class="eq-tagno">${d.tag}</div>` : ''}
+      <h3>${L(UI.func)}</h3><p>${L(d.func)}</p>${srcLine(d.funcRef)}
+      ${d.material ? `<h3>${L(UI.material)}</h3><p>${L(d.material)}</p>${srcLine(d.materialRef)}` : ''}
+      ${d.note ? `<p class="eq-note">${L(d.note)}</p>` : ''}${srcLine(d.dimRef ?? 'visual')}`);
+  }
+  function enterParts() {
+    leaveField(); setHighlight([]); setGhost(null); S.mode = 'parts'; openPanel(p => {
+      p.insertAdjacentHTML('beforeend', `<h2>${L(UI.parts)}</h2>`); const ul = el('div', 'eq-list');
+      for (const [id, x] of parts) { const b = el('button', 'eq-li'); b.textContent = (x.def.tag ? x.def.tag + ' · ' : '') + L(x.def.name); b.onclick = () => select(id); ul.appendChild(b); }
+      p.appendChild(ul);
+    }); refreshUI();
+  }
+  function enterRefs() {
+    leaveField(); setHighlight([]); setGhost(null); S.mode = 'refs'; openPanel(p => {
+      p.insertAdjacentHTML('beforeend', `<h2>${L(UI.refs)}</h2><ol class="eq-refs">${spec.refs.map(r => `<li>${r}</li>`).join('')}</ol>`);
+    }); refreshUI();
+  }
+
+  // field disassembly (real work order, with isolation / LOTO first)
+  const lotoSpots = spec.lotoAt ? (Array.isArray(spec.lotoAt[0]) ? spec.lotoAt : [spec.lotoAt]) : [];
+  const lotoTags = lotoSpots.map(p => { const t = makeLotoTag(); t.position.set(p[0], p[1], p[2]); t.userData = { base: new THREE.Vector3(p[0], p[1], p[2]), part: p[3] }; t.visible = false; scene.add(t); return t; });   // optional 4th entry: part id the tag hangs on
+  const lotoTag = { set visible(v) { lotoTags.forEach(t => { t.visible = v; }); }, get visible() { return lotoTags.some(t => t.visible); }, position: { set() {} } };   // one tag per isolation point
+  function enterField() {
+    leavePerf(); S.explodeTarget = 0; S.mode = 'field'; S.step = 0; applyStep(); openPanel(fieldPanel); refreshUI();
+  }
+  function applyStep() {
+    for (const p of parts.values()) p.target.set(0, 0, 0);
+    let loto = false; const hlIds = [];
+    for (let i = 0; i <= S.step; i++) {
+      const st = spec.fieldSteps[i];
+      if (st.reset) for (const p of parts.values()) p.target.set(0, 0, 0);   // e.g. 'reassembled'
+      for (const id of st.resetParts ?? []) parts.get(id).target.set(0, 0, 0);   // put back only these parts
+      if (st.loto) loto = true; if (st.lotoOff) loto = false;
+      for (const m of st.moves ?? []) for (const id of m.parts) parts.get(id).target.add(new THREE.Vector3(...m.by));
+      if (i === S.step) hlIds.push(...(st.highlight ?? []), ...(st.moves ?? []).flatMap(m => m.parts));
+    }
+    setHighlight(hlIds); lotoTag.visible = loto;
+    if (spec.onStep) spec.onStep(api, S.step, spec.fieldSteps[S.step]);   // equipment hook, e.g. drain the liquid
+    // tags are placed once at their isolation points
+  }
+  function fieldPanel(p) {
+    const st = spec.fieldSteps[S.step], n = spec.fieldSteps.length;
+    p.insertAdjacentHTML('beforeend', `<h2>${L(UI.field)}</h2><div class="eq-steps">${L(UI.step)} ${S.step + 1} / ${n}</div>${spec.fieldNote ? `<div class="eq-src">${L(spec.fieldNote)}</div>` : ''}
+      <h3>${L(st.title)}</h3><p>${L(st.text)}</p>${srcLine(st.ref)}`);
+    const nav = el('div', 'eq-nav'); const b1 = el('button', 'eq-btn'), b2 = el('button', 'eq-btn primary');
+    b1.textContent = '◀ ' + L(UI.prev); b2.textContent = L(UI.next) + ' ▶'; b1.disabled = S.step === 0; b2.disabled = S.step === n - 1;
+    b1.onclick = () => { S.step--; applyStep(); rerenderPanel(); }; b2.onclick = () => { S.step++; applyStep(); rerenderPanel(); };
+    nav.append(b1, b2); p.appendChild(nav);
+  }
+
+  // performance panel (equipment-specific, live calculation)
+  function enterPerf() { leaveField(); setHighlight([]); setGhost(null); S.mode = 'perf'; openPanel(p => spec.perf.render(p, api)); refreshUI(); }
+  function enterFaults() {
+    leaveField(); S.mode = 'faults'; let cur = 0;
+    openPanel(function fp(p) {
+      const f = spec.faults[cur];
+      p.insertAdjacentHTML('beforeend', `<h2>${L(UI.faults)}</h2>`);
+      const tabs = el('div', 'eq-tabs'); spec.faults.forEach((x, i) => { const b = el('button', 'eq-tab' + (i === cur ? ' on' : '')); b.textContent = L(x.title); b.onclick = () => { cur = i; rerenderPanel(); }; tabs.appendChild(b); });
+      p.appendChild(tabs);
+      p.insertAdjacentHTML('beforeend', `<h3>${L(f.title)}</h3><p><b>${lang === 'th' ? 'อาการ' : 'Symptom'}:</b> ${L(f.symptom)}</p>
+        <p><b>${lang === 'th' ? 'สาเหตุ' : 'Cause'}:</b> ${L(f.cause)}</p><p><b>${lang === 'th' ? 'แก้ไข' : 'Remedy'}:</b> ${L(f.remedy)}</p>${srcLine(f.ref)}`);
+      setHighlight(f.parts ?? []); setGhost(f.parts ?? []); if (f.onShow) f.onShow(api);
+    }); refreshUI();
+  }
+  // quiz: identify the highlighted part
+  function enterQuiz() {
+    leaveField(); setHighlight([]); setGhost(null); S.mode = 'quiz'; S.quizIdx = 0; S.quizScore = 0; S.quizOrder = shuffle(spec.quiz.slice()); S.quizAnswered = false; openPanel(quizPanel); refreshUI();
+  }
+  function quizPanel(p) {
+    p.insertAdjacentHTML('beforeend', `<h2>${L(UI.quiz)}</h2>`);
+    if (S.quizIdx >= S.quizOrder.length) { setHighlight([]); p.insertAdjacentHTML('beforeend', `<p>${L(UI.done)}</p>`); return; }
+    const q = S.quizOrder[S.quizIdx]; setHighlight([q.part]); setGhost([q.part]);
+    p.insertAdjacentHTML('beforeend', `<div class="eq-steps">${S.quizIdx + 1} / ${S.quizOrder.length}</div><h3>${L(UI.quizQ)}</h3>`);
+    if (!q.opts) q.opts = shuffle([q.part, ...q.distractors]);
+    const box = el('div', 'eq-list');
+    for (const id of q.opts) { const b = el('button', 'eq-li'); b.dataset.id = id; b.textContent = L(parts.get(id).def.name); b.onclick = () => quizAnswer(id); box.appendChild(b); }
+    p.appendChild(box); const fb = el('div', 'eq-fb'); p.appendChild(fb);
+  }
+  function quizAnswer(id) {
+    if (S.mode !== 'quiz' || S.quizAnswered || !id || S.quizIdx >= S.quizOrder.length) return;
+    const q = S.quizOrder[S.quizIdx]; S.quizAnswered = true; const ok = id === q.part; if (ok) S.quizScore++;
+    panel.querySelectorAll('.eq-li').forEach(b => { b.disabled = true; if (b.dataset.id === q.part) b.classList.add('ok'); else if (b.dataset.id === id) b.classList.add('bad'); });
+    const fb = panel.querySelector('.eq-fb');
+    fb.innerHTML = `<p><b>${ok ? L(UI.correct) : L(UI.wrong) + ' ' + L(parts.get(q.part).def.name)}</b></p><p>${L(q.why)}</p>`;
+    const nb = el('button', 'eq-btn primary'); nb.textContent = L(UI.next) + ' ▶';
+    nb.onclick = () => { S.quizIdx++; S.quizAnswered = false; rerenderPanel(); }; fb.appendChild(nb);
+  }
+
+  function applyCut() {
+    cutOn.value = S.cut ? 1 : 0;
+    for (const m of mats) m.clippingPlanes = S.cut ? [cutPlane] : [];
+    for (const p of parts.values()) if (p.def.noCut) p.obj.traverse(o => { if (o.isMesh) { const m = o.material; m.clippingPlanes = []; } });
+    for (const p of parts.values()) p.obj.traverse(o => { if (o.isMesh && o.userData.hlMat) o.material.clippingPlanes = S.cut && !p.def.noCut ? [cutPlane] : []; });
+  }
+
+  // ---------- flow particles ----------
+  const flowGroup = new THREE.Group(); flowGroup.visible = false; scene.add(flowGroup);
+  const flowCurves = (spec.flowPaths ?? []).map(fp => ({ curve: new THREE.CatmullRomCurve3(fp.pts.map(v => new THREE.Vector3(...v))), color: fp.color, n: fp.n ?? 60 }));
+  const flowMeshes = flowCurves.map(fc => {
+    const g = new THREE.SphereGeometry(spec.particleR ?? 0.006, 8, 6);
+    const m = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ color: fc.color, transparent: true, opacity: 0.85, depthTest: false }), fc.n);
+    m.renderOrder = 5; flowGroup.add(m); return m;
+  });
+  const dummy = new THREE.Object3D();
+  function updateFlow(dt) {
+    const rate = (S.flowRate ?? 1);
+    flowCurves.forEach((fc, k) => {
+      const m = flowMeshes[k];
+      for (let i = 0; i < fc.n; i++) { const u = ((i / fc.n) + S.t * 0.12 * rate) % 1; dummy.position.copy(fc.curve.getPointAt(u)); dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix); }
+      m.instanceMatrix.needsUpdate = true;
+    });
+  }
+
+  // ---------- loop ----------
+  let last = performance.now(), fpsAcc = 0, fpsN = 0;
+  function tick(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now; update(dt); renderer.render(scene, camera);
+    fpsAcc += dt; fpsN++; if (fpsAcc > 0.5 && S.showFps) { const i = renderer.info.render; fpsBox.textContent = `${(fpsN / fpsAcc).toFixed(0)} fps · ${i.triangles.toLocaleString()} tris · ${i.calls} calls`; fpsAcc = 0; fpsN = 0; }
+    if (!staticMode) requestAnimationFrame(tick);
+  }
+  function update(dt) {
+    if (S.playing) S.t += dt;
+    S.explode += (S.explodeTarget - S.explode) * Math.min(1, dt * 6); if (Math.abs(S.explode - S.explodeTarget) < 1e-3) S.explode = S.explodeTarget;
+    if (document.activeElement !== slider) slider.value = S.explode;
+    for (const p of parts.values()) {
+      const ex = new THREE.Vector3(...(p.def.explode ?? [0, 0, 0])).multiplyScalar(S.explode);
+      p.off.lerp(p.target, Math.min(1, dt * 5));
+      p.obj.position.copy(p.base).add(ex).add(p.off);
+      if (p.def.spin && S.playing && S.mode !== 'field') p.spinner.rotation.x += dt * 6 * S.speed * (S.explode < 0.05 ? 1 : 0.15); // locked out in field mode: nothing turns
+    }
+    for (const t of lotoTags) if (t.visible && t.userData.part && parts.has(t.userData.part)) t.position.copy(t.userData.base).add(parts.get(t.userData.part).off);
+    flowGroup.visible = S.flow && S.mode !== 'field';   // no flow while locked out
+    if (flowGroup.visible) updateFlow(dt);
+    if (spec.onFrame) spec.onFrame(api, dt);
+    controls.update();
+  }
+
+  const api = { THREE, scene, model, parts, camera, renderer, S, L, get lang() { return lang; }, drawChart, rerenderPanel, setHighlight,
+    setSpeed: s => { S.speed = s; }, setFlowRate: r => { S.flowRate = r; },
+    renderOnce: (n = 1) => { for (let i = 0; i < n; i++) { update(1 / 30); renderer.render(scene, camera); } },
+    info: () => ({ triangles: renderer.info.render.triangles, calls: renderer.info.render.calls, parts: parts.size, lang }),
+    ui: { enterField, enterPerf, enterFaults, enterQuiz, enterParts, enterRefs, exitMode, select, setStep: i => { S.step = i; applyStep(); rerenderPanel(); },
+      setExplode: v => { S.explode = S.explodeTarget = v; }, setCut: v => { S.cut = v; applyCut(); refreshUI(); }, setFlow: v => { S.flow = v; flowGroup.visible = v; refreshUI(); },
+      setLang, quizAnswer, frame },
+    testPoints: spec.testPoints, specId: spec.id };
+  window.__eq = api;
+  resize(); frame(); refreshUI(); if (spec.init) spec.init(api);
+  {                                  // deep link for decks: ?start=cut|flow|explode|field|perf|faults|quiz|parts (+ optional &step=N for field)
+    const st = params.get('start'), ui = api.ui;
+    const go = { cut: () => ui.setCut(true), flow: () => { ui.setCut(true); ui.setFlow(true); }, explode: () => ui.setExplode(1),
+      field: () => { ui.enterField(); const n = parseInt(params.get('step') || '1', 10); if (n > 1) ui.setStep(Math.min(n, spec.fieldSteps.length) - 1); },
+      perf: () => spec.perf && ui.enterPerf(), faults: () => spec.faults && ui.enterFaults(), quiz: () => spec.quiz && ui.enterQuiz(), parts: () => ui.enterParts() }[st];
+    if (go) go();
+  }
+  if (!staticMode) requestAnimationFrame(tick); else api.renderOnce(2);
+  return api;
+
+  function makeLotoTag() {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 128; const g = c.getContext('2d');
+    g.fillStyle = '#dc2626'; g.fillRect(0, 0, 256, 128); g.fillStyle = '#fff'; g.font = 'bold 44px sans-serif'; g.textAlign = 'center';
+    g.fillText('DANGER', 128, 52); g.font = 'bold 28px sans-serif'; g.fillText('LOCKED OUT', 128, 96);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false })); s.scale.set(0.16 * (spec.lotoScale ?? 1), 0.08 * (spec.lotoScale ?? 1), 1); s.renderOrder = 9; return s;
+  }
+}
+
+function el(tag, cls) { const e = document.createElement(tag); if (cls) e.className = cls; return e; }
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }

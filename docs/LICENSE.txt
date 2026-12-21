@@ -1,0 +1,54 @@
+Equipment3D is dual-licensed.
+
+1. CODE — MIT License
+   Applies to the source code: engine/ (viewer, catalogue builder, deck loader and
+   helper script in engine/embed/), build.mjs, equipment/*/model.js and
+   equipment/*/entry.js. The deck loader is also copied to dist/embed/ and docs/embed/
+   under the same licence.
+
+   Copyright (c) 2026 Apinan Soottitantawat
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+2. CONTENT — Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+   Applies to: the teaching text (part cards, field procedures, faults, quizzes,
+   panel notes, in Thai and English), the 3D model specifications in
+   equipment/*/spec.js, the digitized chart data equipment/*.json, the
+   thumbnails, calculations-equipment3d.xlsx and README.md.
+
+   BUILT VIEWERS — dist/*.html and docs/*.html (and the catalogue index.html) are
+   single files that combine the MIT code above, three.js (MIT) and the CC BY-NC
+   content. Distribute these built files under CC BY-NC 4.0. The code inside them
+   stays available under MIT from the source files listed in section 1.
+
+   Copyright (c) 2026 Apinan Soottitantawat, Department of Chemical Engineering,
+   Faculty of Engineering, Chulalongkorn University.
+
+   You may share and adapt this material for non-commercial purposes, provided you
+   give appropriate credit, provide a link to the licence and indicate if changes
+   were made. Full legal code: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+   Textbook and standard values quoted in the content remain the work of their
+   authors and are cited to the page; the licence covers this project's own text,
+   models and data only. The models are teaching composites, not vendor designs;
+   always follow the site's own procedures for real work.
+
+3. THIRD-PARTY
+   three.js — MIT License, Copyright (c) 2010-2026 three.js authors (bundled in every viewer).
+   esbuild — MIT License (build tool only, not distributed).
