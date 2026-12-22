@@ -1,6 +1,6 @@
 {
  "name": "Equipment3D",
- "version": "1.3.0-c4",
+ "version": "1.4.0-c5",
  "license": {
   "code": "MIT",
   "content": "CC BY-NC 4.0"
@@ -66,7 +66,7 @@
     "total": 17
    },
    "thumb": "thumbs/hx-aes.jpg",
-   "bytes": 913997
+   "bytes": 914203
   },
   {
    "key": "tray-column",
@@ -97,7 +97,7 @@
     "total": 34
    },
    "thumb": "thumbs/tray-column.jpg",
-   "bytes": 937948
+   "bytes": 938340
   },
   {
    "key": "packed-column",
@@ -128,7 +128,7 @@
     "total": 41
    },
    "thumb": "thumbs/packed-column.jpg",
-   "bytes": 934123
+   "bytes": 934645
   },
   {
    "key": "vertical-separator",
@@ -159,7 +159,7 @@
     "total": 11
    },
    "thumb": "thumbs/vertical-separator.jpg",
-   "bytes": 889888
+   "bytes": 890410
   },
   {
    "key": "horizontal-separator",
@@ -190,7 +190,38 @@
     "total": 20
    },
    "thumb": "thumbs/horizontal-separator.jpg",
-   "bytes": 887684
+   "bytes": 888224
+  },
+  {
+   "key": "decanter",
+   "file": "decanter.html",
+   "specId": "decanter",
+   "kicker": {
+    "th": "Equipment3D · ถังแยกของเหลว–ของเหลว",
+    "en": "Equipment3D · Liquid–liquid decanter"
+   },
+   "title": {
+    "th": "Vertical Liquid–Liquid Decanter",
+    "en": "Vertical Liquid–Liquid Decanter"
+   },
+   "subtitle": {
+    "th": "โมเดลเชิงสอน: ขนาดตาม Towler & Sinnott Ex 16.4 (น้ำมัน 1000 kg/h กระจายในน้ำ 5000 kg/h, D 1.2 m, สูง 2.4 m) · ทางออกน้ำปรับความสูงได้",
+    "en": "Teaching composite: sizes from Towler & Sinnott Ex 16.4 (oil 1000 kg/h dispersed in water 5000 kg/h, D 1.2 m, height 2.4 m) · adjustable water take-off"
+   },
+   "anchor": {
+    "th": "Towler & Sinnott (2022) Ex 16.4 · Perry & Green (2008) · Kister (1990)",
+    "en": "Towler & Sinnott (2022) Ex 16.4 · Perry & Green (2008) · Kister (1990)"
+   },
+   "parts": 14,
+   "steps": 9,
+   "faults": 6,
+   "quiz": 10,
+   "check": {
+    "pass": 12,
+    "total": 21
+   },
+   "thumb": "thumbs/decanter.jpg",
+   "bytes": 917909
   }
  ]
 }

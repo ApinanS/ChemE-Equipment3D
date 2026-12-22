@@ -8,8 +8,9 @@ const ITEMS = [   // key = file stem used by decks: equipment3d/<key>.html
   { key: 'packed-column', spec: 'equipment/packed/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 17.9 · Kister (1990)', en: 'Towler & Sinnott (2022) Ex 17.9 · Kister (1990)' } },
   { key: 'vertical-separator', spec: 'equipment/vsep/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 16.2 · Menon (2005) · Kister (1990)', en: 'Towler & Sinnott (2022) Ex 16.2 · Menon (2005) · Kister (1990)' } },
   { key: 'horizontal-separator', spec: 'equipment/hsep/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 16.3 · Kister (1990)', en: 'Towler & Sinnott (2022) Ex 16.3 · Kister (1990)' } },
+  { key: 'decanter', spec: 'equipment/decanter/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 16.4 · Perry & Green (2008) · Kister (1990)', en: 'Towler & Sinnott (2022) Ex 16.4 · Perry & Green (2008) · Kister (1990)' } },
 ];
-const VERSION = '1.3.0-c4';
+const VERSION = '1.4.0-c5';
 const items = [];
 for (const it of ITEMS) {
   const out = `/tmp/cat_${it.key}.mjs`;

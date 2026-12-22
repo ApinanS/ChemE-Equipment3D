@@ -244,8 +244,8 @@ const fieldSteps = [
     text: T('ประกอบกลับด้วยปะเก็นใหม่ทุกจุด ขันน็อตแบบไขว้อย่างน้อย 3 รอบ แล้ววนรอบจนน็อตไม่หมุน', 'Reassemble with new gaskets at every joint; tighten bolts in a cross pattern in at least three increments, then a circular pass until no nut turns.'),
     ref: TE('E-4.5, p. 4-7; E-3.2.5.5–E-3.2.5.6, p. 4-3') },
   { lotoOff: true, highlight: ['pipingCh', 'pipingSh'], title: T('13. ปลด LOTO แล้วเดินเครื่อง', '13. Release the lockout/tagout and start up'),
-    text: T('ตรวจว่าเก็บเครื่องมือออกและชิ้นส่วนครบ ให้ทุกคนออกจากจุดอันตราย แจ้งผู้เกี่ยวข้อง แล้วผู้ที่ติดอุปกรณ์จึงปลดกุญแจและป้ายเอง เมื่อเดินเครื่อง ให้ของไหลเย็นไหลก่อนแล้วค่อยเปิดของไหลร้อน และเปิด vent จนไล่อากาศหมด',
-      'Check that tools are removed and the components are intact, that everyone is clear, and notify affected people; each lock or tag is removed by the person who applied it. At start-up, establish the cold medium first, then introduce the hot medium gradually, with vents open until all air is purged.'),
+    text: T('ตรวจว่าเก็บเครื่องมือออกและชิ้นส่วนครบ ให้ทุกคนออกจากจุดอันตราย ผู้ที่ติดอุปกรณ์เป็นผู้ปลดกุญแจและป้ายเอง แล้วแจ้งผู้เกี่ยวข้องว่าปลดแล้วก่อนเดินเครื่อง เมื่อเดินเครื่อง ให้ของไหลเย็นไหลก่อนแล้วค่อยเปิดของไหลร้อน และเปิด vent จนไล่อากาศหมด',
+      'Check that tools are removed and the components are intact, and that everyone is clear; each lock or tag is removed by the person who applied it, and the affected people are then told, before start-up. At start-up, establish the cold medium first, then introduce the hot medium gradually, with vents open until all air is purged.'),
     ref: T('29 CFR 1910.147(e)(1)–(3), p. 494; TEMA (2019), E-3.2.1, p. 4-2', '29 CFR 1910.147(e)(1)–(3), p. 494; TEMA (2019), E-3.2.1, p. 4-2') },
 ];
 
