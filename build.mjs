@@ -12,6 +12,7 @@ const EQUIPMENT = [
   ['decanter', 'equipment/decanter/entry.js', 'Vertical Liquid–Liquid Decanter — Equipment3D'],
   ['psa-adsorber', 'equipment/psa/entry.js', 'PSA Adsorption Vessel — Equipment3D'],
   ['jacketed-reactor', 'equipment/reactor/entry.js', 'Jacketed Agitated Reactor — Equipment3D'],
+  ['plate-hx', 'equipment/phe/entry.js', 'Gasketed Plate Heat Exchanger — Equipment3D'],
 ];
 async function one(id, entry, out, title) {
   const r = await build({ entryPoints: [entry], bundle: true, format: 'iife', minify: true, write: false, legalComments: 'eof',

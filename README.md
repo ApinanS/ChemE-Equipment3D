@@ -15,6 +15,7 @@ Interactive 3D teaching models of chemical process equipment. Every viewer is on
 | `decanter.html`: vertical liquid–liquid decanter with an adjustable water take-off | Towler & Sinnott (2022) Ex 16.4; Perry & Green (2008) | 12 / 21 pass |
 | `psa-adsorber.html`: PSA adsorption vessel with its four-bed cycle | Towler & Sinnott (2022) Ex 16.1; BP (2002) | 10 / 13 pass |
 | `jacketed-reactor.html`: jacketed agitated reactor with spiral baffle, disc turbine and double seal | Towler & Sinnott (2022) Ex 19.15–19.16; Paul et al. (2004) | 14 / 17 pass |
+| `plate-hx.html`: gasketed plate heat exchanger, 121 plates, one pass per stream | Towler & Sinnott (2022) Ex 19.13; API Std 662 (1995); Alfa Laval (2019, 2026) | 28 / 46 pass |
 
 Each viewer has a **Book check** tab. It compares the live calculation with the textbook answer: 0.5 % tolerance for formula values, 2 % for chart readings. Every point that fails is shown as FAIL with the reason. Several are errors or inconsistencies in the book itself. Nothing was tuned to pass.
 
@@ -77,6 +78,8 @@ The thumbnails in `dist/thumbs/` are committed images rendered from the viewers 
 - American Petroleum Institute. (2004). *API Std 610* (10th ed.). ASME. (1991). *B73.1M-1991*.
 - ADNOC. *AGES-SP-05-001 Centrifugal pumps specification*, Rev. 1.
 - Tubular Exchanger Manufacturers Association. (2019). *TEMA Standards* (10th ed.).
+- American Petroleum Institute. (1995). *API Std 662: Plate heat exchangers for general refinery services* (1st ed.).
+- Alfa Laval. (2019). *Instruction manual: Gasketed plate-and-frame heat exchangers* (200000423-1-EN-GB); (2026). *Maintenance manual: Plate heat exchangers* (200019583-2-EN-GB).
 - OSHA. 29 CFR 1910.146 and 1910.147.
 
 Each part card, field step and fault gives the page it rests on.

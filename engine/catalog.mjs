@@ -11,8 +11,9 @@ const ITEMS = [   // key = file stem used by decks: equipment3d/<key>.html
   { key: 'decanter', spec: 'equipment/decanter/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 16.4 · Perry & Green (2008) · Kister (1990)', en: 'Towler & Sinnott (2022) Ex 16.4 · Perry & Green (2008) · Kister (1990)' } },
   { key: 'psa-adsorber', spec: 'equipment/psa/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 16.1 · BP (2002) · Kister (1990)', en: 'Towler & Sinnott (2022) Ex 16.1 · BP (2002) · Kister (1990)' } },
   { key: 'jacketed-reactor', spec: 'equipment/reactor/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 19.15–19.16 · Paul et al. (2004) · Bloch & Geitner (1990)', en: 'Towler & Sinnott (2022) Ex 19.15–19.16 · Paul et al. (2004) · Bloch & Geitner (1990)' } },
+  { key: 'plate-hx', spec: 'equipment/phe/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 19.13 · API Std 662 (1995) · Alfa Laval (2019, 2026)', en: 'Towler & Sinnott (2022) Ex 19.13 · API Std 662 (1995) · Alfa Laval (2019, 2026)' } },
 ];
-const VERSION = '1.6.0-a1';
+const VERSION = '1.7.0-a2';
 const items = [];
 for (const it of ITEMS) {
   const out = `/tmp/cat_${it.key}.mjs`;

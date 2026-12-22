@@ -1,6 +1,6 @@
 {
  "name": "Equipment3D",
- "version": "1.6.0-a1",
+ "version": "1.7.0-a2",
  "license": {
   "code": "MIT",
   "content": "CC BY-NC 4.0"
@@ -284,6 +284,37 @@
    },
    "thumb": "thumbs/jacketed-reactor.jpg",
    "bytes": 992541
+  },
+  {
+   "key": "plate-hx",
+   "file": "plate-hx.html",
+   "specId": "plate-hx",
+   "kicker": {
+    "th": "Equipment3D · เครื่องแลกเปลี่ยนความร้อนแบบแผ่น",
+    "en": "Equipment3D · Plate heat exchanger"
+   },
+   "title": {
+    "th": "Gasketed Plate Heat Exchanger",
+    "en": "Gasketed Plate Heat Exchanger"
+   },
+   "subtitle": {
+    "th": "โมเดลเชิงสอน: งานและขนาดแผ่นตาม Towler & Sinnott Ex 19.13 (เมทานอล 100,000 kg/h จาก 95 เป็น 40 °C ด้วยน้ำกร่อย แผ่นไทเทเนียม 121 แผ่น แผ่นละ 0.75 m²) · ชิ้นส่วนตาม API 662 และคู่มือ Alfa Laval",
+    "en": "Teaching composite: duty and plate size from Towler & Sinnott Ex 19.13 (100,000 kg/h methanol from 95 to 40 °C with brackish water, 121 titanium plates of 0.75 m²) · parts after API 662 and the Alfa Laval manuals"
+   },
+   "anchor": {
+    "th": "Towler & Sinnott (2022) Ex 19.13 · API Std 662 (1995) · Alfa Laval (2019, 2026)",
+    "en": "Towler & Sinnott (2022) Ex 19.13 · API Std 662 (1995) · Alfa Laval (2019, 2026)"
+   },
+   "parts": 21,
+   "steps": 15,
+   "faults": 6,
+   "quiz": 10,
+   "check": {
+    "pass": 28,
+    "total": 46
+   },
+   "thumb": "thumbs/plate-hx.jpg",
+   "bytes": 989861
   }
  ]
 }
