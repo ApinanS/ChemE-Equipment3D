@@ -1,6 +1,6 @@
 {
  "name": "Equipment3D",
- "version": "1.5.0-c6",
+ "version": "1.6.0-a1",
  "license": {
   "code": "MIT",
   "content": "CC BY-NC 4.0"
@@ -35,7 +35,7 @@
     "total": 13
    },
    "thumb": "thumbs/pump.jpg",
-   "bytes": 899951
+   "bytes": 900041
   },
   {
    "key": "hx-aes",
@@ -66,7 +66,7 @@
     "total": 17
    },
    "thumb": "thumbs/hx-aes.jpg",
-   "bytes": 914237
+   "bytes": 914327
   },
   {
    "key": "tray-column",
@@ -97,7 +97,7 @@
     "total": 34
    },
    "thumb": "thumbs/tray-column.jpg",
-   "bytes": 938374
+   "bytes": 938464
   },
   {
    "key": "packed-column",
@@ -128,7 +128,7 @@
     "total": 41
    },
    "thumb": "thumbs/packed-column.jpg",
-   "bytes": 934679
+   "bytes": 934769
   },
   {
    "key": "vertical-separator",
@@ -159,7 +159,7 @@
     "total": 11
    },
    "thumb": "thumbs/vertical-separator.jpg",
-   "bytes": 890444
+   "bytes": 890534
   },
   {
    "key": "horizontal-separator",
@@ -190,7 +190,7 @@
     "total": 20
    },
    "thumb": "thumbs/horizontal-separator.jpg",
-   "bytes": 888258
+   "bytes": 888348
   },
   {
    "key": "decanter",
@@ -221,7 +221,7 @@
     "total": 21
    },
    "thumb": "thumbs/decanter.jpg",
-   "bytes": 917943
+   "bytes": 918033
   },
   {
    "key": "psa-adsorber",
@@ -252,7 +252,38 @@
     "total": 13
    },
    "thumb": "thumbs/psa-adsorber.jpg",
-   "bytes": 945136
+   "bytes": 945226
+  },
+  {
+   "key": "jacketed-reactor",
+   "file": "jacketed-reactor.html",
+   "specId": "jacketed-reactor",
+   "kicker": {
+    "th": "Equipment3D · ถังกวนมีแจ็กเก็ต",
+    "en": "Equipment3D · Jacketed agitated reactor"
+   },
+   "title": {
+    "th": "Jacketed Agitated Reactor",
+    "en": "Jacketed Agitated Reactor"
+   },
+   "subtitle": {
+    "th": "โมเดลเชิงสอน: ขนาดตาม Towler & Sinnott Ex 19.15–19.16 (ถัง 1.5 m แจ็กเก็ตมีแผ่นเกลียวสูง 1 m น้ำเย็น 32,500 kg/h ใบพัดจาน 0.6 m ที่ 120 rpm) · ชุดขับและซีลตาม Paul et al. (2004)",
+    "en": "Teaching composite: sizes from Towler & Sinnott Ex 19.15–19.16 (1.5 m vessel, 1 m spirally baffled jacket, 32,500 kg/h chilled water, 0.6 m disc turbine at 120 rpm) · drive and seal after Paul et al. (2004)"
+   },
+   "anchor": {
+    "th": "Towler & Sinnott (2022) Ex 19.15–19.16 · Paul et al. (2004) · Bloch & Geitner (1990)",
+    "en": "Towler & Sinnott (2022) Ex 19.15–19.16 · Paul et al. (2004) · Bloch & Geitner (1990)"
+   },
+   "parts": 24,
+   "steps": 15,
+   "faults": 6,
+   "quiz": 10,
+   "check": {
+    "pass": 14,
+    "total": 17
+   },
+   "thumb": "thumbs/jacketed-reactor.jpg",
+   "bytes": 992541
   }
  ]
 }

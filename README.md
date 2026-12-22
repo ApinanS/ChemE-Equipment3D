@@ -14,6 +14,7 @@ Interactive 3D teaching models of chemical process equipment. Every viewer is on
 | `horizontal-separator.html`: horizontal gas–liquid separator (with the Fig. 16.12 weir) | Towler & Sinnott (2022) Ex 16.3; Kister (1990) | 17 / 20 pass |
 | `decanter.html`: vertical liquid–liquid decanter with an adjustable water take-off | Towler & Sinnott (2022) Ex 16.4; Perry & Green (2008) | 12 / 21 pass |
 | `psa-adsorber.html`: PSA adsorption vessel with its four-bed cycle | Towler & Sinnott (2022) Ex 16.1; BP (2002) | 10 / 13 pass |
+| `jacketed-reactor.html`: jacketed agitated reactor with spiral baffle, disc turbine and double seal | Towler & Sinnott (2022) Ex 19.15–19.16; Paul et al. (2004) | 14 / 17 pass |
 
 Each viewer has a **Book check** tab. It compares the live calculation with the textbook answer: 0.5 % tolerance for formula values, 2 % for chart readings. Every point that fails is shown as FAIL with the reason. Several are errors or inconsistencies in the book itself. Nothing was tuned to pass.
 

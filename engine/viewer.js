@@ -68,7 +68,8 @@ export function createViewer(spec) {
   function prepMaterial(m) {
     m.side = THREE.DoubleSide; m.clippingPlanes = []; m.clipShadows = true;
     m.onBeforeCompile = sh => {
-      sh.uniforms.capColor = { value: capColor }; sh.uniforms.cutOn = m.userData.noHatch ? { value: 0 } : cutOn;   // parts the plane does not cut get no hatch
+      sh.uniforms.capColor = { value: m.userData.capColor ? new THREE.Color(m.userData.capColor) : capColor };   // a material may set its own section colour
+      sh.uniforms.cutOn = m.userData.noHatch ? { value: 0 } : cutOn;   // parts the plane does not cut get no hatch
       sh.fragmentShader = 'uniform vec3 capColor;\nuniform float cutOn;\n' + sh.fragmentShader.replace('#include <dithering_fragment>',
         `#include <dithering_fragment>
          if(!gl_FrontFacing && cutOn > 0.5){ float s = step(0.5, fract((gl_FragCoord.x + gl_FragCoord.y) / 9.0));
@@ -260,7 +261,7 @@ export function createViewer(spec) {
   // field disassembly (real work order, with isolation / LOTO first)
   const lotoSpots = spec.lotoAt ? (Array.isArray(spec.lotoAt[0]) ? spec.lotoAt : [spec.lotoAt]) : [];
   const lotoTags = lotoSpots.map(p => { const t = makeLotoTag(); t.position.set(p[0], p[1], p[2]); t.userData = { base: new THREE.Vector3(p[0], p[1], p[2]), part: p[3] }; t.visible = false; scene.add(t); return t; });   // optional 4th entry: part id the tag hangs on
-  const lotoTag = { set visible(v) { lotoTags.forEach(t => { t.visible = v; }); }, get visible() { return lotoTags.some(t => t.visible); }, position: { set() {} } };   // one tag per isolation point
+  const lotoTag = { set visible(v) { lotoTags.forEach((t, i) => { t.visible = Array.isArray(v) ? v.includes(i) : v; }); }, get visible() { return lotoTags.some(t => t.visible); }, position: { set() {} } };   // one tag per isolation point; a step may give loto: [indexes] when only some are locked yet
   function enterField() {
     leavePerf(); S.explodeTarget = 0; S.mode = 'field'; S.step = 0; applyStep(); openPanel(fieldPanel); refreshUI();
   }
@@ -271,7 +272,7 @@ export function createViewer(spec) {
       const st = spec.fieldSteps[i];
       if (st.reset) for (const p of parts.values()) p.target.set(0, 0, 0);   // e.g. 'reassembled'
       for (const id of st.resetParts ?? []) parts.get(id).target.set(0, 0, 0);   // put back only these parts
-      if (st.loto) loto = true; if (st.lotoOff) loto = false;
+      if (st.loto) loto = st.loto; if (st.lotoOff) loto = false;
       for (const m of st.moves ?? []) for (const id of m.parts) parts.get(id).target.add(new THREE.Vector3(...m.by));
       if (i === S.step) hlIds.push(...(st.highlight ?? []), ...(st.moves ?? []).flatMap(m => m.parts));
     }
