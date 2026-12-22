@@ -1,6 +1,6 @@
 {
  "name": "Equipment3D",
- "version": "1.0.0-p4",
+ "version": "1.1.0-c1",
  "license": {
   "code": "MIT",
   "content": "CC BY-NC 4.0"
@@ -98,6 +98,37 @@
    },
    "thumb": "thumbs/tray-column.jpg",
    "bytes": 937948
+  },
+  {
+   "key": "packed-column",
+   "file": "packed-column.html",
+   "specId": "packed-column",
+   "kicker": {
+    "th": "Equipment3D · หอดูดซับแบบ packed",
+    "en": "Equipment3D · Packed absorption column"
+   },
+   "title": {
+    "th": "Packed Absorption Column",
+    "en": "Packed Absorption Column"
+   },
+   "subtitle": {
+    "th": "โมเดลเชิงสอน: ขนาดตาม Towler & Sinnott Ex 17.9 (ดูดซับ SO₂ ด้วยน้ำ, D 1.50 m, INTALOX saddle เซรามิก 38 mm, packing 11 m) วาดเป็นสอง bed กับตัวกระจายซ้ำ · ชิ้นส่วนภายในตาม Towler §17.14.5 และ Kister ch. 8",
+    "en": "Teaching composite: sizes from Towler & Sinnott Ex 17.9 (SO₂ absorbed in water, D 1.50 m, 38 mm ceramic INTALOX saddles, 11 m of packing) drawn as two beds with a redistributor · internals after Towler §17.14.5 and Kister ch. 8"
+   },
+   "anchor": {
+    "th": "Towler & Sinnott (2022) Ex 17.9 · Kister (1990)",
+    "en": "Towler & Sinnott (2022) Ex 17.9 · Kister (1990)"
+   },
+   "parts": 15,
+   "steps": 11,
+   "faults": 6,
+   "quiz": 10,
+   "check": {
+    "pass": 26,
+    "total": 41
+   },
+   "thumb": "thumbs/packed-column.jpg",
+   "bytes": 934123
   }
  ]
 }

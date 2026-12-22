@@ -9,6 +9,7 @@ Interactive 3D teaching models of chemical process equipment. Every viewer is on
 | `pump.html`: centrifugal pump, API 610 OH1 | Towler & Sinnott (2022) Ex 20.6–20.8; API 610; ASME B73.1M | 9 / 13 pass |
 | `hx-aes.html`: shell & tube heat exchanger, TEMA AES | Towler & Sinnott (2022) Ex 19.3; TEMA (2019) | 13 / 17 pass |
 | `tray-column.html`: sieve-tray distillation column | Towler & Sinnott (2022) Ex 17.6; Kister (1990) | 23 / 34 pass |
+| `packed-column.html`: packed absorption column (random packing) | Towler & Sinnott (2022) Ex 17.9; Kister (1990) | 26 / 41 pass |
 
 Each viewer has a **Book check** tab. It compares the live calculation with the textbook answer: 0.5 % tolerance for formula values, 2 % for chart readings. Every point that fails is shown as FAIL with the reason. Several are errors or inconsistencies in the book itself. Nothing was tuned to pass.
 

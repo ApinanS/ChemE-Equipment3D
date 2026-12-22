@@ -6,6 +6,7 @@ const EQUIPMENT = [
   ['pump', 'equipment/pump/entry.js', 'Centrifugal Pump (OH1) — Equipment3D'],
   ['hx-aes', 'equipment/hx/entry.js', 'Shell & Tube HX (TEMA AES) — Equipment3D'],
   ['tray-column', 'equipment/tray/entry.js', 'Sieve-Tray Column — Equipment3D'],
+  ['packed-column', 'equipment/packed/entry.js', 'Packed Absorption Column — Equipment3D'],
 ];
 async function one(id, entry, out, title) {
   const r = await build({ entryPoints: [entry], bundle: true, format: 'iife', minify: true, write: false, legalComments: 'eof',

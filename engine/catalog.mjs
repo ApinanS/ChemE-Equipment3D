@@ -5,8 +5,9 @@ const ITEMS = [   // key = file stem used by decks: equipment3d/<key>.html
   { key: 'pump', spec: 'equipment/pump/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 20.6–20.8 · API 610 · ASME B73.1M', en: 'Towler & Sinnott (2022) Ex 20.6–20.8 · API 610 · ASME B73.1M' } },
   { key: 'hx-aes', spec: 'equipment/hx/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 19.3 · TEMA (2019)', en: 'Towler & Sinnott (2022) Ex 19.3 · TEMA (2019)' } },
   { key: 'tray-column', spec: 'equipment/tray/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 17.6 · Kister (1990)', en: 'Towler & Sinnott (2022) Ex 17.6 · Kister (1990)' } },
+  { key: 'packed-column', spec: 'equipment/packed/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 17.9 · Kister (1990)', en: 'Towler & Sinnott (2022) Ex 17.9 · Kister (1990)' } },
 ];
-const VERSION = '1.0.0-p4';
+const VERSION = '1.1.0-c1';
 const items = [];
 for (const it of ITEMS) {
   const out = `/tmp/cat_${it.key}.mjs`;
