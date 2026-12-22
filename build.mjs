@@ -7,6 +7,8 @@ const EQUIPMENT = [
   ['hx-aes', 'equipment/hx/entry.js', 'Shell & Tube HX (TEMA AES) — Equipment3D'],
   ['tray-column', 'equipment/tray/entry.js', 'Sieve-Tray Column — Equipment3D'],
   ['packed-column', 'equipment/packed/entry.js', 'Packed Absorption Column — Equipment3D'],
+  ['vertical-separator', 'equipment/vsep/entry.js', 'Vertical Gas–Liquid Separator — Equipment3D'],
+  ['horizontal-separator', 'equipment/hsep/entry.js', 'Horizontal Gas–Liquid Separator — Equipment3D'],
 ];
 async function one(id, entry, out, title) {
   const r = await build({ entryPoints: [entry], bundle: true, format: 'iife', minify: true, write: false, legalComments: 'eof',
