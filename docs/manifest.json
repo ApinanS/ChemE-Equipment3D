@@ -1,6 +1,6 @@
 {
  "name": "Equipment3D",
- "version": "1.7.0-a2",
+ "version": "1.8.0-a3",
  "license": {
   "code": "MIT",
   "content": "CC BY-NC 4.0"
@@ -35,7 +35,7 @@
     "total": 13
    },
    "thumb": "thumbs/pump.jpg",
-   "bytes": 900041
+   "bytes": 900134
   },
   {
    "key": "hx-aes",
@@ -66,7 +66,7 @@
     "total": 17
    },
    "thumb": "thumbs/hx-aes.jpg",
-   "bytes": 914327
+   "bytes": 914420
   },
   {
    "key": "tray-column",
@@ -97,7 +97,7 @@
     "total": 34
    },
    "thumb": "thumbs/tray-column.jpg",
-   "bytes": 938464
+   "bytes": 938557
   },
   {
    "key": "packed-column",
@@ -128,7 +128,7 @@
     "total": 41
    },
    "thumb": "thumbs/packed-column.jpg",
-   "bytes": 934769
+   "bytes": 934862
   },
   {
    "key": "vertical-separator",
@@ -159,7 +159,7 @@
     "total": 11
    },
    "thumb": "thumbs/vertical-separator.jpg",
-   "bytes": 890534
+   "bytes": 890627
   },
   {
    "key": "horizontal-separator",
@@ -190,7 +190,7 @@
     "total": 20
    },
    "thumb": "thumbs/horizontal-separator.jpg",
-   "bytes": 888348
+   "bytes": 888441
   },
   {
    "key": "decanter",
@@ -221,7 +221,7 @@
     "total": 21
    },
    "thumb": "thumbs/decanter.jpg",
-   "bytes": 918033
+   "bytes": 918126
   },
   {
    "key": "psa-adsorber",
@@ -252,7 +252,7 @@
     "total": 13
    },
    "thumb": "thumbs/psa-adsorber.jpg",
-   "bytes": 945226
+   "bytes": 945319
   },
   {
    "key": "jacketed-reactor",
@@ -283,7 +283,7 @@
     "total": 17
    },
    "thumb": "thumbs/jacketed-reactor.jpg",
-   "bytes": 992541
+   "bytes": 992634
   },
   {
    "key": "plate-hx",
@@ -314,7 +314,38 @@
     "total": 46
    },
    "thumb": "thumbs/plate-hx.jpg",
-   "bytes": 989861
+   "bytes": 989954
+  },
+  {
+   "key": "air-cooler",
+   "file": "air-cooler.html",
+   "specId": "air-cooler",
+   "kicker": {
+    "th": "Equipment3D · เครื่องแลกเปลี่ยนความร้อนระบายด้วยอากาศ",
+    "en": "Equipment3D · Air-cooled heat exchanger"
+   },
+   "title": {
+    "th": "Forced-Draft Air-Cooled Exchanger",
+    "en": "Forced-Draft Air-Cooled Exchanger"
+   },
+   "subtitle": {
+    "th": "โมเดลเชิงสอน: งานและท่อตาม Towler & Sinnott Ex 19.14 (เมทานอล 100,000 kg/h จาก 95 เป็น 40 °C ด้วยอากาศ 34 °C สามเครื่องขนานกัน เครื่องละ 150 ท่อ ยาว 18 m) · วาดละเอียดหนึ่ง bay จากหก · ชิ้นส่วนตาม API 661 และ GPSA",
+    "en": "Teaching composite: duty and tubes from Towler & Sinnott Ex 19.14 (100,000 kg/h methanol from 95 to 40 °C with air at 34 °C, three coolers in parallel, 150 tubes of 18 m each) · one bay of six in detail · parts after API 661 and GPSA"
+   },
+   "anchor": {
+    "th": "Towler & Sinnott (2022) Ex 19.14 · API Std 661 (2002) · GPSA Section 10 · Eads Cooling (2022)",
+    "en": "Towler & Sinnott (2022) Ex 19.14 · API Std 661 (2002) · GPSA Section 10 · Eads Cooling (2022)"
+   },
+   "parts": 27,
+   "steps": 16,
+   "faults": 6,
+   "quiz": 10,
+   "check": {
+    "pass": 47,
+    "total": 48
+   },
+   "thumb": "thumbs/air-cooler.jpg",
+   "bytes": 1006276
   }
  ]
 }

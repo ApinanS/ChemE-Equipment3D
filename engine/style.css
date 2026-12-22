@@ -3,10 +3,10 @@ html,body{margin:0;height:100%;font-family:system-ui,"Segoe UI","Leelawadee UI",
 .eq-root{display:flex;height:100vh;width:100vw;overflow:hidden}
 .eq-stage{position:relative;flex:1;min-width:0}
 .eq-stage canvas{display:block}
-.eq-head{position:absolute;left:18px;top:14px;pointer-events:none;max-width:36%}.eq-sub{text-shadow:0 0 4px #f3f4f6}
-.eq-kicker{font-size:11px;letter-spacing:.08em;color:#6b7280;text-transform:uppercase}
+.eq-head{position:absolute;left:18px;top:14px;pointer-events:none;max-width:36%}.eq-sub,.eq-kicker{text-shadow:0 0 2px #f3f4f6,0 0 3px #f3f4f6,0 0 5px #f3f4f6,0 0 8px #f3f4f6,0 0 12px #f3f4f6,0 0 16px #f3f4f6}
+.eq-kicker{font-size:11px;letter-spacing:.08em;color:#374151;text-transform:uppercase}
 .eq-head h1{margin:2px 0 0;font-size:24px;font-weight:700}
-.eq-sub{font-size:13px;color:#4b5563}
+.eq-sub{font-size:13px;color:#1f2937}
 .eq-bar{position:absolute;right:14px;top:14px;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:58%;background:#ffffffd9;padding:6px;border-radius:10px;box-shadow:0 1px 6px #0002}
 .eq-btn{border:1px solid #d1d5db;background:#fff;border-radius:7px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
 .eq-btn:hover{background:#f9fafb}.eq-btn:disabled{opacity:.45;cursor:default}
