@@ -171,7 +171,7 @@ export function createViewer(spec) {
     setGhost(null);
     for (const [id, p] of parts) p.obj.traverse(o => {
       if (!o.isMesh) return; const on = ids.includes(id);
-      if (on && !o.userData.hlMat) { o.userData.baseMat = o.material; o.material = o.material.clone(); o.material.emissive = hl; o.material.emissiveIntensity = 0.45; o.material.onBeforeCompile = o.userData.baseMat.onBeforeCompile; o.material.clippingPlanes = o.userData.baseMat.clippingPlanes; o.userData.hlMat = o.material; }
+      if (on && !o.userData.hlMat && o.material.emissive) { o.userData.baseMat = o.material; o.material = o.material.clone(); o.material.emissive = hl; o.material.emissiveIntensity = 0.45; o.material.onBeforeCompile = o.userData.baseMat.onBeforeCompile; o.material.clippingPlanes = o.userData.baseMat.clippingPlanes; o.userData.hlMat = o.material; }
       if (!on && o.userData.hlMat) { o.material = o.userData.baseMat; o.userData.hlMat = null; }
     });
   }
@@ -355,9 +355,9 @@ export function createViewer(spec) {
   // ---------- loop ----------
   let last = performance.now(), fpsAcc = 0, fpsN = 0;
   function tick(now) {
+    if (!staticMode) requestAnimationFrame(tick);   // first, so that one failed frame cannot stop the loop
     const dt = Math.min(0.05, (now - last) / 1000); last = now; update(dt); renderer.render(scene, camera);
     fpsAcc += dt; fpsN++; if (fpsAcc > 0.5 && S.showFps) { const i = renderer.info.render; fpsBox.textContent = `${(fpsN / fpsAcc).toFixed(0)} fps · ${i.triangles.toLocaleString()} tris · ${i.calls} calls`; fpsAcc = 0; fpsN = 0; }
-    if (!staticMode) requestAnimationFrame(tick);
   }
   function update(dt) {
     if (S.playing) S.t += dt;
@@ -376,7 +376,7 @@ export function createViewer(spec) {
     controls.update();
   }
 
-  const api = { THREE, scene, model, parts, camera, renderer, S, L, get lang() { return lang; }, drawChart, rerenderPanel, setHighlight,
+  const api = { THREE, scene, model, parts, camera, controls, renderer, S, L, get lang() { return lang; }, drawChart, rerenderPanel, setHighlight,
     setSpeed: s => { S.speed = s; }, setFlowRate: r => { S.flowRate = r; },
     renderOnce: (n = 1) => { for (let i = 0; i < n; i++) { update(1 / 30); renderer.render(scene, camera); } },
     info: () => ({ triangles: renderer.info.render.triangles, calls: renderer.info.render.calls, parts: parts.size, lang }),

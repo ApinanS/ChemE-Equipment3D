@@ -1,6 +1,6 @@
 {
  "name": "Equipment3D",
- "version": "1.4.0-c5",
+ "version": "1.5.0-c6",
  "license": {
   "code": "MIT",
   "content": "CC BY-NC 4.0"
@@ -35,7 +35,7 @@
     "total": 13
    },
    "thumb": "thumbs/pump.jpg",
-   "bytes": 899917
+   "bytes": 899951
   },
   {
    "key": "hx-aes",
@@ -66,7 +66,7 @@
     "total": 17
    },
    "thumb": "thumbs/hx-aes.jpg",
-   "bytes": 914203
+   "bytes": 914237
   },
   {
    "key": "tray-column",
@@ -97,7 +97,7 @@
     "total": 34
    },
    "thumb": "thumbs/tray-column.jpg",
-   "bytes": 938340
+   "bytes": 938374
   },
   {
    "key": "packed-column",
@@ -128,7 +128,7 @@
     "total": 41
    },
    "thumb": "thumbs/packed-column.jpg",
-   "bytes": 934645
+   "bytes": 934679
   },
   {
    "key": "vertical-separator",
@@ -159,7 +159,7 @@
     "total": 11
    },
    "thumb": "thumbs/vertical-separator.jpg",
-   "bytes": 890410
+   "bytes": 890444
   },
   {
    "key": "horizontal-separator",
@@ -190,7 +190,7 @@
     "total": 20
    },
    "thumb": "thumbs/horizontal-separator.jpg",
-   "bytes": 888224
+   "bytes": 888258
   },
   {
    "key": "decanter",
@@ -221,7 +221,38 @@
     "total": 21
    },
    "thumb": "thumbs/decanter.jpg",
-   "bytes": 917909
+   "bytes": 917943
+  },
+  {
+   "key": "psa-adsorber",
+   "file": "psa-adsorber.html",
+   "specId": "psa-adsorber",
+   "kicker": {
+    "th": "Equipment3D · ถังดูดซับ PSA",
+    "en": "Equipment3D · PSA adsorption vessel"
+   },
+   "title": {
+    "th": "Pressure Swing Adsorption Vessel",
+    "en": "Pressure Swing Adsorption Vessel"
+   },
+   "subtitle": {
+    "th": "โมเดลเชิงสอน: ขนาดตาม Towler & Sinnott Ex 16.1 (แยกมีเทน 40 % ออกจากแก๊สผสมไฮโดรเจน 1000 kmol/h ด้วย zeolite 5A สี่ถัง 2.74 × 11.0 m) · ถัง A ละเอียด อีกสามถังแบบย่อ",
+    "en": "Teaching composite: sizes from Towler & Sinnott Ex 16.1 (40 % methane removed from 1000 kmol/h of hydrogen-rich gas on zeolite 5A, four vessels 2.74 × 11.0 m) · vessel A in detail, the other three simplified"
+   },
+   "anchor": {
+    "th": "Towler & Sinnott (2022) Ex 16.1 · BP (2002) · Kister (1990)",
+    "en": "Towler & Sinnott (2022) Ex 16.1 · BP (2002) · Kister (1990)"
+   },
+   "parts": 18,
+   "steps": 12,
+   "faults": 5,
+   "quiz": 10,
+   "check": {
+    "pass": 10,
+    "total": 13
+   },
+   "thumb": "thumbs/psa-adsorber.jpg",
+   "bytes": 945136
   }
  ]
 }

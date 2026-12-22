@@ -10,6 +10,7 @@ const EQUIPMENT = [
   ['vertical-separator', 'equipment/vsep/entry.js', 'Vertical Gas–Liquid Separator — Equipment3D'],
   ['horizontal-separator', 'equipment/hsep/entry.js', 'Horizontal Gas–Liquid Separator — Equipment3D'],
   ['decanter', 'equipment/decanter/entry.js', 'Vertical Liquid–Liquid Decanter — Equipment3D'],
+  ['psa-adsorber', 'equipment/psa/entry.js', 'PSA Adsorption Vessel — Equipment3D'],
 ];
 async function one(id, entry, out, title) {
   const r = await build({ entryPoints: [entry], bundle: true, format: 'iife', minify: true, write: false, legalComments: 'eof',
