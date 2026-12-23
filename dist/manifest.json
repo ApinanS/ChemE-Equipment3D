@@ -1,6 +1,6 @@
 {
  "name": "Equipment3D",
- "version": "1.10.0-a5",
+ "version": "1.11.0-c7",
  "license": {
   "code": "MIT",
   "content": "CC BY-NC 4.0"
@@ -408,6 +408,37 @@
    },
    "thumb": "thumbs/thermosiphon-reboiler.jpg",
    "bytes": 1100934
+  },
+  {
+   "key": "reverse-osmosis",
+   "file": "reverse-osmosis.html",
+   "specId": "reverse-osmosis",
+   "kicker": {
+    "th": "Equipment3D · reverse osmosis แบบม้วน",
+    "en": "Equipment3D · Spiral-wound reverse osmosis"
+   },
+   "title": {
+    "th": "Reverse Osmosis (RO)",
+    "en": "Reverse Osmosis (RO)"
+   },
+   "subtitle": {
+    "th": "โมเดลเชิงสอน: Towler & Sinnott Ex 16.6 (น้ำทะเล 3.5 wt% ที่ 60 atm ผลิตน้ำ 50 kg/s ต่ำกว่า 20 ppm) · element 8 นิ้วตามคู่มือ FilmTec · แสดง rack หนึ่งชุดของขั้นที่หนึ่ง",
+    "en": "Teaching composite: Towler & Sinnott Ex 16.6 (sea water of 3.5 wt% at 60 atm, 50 kg/s of product below 20 ppm) · 8-inch elements after the FilmTec manual · one rack of the first stage shown"
+   },
+   "anchor": {
+    "th": "Towler & Sinnott (2022) Ex 16.6 · FilmTec manual (2021) · Kucera (2010)",
+    "en": "Towler & Sinnott (2022) Ex 16.6 · FilmTec manual (2021) · Kucera (2010)"
+   },
+   "parts": 37,
+   "steps": 15,
+   "faults": 8,
+   "quiz": 10,
+   "check": {
+    "pass": 26,
+    "total": 29
+   },
+   "thumb": "thumbs/reverse-osmosis.jpg",
+   "bytes": 1023447
   }
  ]
 }

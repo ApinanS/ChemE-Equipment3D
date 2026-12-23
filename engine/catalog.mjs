@@ -15,8 +15,9 @@ const ITEMS = [   // key = file stem used by decks: equipment3d/<key>.html
   { key: 'air-cooler', spec: 'equipment/ache/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 19.14 · API Std 661 (2002) · GPSA Section 10 · Eads Cooling (2022)', en: 'Towler & Sinnott (2022) Ex 19.14 · API Std 661 (2002) · GPSA Section 10 · Eads Cooling (2022)' } },
   { key: 'kettle-reboiler', spec: 'equipment/kettle/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 19.12 · TEMA (2019) · Kister (1990) · EPRI (2002)', en: 'Towler & Sinnott (2022) Ex 19.12 · TEMA (2019) · Kister (1990) · EPRI (2002)' } },
   { key: 'thermosiphon-reboiler', spec: 'equipment/tsr/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 19.11 · Kister (1990) · TEMA (2019)', en: 'Towler & Sinnott (2022) Ex 19.11 · Kister (1990) · TEMA (2019)' } },
+  { key: 'reverse-osmosis', spec: 'equipment/ro/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 16.6 · FilmTec manual (2021) · Kucera (2010)', en: 'Towler & Sinnott (2022) Ex 16.6 · FilmTec manual (2021) · Kucera (2010)' } },
 ];
-const VERSION = '1.10.0-a5';
+const VERSION = '1.11.0-c7';
 const items = [];
 for (const it of ITEMS) {
   const out = `/tmp/cat_${it.key}.mjs`;

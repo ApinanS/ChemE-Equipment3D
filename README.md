@@ -19,6 +19,7 @@ Interactive 3D teaching models of chemical process equipment. Every viewer is on
 | `air-cooler.html`: forced-draft air-cooled exchanger, one bay of six in detail | Towler & Sinnott (2022) Ex 19.14; API Std 661 (2002); GPSA Section 10; Eads Cooling (2022) | 47 / 48 pass |
 | `kettle-reboiler.html`: kettle reboiler used as a butane vaporizer, 26 U-tubes | Towler & Sinnott (2022) Ex 19.12; TEMA (2019); Kister (1990); EPRI (2002) | 20 / 29 pass |
 | `thermosiphon-reboiler.html`: vertical thermosiphon reboiler, 246 tubes, C4–C5 column bottoms | Towler & Sinnott (2022) Ex 19.11 and 19.10; Kister (1990); TEMA (2019) | 51 / 65 pass |
+| `reverse-osmosis.html`: spiral-wound reverse osmosis rack for sea water, one vessel of six elements in detail | Towler & Sinnott (2022) Ex 16.6; FilmTec manual (2021); Kucera (2010) | 26 / 29 pass |
 
 Each viewer has a **Book check** tab. It compares the live calculation with the textbook answer: 0.5 % tolerance for formula values, 2 % for chart readings. Every point that fails is shown as FAIL with the reason. Several are errors or inconsistencies in the book itself. Nothing was tuned to pass.
 
