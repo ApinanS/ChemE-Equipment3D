@@ -331,7 +331,7 @@ export function createViewer(spec) {
   function applyCut() {
     cutOn.value = S.cut ? 1 : 0;
     for (const m of mats) m.clippingPlanes = S.cut ? [cutPlane] : [];
-    for (const p of parts.values()) if (p.def.noCut) p.obj.traverse(o => { if (o.isMesh) { const m = o.material; m.clippingPlanes = []; } });
+    for (const p of parts.values()) if (p.def.noCut) p.obj.traverse(o => { if (o.isMesh) { const m = o.material; m.clippingPlanes = []; if (o.userData.hlMat) o.userData.baseMat.clippingPlanes = []; if (o.userData.ghosted) o.userData.preGhost.clippingPlanes = []; } });   // also the material under a highlight or a ghost
     for (const p of parts.values()) p.obj.traverse(o => { if (o.isMesh && o.userData.hlMat) o.material.clippingPlanes = S.cut && !p.def.noCut ? [cutPlane] : []; });
   }
 

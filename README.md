@@ -24,6 +24,7 @@ Interactive 3D teaching models of chemical process equipment. Every viewer is on
 | `ion-exchange.html`: two ion exchange columns for thiocyanate with caustic station, one in detail, with breakthrough curve | Towler & Sinnott (2022) Ex 16.7; Perry’s (2008); Kirk-Othmer vol. 14; Purolite | 13 / 13 pass |
 | `liquid-extraction.html`: six-stage mixer-settler train for acetone, stage 1 in detail, with triangle diagram, mixer and settler size | Towler & Sinnott (2022) Ex 17.10; Treybal (1951, 1980); Perry’s (2008) | 39 / 69 pass |
 | `fixed-bed-reactor.html`: six catalyst beds in one vessel with cold hydrogen between them, benzene to cyclohexane, with heat balance, equilibrium and catalyst change | Towler & Sinnott (2022) Ex 15.4; Rase (1990, 2000); Trambouze & Euzen (2004) | 55 / 58 pass |
+| `falling-film-evaporator.html`: 37 tubes with a juice film inside and steam outside, distributor plate, separator and condenser, with steam use, several effects, wetting of the tubes and cleaning by water jet | Towler & Sinnott (2022) Ex 16.5; McCabe et al. (1993) Ex 16.1, 16.2; Minton (1986) | 26 / 26 pass |
 
 Each viewer has a **Book check** tab. It compares the live calculation with the textbook answer: 0.5 % tolerance for formula values, 2 % for chart readings. Every point that fails is shown as FAIL with the reason. Several are errors or inconsistencies in the book itself. Nothing was tuned to pass.
 
@@ -116,6 +117,8 @@ The thumbnails in `dist/thumbs/` are committed images rendered from the viewers 
 - Trambouze, P., & Euzen, J.-P. (2004). *Chemical reactors: From design to operation*. Editions Technip.
 - Bartholomew, C. H., & Farrauto, R. J. (2006). *Fundamentals of industrial catalytic processes* (2nd ed.). Wiley.
 - American Petroleum Institute. (2008). *API RP 941: Steels for hydrogen service at elevated temperatures and pressures* (7th ed.).
+- McCabe, W. L., Smith, J. C., & Harriott, P. (1993). *Unit operations of chemical engineering* (5th ed.). McGraw-Hill.
+- Minton, P. E. (1986). *Handbook of evaporation technology*. Noyes Publications.
 - National Fire Protection Association. (2000). *NFPA 77: Recommended practice on static electricity*.
 - OSHA. 29 CFR 1910.146 and 1910.147.
 

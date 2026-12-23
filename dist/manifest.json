@@ -1,6 +1,6 @@
 {
  "name": "Equipment3D",
- "version": "1.15.0-e1",
+ "version": "1.16.0-a8",
  "license": {
   "code": "MIT",
   "content": "CC BY-NC 4.0"
@@ -35,7 +35,7 @@
     "total": 13
    },
    "thumb": "thumbs/pump.jpg",
-   "bytes": 900167
+   "bytes": 900284
   },
   {
    "key": "hx-aes",
@@ -66,7 +66,7 @@
     "total": 17
    },
    "thumb": "thumbs/hx-aes.jpg",
-   "bytes": 914453
+   "bytes": 914570
   },
   {
    "key": "tray-column",
@@ -97,7 +97,7 @@
     "total": 34
    },
    "thumb": "thumbs/tray-column.jpg",
-   "bytes": 938590
+   "bytes": 938707
   },
   {
    "key": "packed-column",
@@ -128,7 +128,7 @@
     "total": 41
    },
    "thumb": "thumbs/packed-column.jpg",
-   "bytes": 934895
+   "bytes": 935012
   },
   {
    "key": "vertical-separator",
@@ -159,7 +159,7 @@
     "total": 11
    },
    "thumb": "thumbs/vertical-separator.jpg",
-   "bytes": 890660
+   "bytes": 890777
   },
   {
    "key": "horizontal-separator",
@@ -190,7 +190,7 @@
     "total": 20
    },
    "thumb": "thumbs/horizontal-separator.jpg",
-   "bytes": 888474
+   "bytes": 888591
   },
   {
    "key": "decanter",
@@ -221,7 +221,7 @@
     "total": 21
    },
    "thumb": "thumbs/decanter.jpg",
-   "bytes": 918159
+   "bytes": 918276
   },
   {
    "key": "psa-adsorber",
@@ -252,7 +252,7 @@
     "total": 13
    },
    "thumb": "thumbs/psa-adsorber.jpg",
-   "bytes": 945352
+   "bytes": 945469
   },
   {
    "key": "jacketed-reactor",
@@ -283,7 +283,7 @@
     "total": 17
    },
    "thumb": "thumbs/jacketed-reactor.jpg",
-   "bytes": 992667
+   "bytes": 992784
   },
   {
    "key": "plate-hx",
@@ -314,7 +314,7 @@
     "total": 46
    },
    "thumb": "thumbs/plate-hx.jpg",
-   "bytes": 989987
+   "bytes": 990104
   },
   {
    "key": "air-cooler",
@@ -345,7 +345,7 @@
     "total": 48
    },
    "thumb": "thumbs/air-cooler.jpg",
-   "bytes": 1006309
+   "bytes": 1006426
   },
   {
    "key": "kettle-reboiler",
@@ -376,7 +376,7 @@
     "total": 29
    },
    "thumb": "thumbs/kettle-reboiler.jpg",
-   "bytes": 1035460
+   "bytes": 1035577
   },
   {
    "key": "thermosiphon-reboiler",
@@ -407,7 +407,7 @@
     "total": 65
    },
    "thumb": "thumbs/thermosiphon-reboiler.jpg",
-   "bytes": 1100934
+   "bytes": 1101051
   },
   {
    "key": "reverse-osmosis",
@@ -438,7 +438,7 @@
     "total": 29
    },
    "thumb": "thumbs/reverse-osmosis.jpg",
-   "bytes": 1023447
+   "bytes": 1023564
   },
   {
    "key": "cyclone",
@@ -469,7 +469,7 @@
     "total": 34
    },
    "thumb": "thumbs/cyclone.jpg",
-   "bytes": 1037207
+   "bytes": 1037324
   },
   {
    "key": "ion-exchange",
@@ -500,7 +500,7 @@
     "total": 13
    },
    "thumb": "thumbs/ion-exchange.jpg",
-   "bytes": 1051844
+   "bytes": 1051961
   },
   {
    "key": "liquid-extraction",
@@ -531,7 +531,7 @@
     "total": 69
    },
    "thumb": "thumbs/liquid-extraction.jpg",
-   "bytes": 1062130
+   "bytes": 1062249
   },
   {
    "key": "fixed-bed-reactor",
@@ -562,7 +562,38 @@
     "total": 58
    },
    "thumb": "thumbs/fixed-bed-reactor.jpg",
-   "bytes": 1065892
+   "bytes": 1066009
+  },
+  {
+   "key": "falling-film-evaporator",
+   "file": "falling-film-evaporator.html",
+   "specId": "falling-film-evaporator",
+   "kicker": {
+    "th": "Equipment3D · ถ่ายเทความร้อน",
+    "en": "Equipment3D · Heat transfer"
+   },
+   "title": {
+    "th": "Falling-Film Evaporator",
+    "en": "Falling-Film Evaporator"
+   },
+   "subtitle": {
+    "th": "โมเดลเชิงสอน: Towler & Sinnott Ex 16.5 (น้ำแอปเปิล 4,000 kg/h ระเหย 40 % ด้วยไอน้ำ 120 °C ที่ 100 °C) · 978 kW · 32.6 m² · ท่อ 37 ท่อ ยาว 5.6 m เลือกโดยผู้จัดทำ",
+    "en": "Teaching composite: Towler & Sinnott Ex 16.5 (4,000 kg/h of apple juice, 40 % evaporated at 100 °C with steam at 120 °C) · 978 kW · 32.6 m² · 37 tubes of 5.6 m chosen by the author"
+   },
+   "anchor": {
+    "th": "Towler & Sinnott (2022) Ex 16.5 · McCabe et al. (1993) Ex 16.1, 16.2 · Minton (1986)",
+    "en": "Towler & Sinnott (2022) Ex 16.5 · McCabe et al. (1993) Ex 16.1, 16.2 · Minton (1986)"
+   },
+   "parts": 34,
+   "steps": 14,
+   "faults": 6,
+   "quiz": 10,
+   "check": {
+    "pass": 26,
+    "total": 26
+   },
+   "thumb": "thumbs/falling-film-evaporator.jpg",
+   "bytes": 1033511
   }
  ]
 }

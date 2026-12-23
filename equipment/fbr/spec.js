@@ -337,7 +337,7 @@ export default {
   lotoAt: [...VLV.map((v, i) => [v[1] + TV[Math.min(i, 3) + (i > 7 ? i - 7 : 0)][0], v[2] + TV[Math.min(i, 3) + (i > 7 ? i - 7 : 0)][1], v[3] + 0.10, 'valves']), ...BLD.map((b, i) => [b[0] + TB_[Math.min(i, 3) + (i > 7 ? 1 : 0)][0], b[1] + TB_[Math.min(i, 3) + (i > 7 ? 1 : 0)][1], 0.32 + b[4], 'blinds'])],
   lotoScale: 4, onStep, onFrame, viewDir: [0.18, 0.10, 1], viewDist: 1.02,
   refs: [
-    '<b>Towler, G.; Sinnott, R.</b> <i>Chemical Engineering Design</i>, 6th ed., Butterworth-Heinemann, 2022. Ex 15.4, pp. 550–553 (Tables 15.8–15.10); Fig. 15.45, p. 555; fixed-bed reactors, pp. 535–536 (Eq. 15.28, Fig. 15.28); deactivation, pp. 546–547 (Table 15.7).',
+    '<b>Towler, G.; Sinnott, R.</b> <i>Chemical Engineering Design</i>, 3rd ed., Butterworth-Heinemann, 2022. Ex 15.4, pp. 550–553 (Tables 15.8–15.10); Fig. 15.45, p. 555; fixed-bed reactors, pp. 535–536 (Eq. 15.28, Fig. 15.28); deactivation, pp. 546–547 (Table 15.7).',
     '<b>Rase, H. F.</b> <i>Fixed-Bed Reactor Design and Diagnostics</i>, Butterworths, 1990. Figs. 1.1 and 1.3, pp. 4, 6: layers of balls, screens, quench ring and catalyst drop pipe (ammonia reactor).',
     '<b>Trambouze, P.; Euzen, J.-P.</b> <i>Chemical Reactors: From Design to Operation</i>, Technip, 2004. pp. 429–433 (Figs. 7.5–7.7), 445–446, 514–516.',
     '<b>Rase, H. F.</b> <i>Handbook of Commercial Catalysts</i>, CRC Press, 2000. Benzene to cyclohexane, pp. 122–124; sock loading, p. 416.',
