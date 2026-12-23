@@ -21,6 +21,7 @@ Interactive 3D teaching models of chemical process equipment. Every viewer is on
 | `thermosiphon-reboiler.html`: vertical thermosiphon reboiler, 246 tubes, C4–C5 column bottoms | Towler & Sinnott (2022) Ex 19.11 and 19.10; Kister (1990); TEMA (2019) | 51 / 65 pass |
 | `reverse-osmosis.html`: spiral-wound reverse osmosis rack for sea water, one vessel of six elements in detail | Towler & Sinnott (2022) Ex 16.6; FilmTec manual (2021); Kucera (2010) | 26 / 29 pass |
 | `cyclone.html`: four Stairmand gas cyclones in parallel with rotary valves and fan, one in detail | Towler & Sinnott (2022) Ex 18.2; Rhodes (2008); Schifftner (2013) | 19 / 34 pass |
+| `ion-exchange.html`: two ion exchange columns for thiocyanate with caustic station, one in detail, with breakthrough curve | Towler & Sinnott (2022) Ex 16.7; Perry’s (2008); Kirk-Othmer vol. 14; Purolite | 13 / 13 pass |
 
 Each viewer has a **Book check** tab. It compares the live calculation with the textbook answer: 0.5 % tolerance for formula values, 2 % for chart readings. Every point that fails is shown as FAIL with the reason. Several are errors or inconsistencies in the book itself. Nothing was tuned to pass.
 
@@ -98,6 +99,12 @@ The thumbnails in `dist/thumbs/` are committed images rendered from the viewers 
 - Schifftner, K. C. (2013). *Air pollution control equipment selection guide* (2nd ed.). CRC Press.
 - Center for Chemical Process Safety. (2005). *Guidelines for safe handling of powders and bulk solids*. AIChE.
 - Green, D. W., & Perry, R. H. (Eds.). (2008). *Perry’s chemical engineers’ handbook* (8th ed.). McGraw-Hill.
+- LeVan, M. D., & Carta, G. (2008). Adsorption and ion exchange. In *Perry’s chemical engineers’ handbook* (8th ed., Section 16). McGraw-Hill.
+- *Kirk-Othmer encyclopedia of chemical technology*, vol. 14, Ion exchange. Wiley.
+- Purolite. *Loading and commissioning of ion exchange resins* (P-000184).
+- Dow. *DOWEX ion exchange resins: Practical guidelines* (Form 177-01537-803); *Backwash flow rate calculations* (Form 177-01753-698).
+- DuPont. (2020). *Ion exchange resins: Recommended operating conditions for separate beds in water treatment* (Form 45-D01131-en, Rev. 4).
+- US Patent 4,999,113 (1991).
 - National Fire Protection Association. (2000). *NFPA 77: Recommended practice on static electricity*.
 - OSHA. 29 CFR 1910.146 and 1910.147.
 

@@ -1,6 +1,6 @@
 {
  "name": "Equipment3D",
- "version": "1.12.0-d1",
+ "version": "1.13.0-c8",
  "license": {
   "code": "MIT",
   "content": "CC BY-NC 4.0"
@@ -470,6 +470,37 @@
    },
    "thumb": "thumbs/cyclone.jpg",
    "bytes": 1037207
+  },
+  {
+   "key": "ion-exchange",
+   "file": "ion-exchange.html",
+   "specId": "ion-exchange",
+   "kicker": {
+    "th": "Equipment3D · การแลกเปลี่ยนไอออน",
+    "en": "Equipment3D · Ion exchange"
+   },
+   "title": {
+    "th": "Ion Exchange Column",
+    "en": "Ion Exchange Column"
+   },
+   "subtitle": {
+    "th": "โมเดลเชิงสอน: Towler & Sinnott Ex 16.7 (สารละลาย 40 m³/h มี thiocyanate 10 g/L สองคอลัมน์ รอบละ 2 h) · ชั้นเรซิน 1.45 × 5.8 m ฟื้นฟูด้วย NaOH 4 % · คอลัมน์ขวาแสดงรายละเอียด",
+    "en": "Teaching composite: Towler & Sinnott Ex 16.7 (40 m³/h of solution with 10 g/L of thiocyanate, two columns, 2 h each) · resin bed 1.45 × 5.8 m, regenerated with 4 % NaOH · the right column is shown in detail"
+   },
+   "anchor": {
+    "th": "Towler & Sinnott (2022) Ex 16.7 · Perry’s (2008) · Kirk-Othmer vol. 14 · Purolite",
+    "en": "Towler & Sinnott (2022) Ex 16.7 · Perry’s (2008) · Kirk-Othmer vol. 14 · Purolite"
+   },
+   "parts": 28,
+   "steps": 16,
+   "faults": 8,
+   "quiz": 10,
+   "check": {
+    "pass": 13,
+    "total": 13
+   },
+   "thumb": "thumbs/ion-exchange.jpg",
+   "bytes": 1051844
   }
  ]
 }
