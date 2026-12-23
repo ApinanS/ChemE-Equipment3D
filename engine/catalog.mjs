@@ -19,8 +19,9 @@ const ITEMS = [   // key = file stem used by decks: equipment3d/<key>.html
   { key: 'cyclone', spec: 'equipment/cyclone/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 18.2 · Rhodes (2008) · Schifftner (2013)', en: 'Towler & Sinnott (2022) Ex 18.2 · Rhodes (2008) · Schifftner (2013)' } },
   { key: 'ion-exchange', spec: 'equipment/iex/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 16.7 · Perry’s (2008) · Kirk-Othmer vol. 14 · Purolite', en: 'Towler & Sinnott (2022) Ex 16.7 · Perry’s (2008) · Kirk-Othmer vol. 14 · Purolite' } },
   { key: 'liquid-extraction', spec: 'equipment/lle/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 17.10 · Treybal (1951, 1980) · Perry’s (2008)', en: 'Towler & Sinnott (2022) Ex 17.10 · Treybal (1951, 1980) · Perry’s (2008)' } },
+  { key: 'fixed-bed-reactor', spec: 'equipment/fbr/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 15.4 · Rase (1990, 2000) · Trambouze & Euzen (2004) · BP (2002)', en: 'Towler & Sinnott (2022) Ex 15.4 · Rase (1990, 2000) · Trambouze & Euzen (2004) · BP (2002)' } },
 ];
-const VERSION = '1.14.0-c2';
+const VERSION = '1.15.0-e1';
 const items = [];
 for (const it of ITEMS) {
   const out = `/tmp/cat_${it.key}.mjs`;

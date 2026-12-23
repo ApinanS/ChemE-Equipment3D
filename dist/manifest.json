@@ -1,6 +1,6 @@
 {
  "name": "Equipment3D",
- "version": "1.14.0-c2",
+ "version": "1.15.0-e1",
  "license": {
   "code": "MIT",
   "content": "CC BY-NC 4.0"
@@ -532,6 +532,37 @@
    },
    "thumb": "thumbs/liquid-extraction.jpg",
    "bytes": 1062130
+  },
+  {
+   "key": "fixed-bed-reactor",
+   "file": "fixed-bed-reactor.html",
+   "specId": "fixed-bed-reactor",
+   "kicker": {
+    "th": "Equipment3D · เครื่องปฏิกรณ์",
+    "en": "Equipment3D · Reactors"
+   },
+   "title": {
+    "th": "Fixed-Bed Reactor",
+    "en": "Fixed-Bed Reactor"
+   },
+   "subtitle": {
+    "th": "โมเดลเชิงสอน: Towler & Sinnott Ex 15.4 (benzene เป็น cyclohexane 200,000 t/y ที่ 50 bar ตัวเลขสมมติโดยหนังสือ) · หกชั้นในถังเดียว 2.44 × 9.1 m · เติมไฮโดรเจนเย็นระหว่างชั้น",
+    "en": "Teaching composite: Towler & Sinnott Ex 15.4 (benzene to cyclohexane, 200,000 t/y at 50 bar; the book calls its numbers fictitious) · six beds in one vessel of 2.44 × 9.1 m · cold hydrogen between the beds"
+   },
+   "anchor": {
+    "th": "Towler & Sinnott (2022) Ex 15.4 · Rase (1990, 2000) · Trambouze & Euzen (2004) · BP (2002)",
+    "en": "Towler & Sinnott (2022) Ex 15.4 · Rase (1990, 2000) · Trambouze & Euzen (2004) · BP (2002)"
+   },
+   "parts": 31,
+   "steps": 14,
+   "faults": 6,
+   "quiz": 10,
+   "check": {
+    "pass": 55,
+    "total": 58
+   },
+   "thumb": "thumbs/fixed-bed-reactor.jpg",
+   "bytes": 1065892
   }
  ]
 }

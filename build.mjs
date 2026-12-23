@@ -20,6 +20,7 @@ const EQUIPMENT = [
   ['cyclone', 'equipment/cyclone/entry.js', 'Gas Cyclone — Equipment3D'],
   ['ion-exchange', 'equipment/iex/entry.js', 'Ion Exchange Column — Equipment3D'],
   ['liquid-extraction', 'equipment/lle/entry.js', 'Mixer-Settler Extraction Train — Equipment3D'],
+  ['fixed-bed-reactor', 'equipment/fbr/entry.js', 'Fixed-Bed Reactor — Equipment3D'],
 ];
 async function one(id, entry, out, title) {
   const r = await build({ entryPoints: [entry], bundle: true, format: 'iife', minify: true, write: false, legalComments: 'eof',
