@@ -17,6 +17,7 @@ Interactive 3D teaching models of chemical process equipment. Every viewer is on
 | `jacketed-reactor.html`: jacketed agitated reactor with spiral baffle, disc turbine and double seal | Towler & Sinnott (2022) Ex 19.15–19.16; Paul et al. (2004) | 14 / 17 pass |
 | `plate-hx.html`: gasketed plate heat exchanger, 121 plates, one pass per stream | Towler & Sinnott (2022) Ex 19.13; API Std 662 (1995); Alfa Laval (2019, 2026) | 28 / 46 pass |
 | `air-cooler.html`: forced-draft air-cooled exchanger, one bay of six in detail | Towler & Sinnott (2022) Ex 19.14; API Std 661 (2002); GPSA Section 10; Eads Cooling (2022) | 47 / 48 pass |
+| `kettle-reboiler.html`: kettle reboiler used as a butane vaporizer, 26 U-tubes | Towler & Sinnott (2022) Ex 19.12; TEMA (2019); Kister (1990); EPRI (2002) | 20 / 29 pass |
 
 Each viewer has a **Book check** tab. It compares the live calculation with the textbook answer: 0.5 % tolerance for formula values, 2 % for chart readings. Every point that fails is shown as FAIL with the reason. Several are errors or inconsistencies in the book itself. Nothing was tuned to pass.
 
@@ -84,6 +85,9 @@ The thumbnails in `dist/thumbs/` are committed images rendered from the viewers 
 - American Petroleum Institute. (2002). *API Std 661: Air-cooled heat exchangers for general refinery service* (5th ed.; ISO 13706:2000).
 - Gas Processors Suppliers Association. *Engineering data book* (SI), Section 10: Air-cooled exchangers.
 - Eads Cooling Solutions. (2022). *Installation, operation, and maintenance manual* (IOM Rev 3).
+- American Petroleum Institute. (1993). *API Std 660: Shell-and-tube heat exchangers for general refinery services* (5th ed.).
+- Electric Power Research Institute. (2002). *Feedwater heater maintenance guide* (Report 1003470).
+- BP Process Safety Booklets: *Hazards of nitrogen and catalyst handling* (2002); *Hazards of steam* (2004); *Hazards of water* (2004); *Hazardous substances in refineries* (2005).
 - OSHA. 29 CFR 1910.146 and 1910.147.
 
 Each part card, field step and fault gives the page it rests on.
