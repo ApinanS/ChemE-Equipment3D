@@ -17,6 +17,7 @@ const EQUIPMENT = [
   ['kettle-reboiler', 'equipment/kettle/entry.js', 'Kettle Reboiler (Butane Vaporizer) — Equipment3D'],
   ['thermosiphon-reboiler', 'equipment/tsr/entry.js', 'Vertical Thermosiphon Reboiler — Equipment3D'],
   ['reverse-osmosis', 'equipment/ro/entry.js', 'Reverse Osmosis (RO) — Equipment3D'],
+  ['cyclone', 'equipment/cyclone/entry.js', 'Gas Cyclone — Equipment3D'],
 ];
 async function one(id, entry, out, title) {
   const r = await build({ entryPoints: [entry], bundle: true, format: 'iife', minify: true, write: false, legalComments: 'eof',

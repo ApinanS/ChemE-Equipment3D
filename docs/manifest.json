@@ -1,6 +1,6 @@
 {
  "name": "Equipment3D",
- "version": "1.11.0-c7",
+ "version": "1.12.0-d1",
  "license": {
   "code": "MIT",
   "content": "CC BY-NC 4.0"
@@ -439,6 +439,37 @@
    },
    "thumb": "thumbs/reverse-osmosis.jpg",
    "bytes": 1023447
+  },
+  {
+   "key": "cyclone",
+   "file": "cyclone.html",
+   "specId": "cyclone",
+   "kicker": {
+    "th": "Equipment3D · cyclone แยกฝุ่นจากก๊าซ",
+    "en": "Equipment3D · Gas cyclones"
+   },
+   "title": {
+    "th": "Gas Cyclone",
+    "en": "Gas Cyclone"
+   },
+   "subtitle": {
+    "th": "โมเดลเชิงสอน: Towler & Sinnott Ex 18.2 (ไนโตรเจน 4,000 m³/h ที่ 150 °C เก็บฝุ่นอย่างน้อย 80 %) · cyclone แบบ high-efficiency ของ Stairmand สี่ตัว ขนาด 0.42 m · ตัวที่สองจากซ้ายแสดงรายละเอียด",
+    "en": "Teaching composite: Towler & Sinnott Ex 18.2 (4,000 m³/h of nitrogen at 150 °C, at least 80 % of the dust collected) · four Stairmand high-efficiency cyclones of 0.42 m · the second from the left is shown in detail"
+   },
+   "anchor": {
+    "th": "Towler & Sinnott (2022) Ex 18.2 · Rhodes (2008) · Schifftner (2013)",
+    "en": "Towler & Sinnott (2022) Ex 18.2 · Rhodes (2008) · Schifftner (2013)"
+   },
+   "parts": 35,
+   "steps": 14,
+   "faults": 8,
+   "quiz": 10,
+   "check": {
+    "pass": 19,
+    "total": 34
+   },
+   "thumb": "thumbs/cyclone.jpg",
+   "bytes": 1037207
   }
  ]
 }

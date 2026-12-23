@@ -20,6 +20,7 @@ Interactive 3D teaching models of chemical process equipment. Every viewer is on
 | `kettle-reboiler.html`: kettle reboiler used as a butane vaporizer, 26 U-tubes | Towler & Sinnott (2022) Ex 19.12; TEMA (2019); Kister (1990); EPRI (2002) | 20 / 29 pass |
 | `thermosiphon-reboiler.html`: vertical thermosiphon reboiler, 246 tubes, C4–C5 column bottoms | Towler & Sinnott (2022) Ex 19.11 and 19.10; Kister (1990); TEMA (2019) | 51 / 65 pass |
 | `reverse-osmosis.html`: spiral-wound reverse osmosis rack for sea water, one vessel of six elements in detail | Towler & Sinnott (2022) Ex 16.6; FilmTec manual (2021); Kucera (2010) | 26 / 29 pass |
+| `cyclone.html`: four Stairmand gas cyclones in parallel with rotary valves and fan, one in detail | Towler & Sinnott (2022) Ex 18.2; Rhodes (2008); Schifftner (2013) | 19 / 34 pass |
 
 Each viewer has a **Book check** tab. It compares the live calculation with the textbook answer: 0.5 % tolerance for formula values, 2 % for chart readings. Every point that fails is shown as FAIL with the reason. Several are errors or inconsistencies in the book itself. Nothing was tuned to pass.
 
@@ -90,6 +91,14 @@ The thumbnails in `dist/thumbs/` are committed images rendered from the viewers 
 - American Petroleum Institute. (1993). *API Std 660: Shell-and-tube heat exchangers for general refinery services* (5th ed.).
 - Electric Power Research Institute. (2002). *Feedwater heater maintenance guide* (Report 1003470).
 - BP Process Safety Booklets: *Hazards of nitrogen and catalyst handling* (2002); *Hazards of steam* (2004); *Hazards of water* (2004); *Hazardous substances in refineries* (2005).
+- DuPont. (2021). *FilmTec reverse osmosis membranes technical manual* (Form No. 45-D01504-en, Rev. 8).
+- Kucera, J. (2010). *Reverse osmosis: Design, processes, and applications for engineers*. Wiley/Scrivener.
+- Rhodes, M. (2008). *Introduction to particle technology* (2nd ed.). Wiley.
+- Svarovsky, L. (1981). *Solid–gas separation*. Elsevier.
+- Schifftner, K. C. (2013). *Air pollution control equipment selection guide* (2nd ed.). CRC Press.
+- Center for Chemical Process Safety. (2005). *Guidelines for safe handling of powders and bulk solids*. AIChE.
+- Green, D. W., & Perry, R. H. (Eds.). (2008). *Perry’s chemical engineers’ handbook* (8th ed.). McGraw-Hill.
+- National Fire Protection Association. (2000). *NFPA 77: Recommended practice on static electricity*.
 - OSHA. 29 CFR 1910.146 and 1910.147.
 
 Each part card, field step and fault gives the page it rests on.
