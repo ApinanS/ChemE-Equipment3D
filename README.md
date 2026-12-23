@@ -22,6 +22,7 @@ Interactive 3D teaching models of chemical process equipment. Every viewer is on
 | `reverse-osmosis.html`: spiral-wound reverse osmosis rack for sea water, one vessel of six elements in detail | Towler & Sinnott (2022) Ex 16.6; FilmTec manual (2021); Kucera (2010) | 26 / 29 pass |
 | `cyclone.html`: four Stairmand gas cyclones in parallel with rotary valves and fan, one in detail | Towler & Sinnott (2022) Ex 18.2; Rhodes (2008); Schifftner (2013) | 19 / 34 pass |
 | `ion-exchange.html`: two ion exchange columns for thiocyanate with caustic station, one in detail, with breakthrough curve | Towler & Sinnott (2022) Ex 16.7; Perry’s (2008); Kirk-Othmer vol. 14; Purolite | 13 / 13 pass |
+| `liquid-extraction.html`: six-stage mixer-settler train for acetone, stage 1 in detail, with triangle diagram, mixer and settler size | Towler & Sinnott (2022) Ex 17.10; Treybal (1951, 1980); Perry’s (2008) | 39 / 69 pass |
 
 Each viewer has a **Book check** tab. It compares the live calculation with the textbook answer: 0.5 % tolerance for formula values, 2 % for chart readings. Every point that fails is shown as FAIL with the reason. Several are errors or inconsistencies in the book itself. Nothing was tuned to pass.
 
@@ -100,6 +101,10 @@ The thumbnails in `dist/thumbs/` are committed images rendered from the viewers 
 - Center for Chemical Process Safety. (2005). *Guidelines for safe handling of powders and bulk solids*. AIChE.
 - Green, D. W., & Perry, R. H. (Eds.). (2008). *Perry’s chemical engineers’ handbook* (8th ed.). McGraw-Hill.
 - LeVan, M. D., & Carta, G. (2008). Adsorption and ion exchange. In *Perry’s chemical engineers’ handbook* (8th ed., Section 16). McGraw-Hill.
+- Treybal, R. E. (1951). *Liquid extraction*. McGraw-Hill.
+- Treybal, R. E. (1980). *Mass-transfer operations* (3rd ed.). McGraw-Hill.
+- Frank, T. C., Dahuron, L., Holden, B. S., et al. (2008). Liquid-liquid extraction and other liquid-liquid operations and equipment. In *Perry’s chemical engineers’ handbook* (8th ed., Section 15). McGraw-Hill.
+- Couper, J. R., Penney, W. R., Fair, J. R., & Walas, S. M. (2005). *Chemical process equipment: Selection and design* (2nd ed.). Elsevier.
 - *Kirk-Othmer encyclopedia of chemical technology*, vol. 14, Ion exchange. Wiley.
 - Purolite. *Loading and commissioning of ion exchange resins* (P-000184).
 - Dow. *DOWEX ion exchange resins: Practical guidelines* (Form 177-01537-803); *Backwash flow rate calculations* (Form 177-01753-698).

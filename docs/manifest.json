@@ -1,6 +1,6 @@
 {
  "name": "Equipment3D",
- "version": "1.13.0-c8",
+ "version": "1.14.0-c2",
  "license": {
   "code": "MIT",
   "content": "CC BY-NC 4.0"
@@ -501,6 +501,37 @@
    },
    "thumb": "thumbs/ion-exchange.jpg",
    "bytes": 1051844
+  },
+  {
+   "key": "liquid-extraction",
+   "file": "liquid-extraction.html",
+   "specId": "liquid-extraction",
+   "kicker": {
+    "th": "Equipment3D · การสกัดของเหลวด้วยของเหลว",
+    "en": "Equipment3D · Liquid–liquid extraction"
+   },
+   "title": {
+    "th": "Mixer-Settler Extraction Train",
+    "en": "Mixer-Settler Extraction Train"
+   },
+   "subtitle": {
+    "th": "โมเดลเชิงสอน: Towler & Sinnott Ex 17.10 (ดึง acetone 45 % ออกจากน้ำด้วย 1,1,2-trichloroethane) · หกขั้น · ขั้นที่ 1 ด้านหน้าแสดงรายละเอียด · ถังผสมตาม Treybal Illustration 10.7",
+    "en": "Teaching composite: Towler & Sinnott Ex 17.10 (acetone, 45 % in water, taken out with 1,1,2-trichloroethane) · six stages · stage 1 in front is shown in detail · mixer after Treybal Illustration 10.7"
+   },
+   "anchor": {
+    "th": "Towler & Sinnott (2022) Ex 17.10 · Treybal (1951, 1980) · Perry’s (2008)",
+    "en": "Towler & Sinnott (2022) Ex 17.10 · Treybal (1951, 1980) · Perry’s (2008)"
+   },
+   "parts": 29,
+   "steps": 14,
+   "faults": 7,
+   "quiz": 10,
+   "check": {
+    "pass": 39,
+    "total": 69
+   },
+   "thumb": "thumbs/liquid-extraction.jpg",
+   "bytes": 1062130
   }
  ]
 }
