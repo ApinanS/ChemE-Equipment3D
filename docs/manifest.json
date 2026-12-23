@@ -1,6 +1,6 @@
 {
  "name": "Equipment3D",
- "version": "1.9.0-a4",
+ "version": "1.10.0-a5",
  "license": {
   "code": "MIT",
   "content": "CC BY-NC 4.0"
@@ -377,6 +377,37 @@
    },
    "thumb": "thumbs/kettle-reboiler.jpg",
    "bytes": 1035460
+  },
+  {
+   "key": "thermosiphon-reboiler",
+   "file": "thermosiphon-reboiler.html",
+   "specId": "thermosiphon-reboiler",
+   "kicker": {
+    "th": "Equipment3D · หม้อต้มซ้ำแบบ thermosiphon แนวตั้ง",
+    "en": "Equipment3D · Vertical thermosiphon reboiler"
+   },
+   "title": {
+    "th": "Vertical Thermosiphon Reboiler",
+    "en": "Vertical Thermosiphon Reboiler"
+   },
+   "subtitle": {
+    "th": "โมเดลเชิงสอน: งานและท่อตาม Towler & Sinnott Ex 19.11 (ระเหยสารผสม C4–C5 0.1 kmol/s ที่ 8.3 bar ด้วยไอน้ำ 158.8 °C ท่อ 246 ท่อ ยาว 2.5 m) · ชื่อชิ้นส่วนตาม TEMA แบบ BEM",
+    "en": "Teaching composite: duty and tubes from Towler & Sinnott Ex 19.11 (0.1 kmol/s of a C4–C5 mixture boiled at 8.3 bar with steam at 158.8 °C, 246 tubes, 2.5 m long) · parts named after TEMA, type BEM"
+   },
+   "anchor": {
+    "th": "Towler & Sinnott (2022) Ex 19.11 · Kister (1990) · TEMA (2019)",
+    "en": "Towler & Sinnott (2022) Ex 19.11 · Kister (1990) · TEMA (2019)"
+   },
+   "parts": 28,
+   "steps": 15,
+   "faults": 8,
+   "quiz": 10,
+   "check": {
+    "pass": 51,
+    "total": 65
+   },
+   "thumb": "thumbs/thermosiphon-reboiler.jpg",
+   "bytes": 1100934
   }
  ]
 }

@@ -18,6 +18,7 @@ Interactive 3D teaching models of chemical process equipment. Every viewer is on
 | `plate-hx.html`: gasketed plate heat exchanger, 121 plates, one pass per stream | Towler & Sinnott (2022) Ex 19.13; API Std 662 (1995); Alfa Laval (2019, 2026) | 28 / 46 pass |
 | `air-cooler.html`: forced-draft air-cooled exchanger, one bay of six in detail | Towler & Sinnott (2022) Ex 19.14; API Std 661 (2002); GPSA Section 10; Eads Cooling (2022) | 47 / 48 pass |
 | `kettle-reboiler.html`: kettle reboiler used as a butane vaporizer, 26 U-tubes | Towler & Sinnott (2022) Ex 19.12; TEMA (2019); Kister (1990); EPRI (2002) | 20 / 29 pass |
+| `thermosiphon-reboiler.html`: vertical thermosiphon reboiler, 246 tubes, C4–C5 column bottoms | Towler & Sinnott (2022) Ex 19.11 and 19.10; Kister (1990); TEMA (2019) | 51 / 65 pass |
 
 Each viewer has a **Book check** tab. It compares the live calculation with the textbook answer: 0.5 % tolerance for formula values, 2 % for chart readings. Every point that fails is shown as FAIL with the reason. Several are errors or inconsistencies in the book itself. Nothing was tuned to pass.
 
