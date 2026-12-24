@@ -22,6 +22,7 @@ const EQUIPMENT = [
   ['liquid-extraction', 'equipment/lle/entry.js', 'Mixer-Settler Extraction Train — Equipment3D'],
   ['fixed-bed-reactor', 'equipment/fbr/entry.js', 'Fixed-Bed Reactor — Equipment3D'],
   ['falling-film-evaporator', 'equipment/evap/entry.js', 'Falling-Film Evaporator — Equipment3D'],
+  ['ball-mill', 'equipment/ballmill/entry.js', 'Ball Mill (Limestone) — Equipment3D'],
 ];
 async function one(id, entry, out, title) {
   const r = await build({ entryPoints: [entry], bundle: true, format: 'iife', minify: true, write: false, legalComments: 'eof',

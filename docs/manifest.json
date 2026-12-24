@@ -1,6 +1,6 @@
 {
  "name": "Equipment3D",
- "version": "1.16.0-a8",
+ "version": "1.17.0-d8",
  "license": {
   "code": "MIT",
   "content": "CC BY-NC 4.0"
@@ -594,6 +594,37 @@
    },
    "thumb": "thumbs/falling-film-evaporator.jpg",
    "bytes": 1033511
+  },
+  {
+   "key": "ball-mill",
+   "file": "ball-mill.html",
+   "specId": "ballmill",
+   "kicker": {
+    "th": "Equipment3D · หม้อบดลูกบอล",
+    "en": "Equipment3D · Ball mill"
+   },
+   "title": {
+    "th": "หม้อบดลูกบอลสำหรับหินปูน",
+    "en": "Ball mill for limestone"
+   },
+   "subtitle": {
+    "th": "โมเดลเชิงสอน: งานบดจาก Towler & Sinnott (2022) Ex 18.5 สมการเดียวกันที่หน่วยสอดคล้องกันจาก McCabe et al. (1993) Ex 29.1 ขนาดหม้อบด ประจุลูกบอล และความเร็ววิกฤตจาก McCabe บทที่ 29 วงจรบดจาก Towler Fig. 18.71",
+    "en": "Teaching composite: the grinding work from Towler & Sinnott (2022) Ex 18.5, the same law in consistent units from McCabe et al. (1993) Ex 29.1, the mill size, charge and critical speed from McCabe ch. 29, and the circuit from Towler Fig. 18.71"
+   },
+   "anchor": {
+    "th": "Towler & Sinnott (2022) Ex 18.5 · McCabe et al. (1993) Ex 29.1, ch. 29 · Rhodes (2008) ch. 12",
+    "en": "Towler & Sinnott (2022) Ex 18.5 · McCabe et al. (1993) Ex 29.1, ch. 29 · Rhodes (2008) ch. 12"
+   },
+   "parts": 34,
+   "steps": 12,
+   "faults": 6,
+   "quiz": 10,
+   "check": {
+    "pass": 12,
+    "total": 14
+   },
+   "thumb": "thumbs/ball-mill.jpg",
+   "bytes": 992915
   }
  ]
 }
