@@ -23,8 +23,9 @@ const ITEMS = [   // key = file stem used by decks: equipment3d/<key>.html
   { key: 'falling-film-evaporator', spec: 'equipment/evap/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 16.5 · McCabe et al. (1993) Ex 16.1, 16.2 · Minton (1986)', en: 'Towler & Sinnott (2022) Ex 16.5 · McCabe et al. (1993) Ex 16.1, 16.2 · Minton (1986)' } },
   { key: 'ball-mill', spec: 'equipment/ballmill/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 18.5 · McCabe et al. (1993) Ex 29.1, ch. 29 · Rhodes (2008) ch. 12', en: 'Towler & Sinnott (2022) Ex 18.5 · McCabe et al. (1993) Ex 29.1, ch. 29 · Rhodes (2008) ch. 12' } },
   { key: 'shell-side-condenser', spec: 'equipment/cond/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 19.7 · TEMA (2019) · Kister (1990) · EPRI (2002)', en: 'Towler & Sinnott (2022) Ex 19.7 · TEMA (2019) · Kister (1990) · EPRI (2002)' } },
+  { key: 'fermenter', spec: 'equipment/ferm/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 15.6, Fig. 15.53 · Paul et al. (2004) · 29 CFR 1910.146', en: 'Towler & Sinnott (2022) Ex 15.6, Fig. 15.53 · Paul et al. (2004) · 29 CFR 1910.146' } },
 ];
-const VERSION = '1.18.0-a6';
+const VERSION = '1.19.0-e2';
 const items = [];
 for (const it of ITEMS) {
   const out = `/tmp/cat_${it.key}.mjs`;

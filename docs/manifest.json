@@ -1,6 +1,6 @@
 {
  "name": "Equipment3D",
- "version": "1.18.0-a6",
+ "version": "1.19.0-e2",
  "license": {
   "code": "MIT",
   "content": "CC BY-NC 4.0"
@@ -656,6 +656,37 @@
    },
    "thumb": "thumbs/shell-side-condenser.jpg",
    "bytes": 1051589
+  },
+  {
+   "key": "fermenter",
+   "file": "fermenter.html",
+   "specId": "fermenter",
+   "kicker": {
+    "th": "Equipment3D · ถังหมักแบบกวน",
+    "en": "Equipment3D · Stirred fermenter"
+   },
+   "title": {
+    "th": "Stirred Fed-Batch Fermenter",
+    "en": "Stirred Fed-Batch Fermenter"
+   },
+   "subtitle": {
+    "th": "โมเดลเชิงสอน: การจัดวางตาม Towler & Sinnott Fig. 15.53 ขนาดและเวลาตาม Ex 15.6 (ไรโบฟลาวิน 40 t/y ถัง 25 m³ แจ็กเก็ตไอน้ำ ขดท่อหล่อเย็น 44 รอบ ล้างและฆ่าเชื้อในที่) · สัดส่วนการกวน ซีล และชุดขับตาม Paul et al. (2004)",
+    "en": "Teaching composite: arrangement after Towler & Sinnott Fig. 15.53; sizes and times from Ex 15.6 (40 t/y of riboflavin, 25 m³ vessels, steam jacket, 44-turn cooling coil, cleaning and sterilization in place) · mixing proportions, seal and drive after Paul et al. (2004)"
+   },
+   "anchor": {
+    "th": "Towler & Sinnott (2022) Ex 15.6, Fig. 15.53 · Paul et al. (2004) · 29 CFR 1910.146",
+    "en": "Towler & Sinnott (2022) Ex 15.6, Fig. 15.53 · Paul et al. (2004) · 29 CFR 1910.146"
+   },
+   "parts": 24,
+   "steps": 13,
+   "faults": 6,
+   "quiz": 10,
+   "check": {
+    "pass": 36,
+    "total": 47
+   },
+   "thumb": "thumbs/fermenter.jpg",
+   "bytes": 1047952
   }
  ]
 }
