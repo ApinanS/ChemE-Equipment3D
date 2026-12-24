@@ -1,13 +1,44 @@
 {
  "name": "Equipment3D",
- "version": "1.20.0-b6",
+ "version": "1.21.0-groups",
  "license": {
   "code": "MIT",
   "content": "CC BY-NC 4.0"
  },
+ "groups": [
+  {
+   "id": "heat",
+   "title": {
+    "th": "หน่วยปฏิบัติการถ่ายเทความร้อน",
+    "en": "Heat transfer operation units"
+   }
+  },
+  {
+   "id": "mass",
+   "title": {
+    "th": "หน่วยปฏิบัติการถ่ายเทมวล",
+    "en": "Mass transfer operation units"
+   }
+  },
+  {
+   "id": "momentum",
+   "title": {
+    "th": "หน่วยปฏิบัติการถ่ายเทโมเมนตัม",
+    "en": "Momentum transfer operation units"
+   }
+  },
+  {
+   "id": "reaction",
+   "title": {
+    "th": "หน่วยปฏิกิริยา",
+    "en": "Reaction units"
+   }
+  }
+ ],
  "items": [
   {
    "key": "pump",
+   "group": "momentum",
    "file": "pump.html",
    "specId": "pump-oh1",
    "kicker": {
@@ -39,6 +70,7 @@
   },
   {
    "key": "hx-aes",
+   "group": "heat",
    "file": "hx-aes.html",
    "specId": "hx-aes",
    "kicker": {
@@ -70,6 +102,7 @@
   },
   {
    "key": "tray-column",
+   "group": "mass",
    "file": "tray-column.html",
    "specId": "tray-column",
    "kicker": {
@@ -101,6 +134,7 @@
   },
   {
    "key": "packed-column",
+   "group": "mass",
    "file": "packed-column.html",
    "specId": "packed-column",
    "kicker": {
@@ -132,6 +166,7 @@
   },
   {
    "key": "vertical-separator",
+   "group": "momentum",
    "file": "vertical-separator.html",
    "specId": "vertical-separator",
    "kicker": {
@@ -163,6 +198,7 @@
   },
   {
    "key": "horizontal-separator",
+   "group": "momentum",
    "file": "horizontal-separator.html",
    "specId": "horizontal-separator",
    "kicker": {
@@ -194,6 +230,7 @@
   },
   {
    "key": "decanter",
+   "group": "momentum",
    "file": "decanter.html",
    "specId": "decanter",
    "kicker": {
@@ -225,6 +262,7 @@
   },
   {
    "key": "psa-adsorber",
+   "group": "mass",
    "file": "psa-adsorber.html",
    "specId": "psa-adsorber",
    "kicker": {
@@ -256,6 +294,7 @@
   },
   {
    "key": "jacketed-reactor",
+   "group": "reaction",
    "file": "jacketed-reactor.html",
    "specId": "jacketed-reactor",
    "kicker": {
@@ -287,6 +326,7 @@
   },
   {
    "key": "plate-hx",
+   "group": "heat",
    "file": "plate-hx.html",
    "specId": "plate-hx",
    "kicker": {
@@ -318,6 +358,7 @@
   },
   {
    "key": "air-cooler",
+   "group": "heat",
    "file": "air-cooler.html",
    "specId": "air-cooler",
    "kicker": {
@@ -349,6 +390,7 @@
   },
   {
    "key": "kettle-reboiler",
+   "group": "heat",
    "file": "kettle-reboiler.html",
    "specId": "kettle-reboiler",
    "kicker": {
@@ -380,6 +422,7 @@
   },
   {
    "key": "thermosiphon-reboiler",
+   "group": "heat",
    "file": "thermosiphon-reboiler.html",
    "specId": "thermosiphon-reboiler",
    "kicker": {
@@ -411,6 +454,7 @@
   },
   {
    "key": "reverse-osmosis",
+   "group": "mass",
    "file": "reverse-osmosis.html",
    "specId": "reverse-osmosis",
    "kicker": {
@@ -442,6 +486,7 @@
   },
   {
    "key": "cyclone",
+   "group": "momentum",
    "file": "cyclone.html",
    "specId": "cyclone",
    "kicker": {
@@ -473,6 +518,7 @@
   },
   {
    "key": "ion-exchange",
+   "group": "mass",
    "file": "ion-exchange.html",
    "specId": "ion-exchange",
    "kicker": {
@@ -504,6 +550,7 @@
   },
   {
    "key": "liquid-extraction",
+   "group": "mass",
    "file": "liquid-extraction.html",
    "specId": "liquid-extraction",
    "kicker": {
@@ -535,6 +582,7 @@
   },
   {
    "key": "fixed-bed-reactor",
+   "group": "reaction",
    "file": "fixed-bed-reactor.html",
    "specId": "fixed-bed-reactor",
    "kicker": {
@@ -566,6 +614,7 @@
   },
   {
    "key": "falling-film-evaporator",
+   "group": "heat",
    "file": "falling-film-evaporator.html",
    "specId": "falling-film-evaporator",
    "kicker": {
@@ -597,6 +646,7 @@
   },
   {
    "key": "ball-mill",
+   "group": "momentum",
    "file": "ball-mill.html",
    "specId": "ballmill",
    "kicker": {
@@ -628,6 +678,7 @@
   },
   {
    "key": "shell-side-condenser",
+   "group": "heat",
    "file": "shell-side-condenser.html",
    "specId": "shell-side-condenser",
    "kicker": {
@@ -659,6 +710,7 @@
   },
   {
    "key": "fermenter",
+   "group": "reaction",
    "file": "fermenter.html",
    "specId": "fermenter",
    "kicker": {
@@ -690,6 +742,7 @@
   },
   {
    "key": "control-valve",
+   "group": "momentum",
    "file": "control-valve.html",
    "specId": "control-valve",
    "kicker": {
