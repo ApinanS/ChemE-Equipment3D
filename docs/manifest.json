@@ -1,6 +1,6 @@
 {
  "name": "Equipment3D",
- "version": "1.19.0-e2",
+ "version": "1.20.0-b6",
  "license": {
   "code": "MIT",
   "content": "CC BY-NC 4.0"
@@ -687,6 +687,37 @@
    },
    "thumb": "thumbs/fermenter.jpg",
    "bytes": 1047952
+  },
+  {
+   "key": "control-valve",
+   "file": "control-valve.html",
+   "specId": "control-valve",
+   "kicker": {
+    "th": "Equipment3D · วาล์วควบคุม",
+    "en": "Equipment3D · Control valve"
+   },
+   "title": {
+    "th": "Globe Control Valve",
+    "en": "Globe Control Valve"
+   },
+   "subtitle": {
+    "th": "โมเดลเชิงสอน: วาล์ว globe NPS 4 Class 300 trim แบบ cage คุณลักษณะ equal-percentage ในท่อ 8 นิ้ว ตามตัวอย่าง §5.8.4 ของ Emerson Control Valve Handbook (ฉบับที่ 5) ตัวขับแบบสปริงกับไดอะแฟรมและ positioner · การคำนวณขนาดเทียบกับ Towler & Sinnott Ex 20.13 และตัวอย่างของ Emerson",
+    "en": "Teaching model: an NPS 4 Class 300 globe valve with equal-percentage cage trim in an 8 inch line, after the example of §5.8.4 in the Emerson Control Valve Handbook (5th ed.), with a spring-and-diaphragm actuator and a positioner · sizing checked against Towler & Sinnott Ex 20.13 and the Emerson example"
+   },
+   "anchor": {
+    "th": "Towler & Sinnott (2022) Ex 20.13 · Emerson (2019) Control Valve Handbook §5.8.4 · 29 CFR 1910.147",
+    "en": "Towler & Sinnott (2022) Ex 20.13 · Emerson (2019) Control Valve Handbook §5.8.4 · 29 CFR 1910.147"
+   },
+   "parts": 23,
+   "steps": 14,
+   "faults": 6,
+   "quiz": 10,
+   "check": {
+    "pass": 20,
+    "total": 22
+   },
+   "thumb": "thumbs/control-valve.jpg",
+   "bytes": 1070403
   }
  ]
 }

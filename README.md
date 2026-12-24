@@ -28,6 +28,7 @@ Interactive 3D teaching models of chemical process equipment. Every viewer is on
 | `ball-mill.html`: ball mill for limestone, 3 m by 4.25 m, with liner plates, ball charge, girth gear and inching drive, in closed circuit with an air classifier and cyclone; Bond’s law in consistent units, critical speed and ball charge, and the change of worn liner plates | Towler & Sinnott (2022) Ex 18.5; McCabe et al. (1993) Ex 29.1, ch. 29; Rhodes (2008) ch. 12 | 12 / 14 pass |
 | `shell-side-condenser.html`: horizontal condenser with the vapour in the shell, 1,194 tubes in four passes, pull-through floating head, impingement plate and vent; the book’s design steps, what the finished unit can condense with warmer or less water or with condensate over the bottom rows, and finding and plugging a leaking tube with a test ring | Towler & Sinnott (2022) Ex 19.7; TEMA (2019); Kister (1990); EPRI (2002) | 39 / 47 pass |
 | `fermenter.html`: stirred fed-batch fermenter of 25 m³ with steam jacket, 44-turn cooling coil, three disc turbines, foam breaker, ring sparger and cleaning nozzles; the book’s batch cycle and number of vessels, the cool-down recomputed step by step, gassed power, flooding and oxygen transfer, and going inside to clean by hand | Towler & Sinnott (2022) Ex 15.6; Paul et al. (2004); Kister (1990) | 36 / 47 pass |
+| `control-valve.html`: globe control valve NPS 4 with cage trim, balanced plug, spring-and-diaphragm actuator and positioner, between block valves with a bypass; sizing by the two examples, choked flow, cavitation and flashing, valve opening for linear and equal-percentage trim, stem forces against the actuator spring, and taking the valve out for overhaul while the unit runs | Towler & Sinnott (2022) Ex 20.13; Emerson (2019) Control Valve Handbook §5.8.4; Kister (1990); 29 CFR 1910.147 | 20 / 22 pass |
 
 Each viewer has a **Book check** tab. It compares the live calculation with the textbook answer: 0.5 % tolerance for formula values, 2 % for chart readings. Every point that fails is shown as FAIL with the reason. Several are errors or inconsistencies in the book itself. Nothing was tuned to pass.
 
@@ -85,6 +86,8 @@ The thumbnails in `dist/thumbs/` are committed images rendered from the viewers 
 - Towler, G., & Sinnott, R. (2022). *Chemical engineering design* (3rd ed.). Butterworth-Heinemann.
 - Kister, H. Z. (1990). *Distillation operation*. McGraw-Hill.
 - Paul, E. L., Atiemo-Obeng, V. A., & Kresta, S. M. (Eds.). (2004). *Handbook of industrial mixing: Science and practice*. Wiley.
+- Emerson. (2019). *Control valve handbook* (5th ed.). Fisher Controls International LLC.
+- Baumann, H. D. (2019). *Fluid mechanics of control valves*. International Society of Automation.
 - Karassik, I. J., Messina, J. P., Cooper, P., & Heald, C. C. (2008). *Pump handbook* (4th ed.). McGraw-Hill.
 - Girdhar, P., & Moniz, O. (2005). *Practical centrifugal pumps*. Newnes.
 - Menon, E. S. (2005). *Piping calculations manual*. McGraw-Hill.
