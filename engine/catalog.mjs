@@ -22,8 +22,9 @@ const ITEMS = [   // key = file stem used by decks: equipment3d/<key>.html
   { key: 'fixed-bed-reactor', spec: 'equipment/fbr/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 15.4 · Rase (1990, 2000) · Trambouze & Euzen (2004) · BP (2002)', en: 'Towler & Sinnott (2022) Ex 15.4 · Rase (1990, 2000) · Trambouze & Euzen (2004) · BP (2002)' } },
   { key: 'falling-film-evaporator', spec: 'equipment/evap/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 16.5 · McCabe et al. (1993) Ex 16.1, 16.2 · Minton (1986)', en: 'Towler & Sinnott (2022) Ex 16.5 · McCabe et al. (1993) Ex 16.1, 16.2 · Minton (1986)' } },
   { key: 'ball-mill', spec: 'equipment/ballmill/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 18.5 · McCabe et al. (1993) Ex 29.1, ch. 29 · Rhodes (2008) ch. 12', en: 'Towler & Sinnott (2022) Ex 18.5 · McCabe et al. (1993) Ex 29.1, ch. 29 · Rhodes (2008) ch. 12' } },
+  { key: 'shell-side-condenser', spec: 'equipment/cond/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 19.7 · TEMA (2019) · Kister (1990) · EPRI (2002)', en: 'Towler & Sinnott (2022) Ex 19.7 · TEMA (2019) · Kister (1990) · EPRI (2002)' } },
 ];
-const VERSION = '1.17.0-d8';
+const VERSION = '1.18.0-a6';
 const items = [];
 for (const it of ITEMS) {
   const out = `/tmp/cat_${it.key}.mjs`;

@@ -1,6 +1,6 @@
 {
  "name": "Equipment3D",
- "version": "1.17.0-d8",
+ "version": "1.18.0-a6",
  "license": {
   "code": "MIT",
   "content": "CC BY-NC 4.0"
@@ -625,6 +625,37 @@
    },
    "thumb": "thumbs/ball-mill.jpg",
    "bytes": 992915
+  },
+  {
+   "key": "shell-side-condenser",
+   "file": "shell-side-condenser.html",
+   "specId": "shell-side-condenser",
+   "kicker": {
+    "th": "Equipment3D · เครื่องควบแน่นแบบ shell and tube",
+    "en": "Equipment3D · Shell and tube condenser"
+   },
+   "title": {
+    "th": "Shell-Side Condenser (Horizontal)",
+    "en": "Shell-Side Condenser (Horizontal)"
+   },
+   "subtitle": {
+    "th": "โมเดลเชิงสอน: งาน ท่อ และขนาด shell ตาม Towler & Sinnott Ex 19.7 (ควบแน่นไอไฮโดรคาร์บอนเบา 45,000 kg/h ที่ 10 bar ด้วยน้ำหล่อเย็น 30 °C ท่อ 1,194 ท่อ สี่ pass) · ชื่อชิ้นส่วนตาม TEMA แบบ AET",
+    "en": "Teaching composite: duty, tubes and shell size from Towler & Sinnott Ex 19.7 (45,000 kg/h of light hydrocarbon vapour condensed at 10 bar with cooling water at 30 °C, 1,194 tubes, four passes) · parts named after TEMA, type AET"
+   },
+   "anchor": {
+    "th": "Towler & Sinnott (2022) Ex 19.7 · TEMA (2019) · Kister (1990) · EPRI (2002)",
+    "en": "Towler & Sinnott (2022) Ex 19.7 · TEMA (2019) · Kister (1990) · EPRI (2002)"
+   },
+   "parts": 25,
+   "steps": 13,
+   "faults": 6,
+   "quiz": 10,
+   "check": {
+    "pass": 39,
+    "total": 47
+   },
+   "thumb": "thumbs/shell-side-condenser.jpg",
+   "bytes": 1051589
   }
  ]
 }
