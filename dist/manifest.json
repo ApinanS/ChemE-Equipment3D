@@ -1,6 +1,6 @@
 {
  "name": "Equipment3D",
- "version": "1.21.0-groups",
+ "version": "1.22.0-d2",
  "license": {
   "code": "MIT",
   "content": "CC BY-NC 4.0"
@@ -771,6 +771,38 @@
    },
    "thumb": "thumbs/control-valve.jpg",
    "bytes": 1070403
+  },
+  {
+   "key": "decanter-centrifuge",
+   "group": "momentum",
+   "file": "decanter-centrifuge.html",
+   "specId": "decanter-centrifuge",
+   "kicker": {
+    "th": "Equipment3D · เครื่องเหวี่ยงแยกแบบ decanter",
+    "en": "Equipment3D · Decanter centrifuge"
+   },
+   "title": {
+    "th": "Decanter (Scroll) Centrifuge",
+    "en": "Decanter (Scroll) Centrifuge"
+   },
+   "subtitle": {
+    "th": "โมเดลเชิงสอน: decanter แนวนอนแบบไหลสวนทาง โบว์ล 14 นิ้ว 4000 r/min ตามแถว scroll conveyor ของ Perry’s Table 18-13 ชื่อชิ้นส่วนตามคู่มือ decanter ของ Alfa Laval · การเลือกเครื่องด้วยค่า Σ เทียบกับ Towler & Sinnott Ex 18.3",
+    "en": "Teaching model: a horizontal countercurrent decanter with a 14 inch bowl at 4000 r/min, after the scroll conveyor row of Perry’s Table 18-13; part names after the Alfa Laval decanter manual · selection by the sigma value checked against Towler & Sinnott Ex 18.3"
+   },
+   "anchor": {
+    "th": "Towler & Sinnott (2022) Ex 18.3 · Perry’s (2008) Section 18 · Alfa Laval (2020) · 29 CFR 1910.147",
+    "en": "Towler & Sinnott (2022) Ex 18.3 · Perry’s (2008) Section 18 · Alfa Laval (2020) · 29 CFR 1910.147"
+   },
+   "parts": 28,
+   "steps": 12,
+   "faults": 7,
+   "quiz": 10,
+   "check": {
+    "pass": 7,
+    "total": 8
+   },
+   "thumb": "thumbs/decanter-centrifuge.jpg",
+   "bytes": 1027282
   }
  ]
 }

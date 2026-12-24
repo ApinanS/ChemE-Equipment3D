@@ -29,6 +29,7 @@ Interactive 3D teaching models of chemical process equipment. Every viewer is on
 | `shell-side-condenser.html`: horizontal condenser with the vapour in the shell, 1,194 tubes in four passes, pull-through floating head, impingement plate and vent; the book’s design steps, what the finished unit can condense with warmer or less water or with condensate over the bottom rows, and finding and plugging a leaking tube with a test ring | Towler & Sinnott (2022) Ex 19.7; TEMA (2019); Kister (1990); EPRI (2002) | 39 / 47 pass |
 | `fermenter.html`: stirred fed-batch fermenter of 25 m³ with steam jacket, 44-turn cooling coil, three disc turbines, foam breaker, ring sparger and cleaning nozzles; the book’s batch cycle and number of vessels, the cool-down recomputed step by step, gassed power, flooding and oxygen transfer, and going inside to clean by hand | Towler & Sinnott (2022) Ex 15.6; Paul et al. (2004); Kister (1990) | 36 / 47 pass |
 | `control-valve.html`: globe control valve NPS 4 with cage trim, balanced plug, spring-and-diaphragm actuator and positioner, between block valves with a bypass; sizing by the two examples, choked flow, cavitation and flashing, valve opening for linear and equal-percentage trim, stem forces against the actuator spring, and taking the valve out for overhaul while the unit runs | Towler & Sinnott (2022) Ex 20.13; Emerson (2019) Control Valve Handbook §5.8.4; Kister (1990); 29 CFR 1910.147 | 20 / 22 pass |
+| `decanter-centrifuge.html`: horizontal decanter (scroll) centrifuge with a 14 inch bowl, scroll conveyor, dam plates, planetary gearbox with back-drive and belt drive; selection by the sigma value, sigma and G of the bowl drawn, cut-off size, pond depth and differential speed, and a routine inspection with the cover open | Towler & Sinnott (2022) Ex 18.3; Perry’s (2008) Section 18; Alfa Laval (2020, 2017); 29 CFR 1910.147 | 7 / 8 pass |
 
 Each viewer has a **Book check** tab. It compares the live calculation with the textbook answer: 0.5 % tolerance for formula values, 2 % for chart readings. Every point that fails is shown as FAIL with the reason. Several are errors or inconsistencies in the book itself. Nothing was tuned to pass.
 
@@ -36,7 +37,7 @@ Every model is a **teaching composite**. Sizes come from the worked example, and
 
 ## Use
 
-- **Open a viewer**: double-click `dist/index.html` (the catalogue) or any `dist/*.html`. No installation and no internet are needed.
+- **Open a viewer**: double-click `dist/index.html` (the catalogue, grouped by unit operation: heat transfer, mass transfer, momentum transfer, reaction) or any `dist/*.html`. No installation and no internet are needed.
 - **Language**: TH | EN switch in the toolbar, or `?lang=th` / `?lang=en`.
 - **URL parameters**:
   - `?embed=1`: compact toolbar for iframes.
@@ -96,6 +97,7 @@ The thumbnails in `dist/thumbs/` are committed images rendered from the viewers 
 - Tubular Exchanger Manufacturers Association. (2019). *TEMA Standards* (10th ed.).
 - American Petroleum Institute. (1995). *API Std 662: Plate heat exchangers for general refinery services* (1st ed.).
 - Alfa Laval. (2019). *Instruction manual: Gasketed plate-and-frame heat exchangers* (200000423-1-EN-GB); (2026). *Maintenance manual: Plate heat exchangers* (200019583-2-EN-GB).
+- Alfa Laval. (2020). *Decanter centrifuge manual* (200000331-4-EN-GB), ch. 2 and 5; (2017). *STNX decanter centrifuge* [Product leaflet].
 - American Petroleum Institute. (2002). *API Std 661: Air-cooled heat exchangers for general refinery service* (5th ed.; ISO 13706:2000).
 - Gas Processors Suppliers Association. *Engineering data book* (SI), Section 10: Air-cooled exchangers.
 - Eads Cooling Solutions. (2022). *Installation, operation, and maintenance manual* (IOM Rev 3).
