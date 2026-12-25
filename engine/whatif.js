@@ -56,7 +56,7 @@ export function createWhatIf({ spec, S, stage, api, L, lang }) {
     },
     advance(dt) { if (!S.playing) return; (B ? [0, 1] : [0]).forEach(i => { const r = state(i); ang[i] += dt * 6 * r.speed; ph[i] += dt * 0.12 * r.flow; }); },
     show(i) {
-      const a0 = api(), r = state(i); S.view = r;
+      const a0 = api(), r = state(i); S.view = r; S.viewAng = ang[i];   // turning angle of this view, for a spec that turns its own parts
       for (const p of a0.parts.values()) if (p.spinner) p.spinner.rotation.x = ang[i];
       a0.placeFlow(ph[i]); if (spec.onFrame) spec.onFrame(a0, 0);
     },

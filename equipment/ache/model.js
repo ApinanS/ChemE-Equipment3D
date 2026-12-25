@@ -32,7 +32,7 @@ export function book() {
 // live panel. n coolers, N tubes per bank, bk banks, uf m/s, Ta °C, mM kg/h, Rf m²°C/W, fans running in each bay (of 3)
 export const DEF = { n: EX.n2, N: EX.N2, bk: 1, uf: EX.uf, Ta: EX.Ta, mM: EX.mM, Rf: 1 / EX.hfi, fans: 3 };
 export function live(p = DEF) {
-  const E = EX, Nt = p.n * p.N * p.bk, npass = Math.ceil(Nt / 2), m = p.mM / 3600, t = tube(m / E.rM / npass / ai), ho = hoAt(p.uf), r = res(ho, t.h, p.Rf), Uo = U(r), on = p.fans / 3;
+  const E = EX, Nt = p.n * p.N * p.bk, npass = Math.ceil(Nt / (p.np ?? 2)), m = p.mM / 3600, t = tube(m / E.rM / npass / ai), ho = hoAt(p.uf), r = res(ho, t.h, p.Rf), Uo = U(r), on = p.fans / 3;
   const Ab = E.L * E.pt * p.N, A = Nt * aT, V = p.n * Ab * p.uf * on, Ca = V * E.rA * E.cpA, Cm = m * E.cpM, Q = E.Q * p.mM / E.mM, dt = Q / Ca, t2 = p.Ta + dt;
   const ok = p.Ta < E.T2 && t2 < E.T1, R = (E.T1 - E.T2) / dt, S = dt / (E.T1 - p.Ta), F = ok ? Ft(R, S) : NaN, lm = ok ? lmtd(E.T1, E.T2, p.Ta, t2) : NaN, Areq = Q / (Uo * F * lm);
   const dP = E.dPb * (p.uf / E.uf) ** 2, W = fanW(p.uf, Ab, dP) * on, tot = p.n * W / E.etaM;                // author: pressure drop with the square of velocity
@@ -47,8 +47,8 @@ export const EXPLAIN = {
   P1: ['Passes. 1.5 m/s is only a starting guess; the real velocity in both designs is far lower (P20, P31).', 'ผ่าน 1.5 m/s เป็นค่าสมมติตอนเริ่มต้น ความเร็วจริงของทั้งสองแบบต่ำกว่านี้มาก (P20, P31)'],
   P8: ['Passes. No air temperature rise yet: both ends use 34 °C.', 'ผ่าน ตรงนี้ยังไม่คิดว่าอากาศร้อนขึ้น จึงใช้ 34 °C ทั้งสองปลาย'],
   P27: ['Passes. This is the rise that makes the book reject the first design: the approach at the cold end is only 6 °C.', 'ผ่าน ค่านี้ทำให้หนังสือไม่รับแบบแรก เพราะปลายเย็นมีผลต่างอุณหภูมิเพียง 6 °C'],
-  P32: ['Passes. The book reads about 0.95; here it is computed from Eq. 19.8, the equation behind the chart.', 'ผ่าน หนังสืออ่านได้ราว 0.95 ที่นี่คำนวณจากสมการ 19.8 ซึ่งเป็นสมการของกราฟนั้น'],
-  P44: ['The numbers the book puts into Eq. 19.59 give 573; it writes “about 600” and uses 600 from then on, and so does this page.', 'ตัวเลขที่หนังสือแทนในสมการ 19.59 ให้ 573 แต่หนังสือเขียนว่าราว 600 และใช้ 600 ต่อทั้งข้อ หน้านี้จึงใช้ 600 ด้วย'],
+  P32: ['Passes. The book reads about 0.95; here it is computed from Eq. 19.8, the equation behind the chart.', 'ผ่าน หนังสืออ่านได้ประมาณ 0.95 ที่นี่คำนวณจากสมการ 19.8 ซึ่งเป็นสมการของกราฟนั้น'],
+  P44: ['The numbers the book puts into Eq. 19.59 give 573; it writes “about 600” and uses 600 from then on, and so does this page.', 'ตัวเลขที่หนังสือแทนในสมการ 19.59 ให้ 573 แต่หนังสือเขียนว่าประมาณ 600 และใช้ 600 ต่อทั้งข้อ หน้านี้จึงใช้ 600 ด้วย'],
 };
 export function testPoints() {
   const d = book(), E = EX, t = 0.005, r = 0.02, W2 = 'W/m²°C', a = ' (first design)', at = ' (แบบแรก)', f = ' (final design)', ft = ' (แบบสุดท้าย)';

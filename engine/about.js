@@ -26,7 +26,7 @@ export function renderAbout(p, { spec, L, srcLine, go, open }) {
   const tg = document.createElement('button'); tg.className = 'eq-tab'; tg.textContent = L(UI.all); tg.onclick = () => { const all = [...p.querySelectorAll('details')], on = all.some(d => !d.open); all.forEach(d => { d.open = on; }); tg.textContent = L(on ? UI.shut : UI.all); draw(); }; p.appendChild(tg);
   let cv = null; const draw = () => { if (cv && cv.clientWidth) { const c = A.cost, n = 60, pts = []; for (let i = 0; i <= n; i++) { const s = c.x[0] + (c.x[1] - c.x[0]) * i / n; pts.push([s, c.fn(s)]); }
     const k = Math.max(...pts.map(q => q[1])) >= 1e5 ? 1000 : 1; pts.forEach(q => { q[1] /= k; });   // thousands, so that the ticks stay clear of the axis title
-    const ys = pts.map(q => q[1]); drawChart(cv, { ml: 62, x: c.x, y: [0, Math.max(...ys) * 1.1], xLabel: L(c.xLabel), yLabel: L(c.yLabel) + (k > 1 ? ' (× 1,000)' : ''), series: [{ pts, color: '#2563eb' }],
+    const ys = pts.map(q => q[1]); drawChart(cv, { ml: 62, mr: 20, x: c.x, y: [0, Math.max(...ys) * 1.1], xLabel: L(c.xLabel), yLabel: L(c.yLabel) + (k > 1 ? ' (× 1,000)' : ''), series: [{ pts, color: '#2563eb' }],
       points: c.here ? [{ x: c.here.S, y: c.fn(c.here.S) / k, color: '#b3312a', label: L(c.here.label ?? UI.here), dx: 10, dy: -6 }] : [] }); } };
   ABOUT_ORDER.forEach((id, i) => {
     const sec = A.sections[id], d = document.createElement('details'); d.className = 'eq-ab'; d.dataset.id = id; d.open = open ? open === id : i === 0;

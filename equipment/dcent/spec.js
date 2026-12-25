@@ -189,7 +189,8 @@ function onFrame(api, dt) {
   if (field && run) for (const k of SPINNING) api.parts.get(k).spinner.rotation.x += w;
   // the conveyor lags the bowl (exaggerated); no lag when the differential is zero (overload fault, or a live setting with no differential)
   const lagOn = run && fault !== 'torque' && !(perf && !perf.lag); if (lagOn) LIVE.lag += w * 0.12;
-  const b = api.parts.get('bowl').spinner.rotation.x; for (const k of ['scroll', 'feedzone']) api.parts.get(k).spinner.rotation.x = b - LIVE.lag;
+  const lag = St.mode === 'whatif' ? St.viewAng * 0.12 : LIVE.lag;   // the what-if views keep their own angle
+  const b = api.parts.get('bowl').spinner.rotation.x; for (const k of ['scroll', 'feedzone']) api.parts.get(k).spinner.rotation.x = b - lag;
   // pond: depth from the live panel or a fault case; no pond once the machine is stopped and drained, or when exploded
   setDepth(St.mode === 'whatif' && St.view ? St.view.depth : perf ? perf.depth : fault && FDEPTH[fault] ? FDEPTH[fault] : B.depth);
   const wet = !out && (field ? WET[s] : true); LIVE.pond.visible = wet; LIVE.cake.visible = wet && !(field && s === 11);
