@@ -31,6 +31,10 @@ const xs = -Ycp;                // suction flange face (impeller / discharge cen
 const xShaftEnd = xs + CP;      // coupling end of pump shaft
 const RIMP = 8 * IN / 2;
 const xBaseEnd = -HLP + HB;      // motor end of the baseplate
+// TEFC motor, frame 184T: Nidec Motor (U.S. Motors) dimension print 07-2807, 18-Sep-2014 (letters as on the print)
+const MO = { C: 16.09 * IN, P: 9.34 * IN, O: 9.25 * IN, D: 4.5 * IN, A: 8.88 * IN, B: 6.75 * IN, E2: 7.5 * IN, F2: 5.5 * IN, BA: 2.75 * IN, N: 2.94 * IN, NW: 2.75 * IN, U: 1.125 * IN, AB: 7.88 * IN, G: 0.5 * IN, T: 2.03 * IN };
+// ASME B16.5 Class 150 raised-face flanges: outside diameter, thickness, bolt circle, hole diameter
+const FL3 = { od: 7.5 * IN, t: 0.75 * IN, bc: 6.0 * IN, h: 0.75 * IN }, FL2 = { od: 6.0 * IN, t: 0.62 * IN, bc: 4.75 * IN, h: 0.75 * IN };
 
 // ---------- materials ----------
 function mat(T3, c, metal, rough, extra = {}) { return new T3.MeshStandardMaterial({ color: c, metalness: metal, roughness: rough, ...extra }); }
@@ -64,12 +68,17 @@ function bolts(T3, x0, x1, r, n, m, rb = 0.0055, phase = 0) {   // hex bolt head
 function group(T3, ...objs) { const g = new T3.Group(); objs.forEach(o => g.add(o)); return g; }
 function box(T3, sx, sy, sz, m, at) { const r = Math.min(0.004, sx / 4, sy / 4, sz / 4); const o = new T3.Mesh(new RoundedBoxGeometry(sx, sy, sz, 2, r), m); o.position.set(...at); return o; }
 function flip(g) { const ix = g.index.array; for (let i = 0; i < ix.length; i += 3) { const t = ix[i + 1]; ix[i + 1] = ix[i + 2]; ix[i + 2] = t; } g.computeVertexNormals(); return g; }
-function flange(T3, r, t, x0, holes, m) { // flange disc on x axis with bolt holes (visual)
-  const sh = new T3.Shape(); sh.absarc(0, 0, r, 0, Math.PI * 2);
-  const hole = new T3.Path(); hole.absarc(0, 0, r * 0.45, 0, Math.PI * 2, true); sh.holes.push(hole);
-  for (let i = 0; i < holes; i++) { const a = (i + 0.5) / holes * Math.PI * 2, p = new T3.Path(); p.absarc(Math.cos(a) * r * 0.78, Math.sin(a) * r * 0.78, r * 0.075, 0, Math.PI * 2, true); sh.holes.push(p); }
-  const g = new T3.ExtrudeGeometry(sh, { depth: t, bevelEnabled: true, bevelThickness: 0.0015, bevelSize: 0.0015, bevelSegments: 2, curveSegments: 36 });
-  g.rotateY(Math.PI / 2); g.translate(x0, 0, 0); return new T3.Mesh(g, m);
+function flange(T3, F_, x0, m, bore) { // flange disc on the x axis, 4 bolt holes straddling the centrelines, F_ = FL2 or FL3
+  const sh = new T3.Shape(), r = F_.od / 2 - 0.001; sh.absarc(0, 0, r, 0, Math.PI * 2);
+  const hole = new T3.Path(); hole.absarc(0, 0, bore, 0, Math.PI * 2, true); sh.holes.push(hole);
+  for (let i = 0; i < 4; i++) { const a = (i + 0.5) / 4 * Math.PI * 2, p = new T3.Path(); p.absarc(Math.cos(a) * F_.bc / 2, Math.sin(a) * F_.bc / 2, F_.h / 2, 0, Math.PI * 2, true); sh.holes.push(p); }
+  const g = new T3.ExtrudeGeometry(sh, { depth: F_.t - 0.002, bevelEnabled: true, bevelThickness: 0.001, bevelSize: 0.001, bevelSegments: 2, curveSegments: 36 });
+  g.rotateY(Math.PI / 2); g.translate(x0 + 0.001, 0, 0); return new T3.Mesh(g, m);
+}
+function studs(T3, F_, x0, m) { // four studs with nuts through a flange pair that starts at x0 (axis x)
+  const gs = [], L_ = 2 * F_.t, d = 0.625 * IN;
+  for (let i = 0; i < 4; i++) { const a = (i + 0.5) / 4 * Math.PI * 2; for (const [r, x, l, n] of [[d / 2, L_ / 2, L_ + 0.036, 12], [d * 0.92, -0.0075, 0.015, 6], [d * 0.92, L_ + 0.0075, 0.015, 6]]) { const c = new T3.CylinderGeometry(r, r, l, n); c.rotateZ(-Math.PI / 2); c.translate(x0 + x, Math.cos(a) * F_.bc / 2, Math.sin(a) * F_.bc / 2); gs.push(c.index ? c.toNonIndexed() : c); } }
+  return new T3.Mesh(mergeGeometries(gs), m);
 }
 
 // volute: spiral tube around x axis at x = 0 (sections grow linearly with angle)
@@ -106,8 +115,8 @@ const parts = [
       const [ty, tz] = voluteCentre(1); // throat → discharge nozzle (turned to the vertical centreline)
       const path = new T3.CatmullRomCurve3([new T3.Vector3(0, ty, tz), new T3.Vector3(0, ty + 0.05, tz * 0.55), new T3.Vector3(0, X - 0.08, 0.004), new T3.Vector3(0, X - 0.02, 0)]);
       g.add(mesh(T3, new T3.TubeGeometry(path, 40, 0.036, 24, false), m)); g.add(mesh(T3, flip(new T3.TubeGeometry(path, 40, 0.029, 24, false)), m));
-      const fl = flange(T3, 0.076, 0.018, 0, 4, m); fl.rotation.z = Math.PI / 2; fl.position.set(0, YS + X - 0.018, 0); g.add(fl); // 2 in discharge flange (visual)
-      const fs = flange(T3, 0.095, 0.018, xs, 4, m); fs.position.y = YS; g.add(fs);                                           // 3 in suction flange (visual)
+      const fl = flange(T3, FL2, 0, m, 0.0265); fl.rotation.z = Math.PI / 2; fl.position.set(0, YS + X - FL2.t, 0); g.add(fl); // 2 in discharge flange
+      const fs = flange(T3, FL3, xs, m, 0.0395); fs.position.y = YS; g.add(fs);                                           // 3 in suction flange
       for (const s of [-1, 1]) { g.add(box(T3, 0.07, D - 0.11, 0.05, m, [0.0, YS - D + (D - 0.11) / 2, s * E1])); g.add(box(T3, 0.11, 0.016, 0.07, m, [0.0, YS - D + 0.008, s * E1])); }
       return g;
     },
@@ -247,13 +256,21 @@ const parts = [
   {
     id: 'motor', tag: '', noCut: true, name: T('มอเตอร์ไฟฟ้า (Electric motor)', 'Electric motor'),
     func: T('ต้นกำลังขับปั๊ม เมื่อใช้ spacer coupling มอเตอร์ยึดอยู่กับฐานต่อไปได้ขณะดึงชุด back pull-out ออก', 'Drives the pump. With a spacer coupling the motor can stay bolted to the baseplate while the back pull-out unit is removed.'),
-    funcRef: R.kar, dimRef: T('ขนาดตัวมอเตอร์เป็นสัดส่วนเชิงภาพ ไม่ยื่นเกินปลายฐาน (ASME B73.1M Table 2 Note 1)', 'Motor body is visual; it does not extend beyond the baseplate end (ASME B73.1M Table 2, Note 1)'), explode: [0.66, 0, 0],
-    build(T3) { const M_ = mats(T3), g = new T3.Group(); const x0 = xShaftEnd + HT, xe = xBaseEnd - 0.01;
-      g.add(mesh(T3, cylX(T3, 0.0143, x0, x0 + 0.06), M_.steel));
-      g.add(mesh(T3, lathe(T3, [[x0 + 0.05, 0], [x0 + 0.05, 0.08], [x0 + 0.07, 0.105], [xe - 0.07, 0.105], [xe - 0.06, 0.09], [xe, 0.09], [xe, 0], [x0 + 0.05, 0]]), M_.motor));
-      for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; const f = new T3.Mesh(new T3.BoxGeometry(xe - x0 - 0.16, 0.012, 0.004), M_.motor); f.position.set((x0 + xe) / 2, YS + Math.sin(a) * 0.11, Math.cos(a) * 0.11); f.rotation.x = -a; g.add(f); }
-      g.add(box(T3, 0.10, 0.08, 0.09, M_.motor, [(x0 + xe) / 2 - 0.02, YS + 0.14, 0]));
-      g.add(box(T3, xe - x0 - 0.12, YS - 0.095 - HG, 0.20, M_.motor, [(x0 + xe) / 2 + 0.02, HG + (YS - 0.095 - HG) / 2, 0]));
+    funcRef: R.kar, dimRef: T('ขนาดตามแบบมอเตอร์ TEFC โครง 184T (Nidec Motor 07-2807, 2014: C 16.09, P 9.34, O 9.25, D 4.50, 2E 7.50, 2F 5.50, AB 7.88 in) การเลือกโครง 184T และแท่นรองใต้ขามอเตอร์เป็นการจัดของผู้จัดทำ ครีบและรูปฝาครอบพัดลมเป็นสัดส่วนเชิงภาพ',
+      'Sizes from a TEFC 184T motor drawing (Nidec Motor 07-2807, 2014: C 16.09, P 9.34, O 9.25, D 4.50, 2E 7.50, 2F 5.50, AB 7.88 in). Choosing frame 184T and the riser under the motor feet are the author’s arrangement; fins and fan-cover shape are visual'), explode: [0.66, 0, 0],
+    build(T3) { const M_ = mats(T3), g = new T3.Group(), m = M_.motor, x0 = xShaftEnd + HT, xe = x0 + MO.C, xb = x0 + MO.N, r = MO.P / 2, yF = YS - MO.D;
+      g.add(mesh(T3, cylX(T3, MO.U / 2, x0, xb + 0.01), M_.steel));
+      const xf = xe - 0.30 * MO.C;                                                      // front end of the fan cover (scaled from the drawing's side view)
+      g.add(mesh(T3, lathe(T3, [[xb, 0], [xb, 0.045], [xb + 0.012, 0.07], [xb + 0.03, r * 0.90], [xf, r * 0.90], [xf, 0], [xb, 0]]), m));      // end bracket and frame
+      g.add(mesh(T3, lathe(T3, [[xf + 0.002, 0], [xf + 0.002, r * 0.985], [xe - 0.022, r * 0.97], [xe - 0.006, r * 0.88], [xe, r * 0.78], [xe, 0], [xf + 0.002, 0]]), m)); // fan cover
+      const fins = [], n = 44; for (let i = 0; i < n; i++) { const a = (i + 0.5) / n * Math.PI * 2, f = new T3.BoxGeometry(xf - xb - 0.045, r * 0.13, 0.003); f.translate((xb + 0.035 + xf) / 2, r * 0.935, 0); f.rotateX(a); fins.push(f); }
+      g.add(mesh(T3, mergeGeometries(fins), m));
+      const xh = x0 + MO.NW + MO.BA, xm = xh + MO.F2 / 2;                               // first foot hole, middle of the feet
+      for (const s_ of [-1, 1]) { g.add(box(T3, MO.B, MO.G, 0.0396, m, [xm, yF + MO.G / 2, s_ * (MO.A / 2 - 0.0198)])); g.add(box(T3, MO.B * 0.8, 0.045, 0.022, m, [xm, yF + 0.030, s_ * (MO.E2 / 2 - 0.014)])); }
+      g.add(box(T3, 0.105, 0.105, MO.AB - r + 0.012, m, [xm, YS + 0.004, (MO.AB + r - 0.012) / 2]));                                              // conduit box on the side, as on the drawing
+      const eye = new T3.TorusGeometry(0.017, 0.005, 10, 24); eye.rotateY(Math.PI / 2); eye.translate(xm, MO.O - MO.D + MO.T - 0.022, 0); g.add(mesh(T3, eye, M_.steel));   // eyebolt, top at O − D + T
+      { const st = new T3.CylinderGeometry(0.007, 0.011, 0.022, 16); st.translate(xm, r + 0.006, 0); g.add(mesh(T3, st, M_.steel)); }
+      for (const s_ of [-1, 1]) g.add(box(T3, MO.B + 0.03, yF - HG, 0.055, M_.base, [xm, HG + (yF - HG) / 2, s_ * MO.E2 / 2]));                    // riser under each pair of feet
       return g; },
   },
   {
@@ -266,13 +283,13 @@ const parts = [
       return g; },
   },
   {
-    id: 'piping', tag: '', name: T('ท่อดูดและท่อส่ง (Suction and discharge piping)', 'Suction and discharge piping'),
+    id: 'piping', tag: '', dimRef: T('หน้าแปลน 3 in และ 2 in Class 150 ตาม ASME B16.5 (ผ่านตาราง Projectmaterials) ความยาวท่อเป็นสัดส่วนเชิงภาพ', '3 in and 2 in Class 150 flanges per ASME B16.5 (via the Projectmaterials table); pipe lengths are visual'), name: T('ท่อดูดและท่อส่ง (Suction and discharge piping)', 'Suction and discharge piping'),
     func: T('ท่อยังต่ออยู่กับ volute casing ระหว่างการถอดแบบ back pull-out ท่อในโมเดลมีขนาด 80 mm เท่ากับท่อทั้งเส้นใน Example 20.8', 'The piping stays connected to the volute casing during back pull-out. The modelled line is 80 mm, the size of the whole line in Example 20.8.'),
     funcRef: T('Karassik et al. (2008), p. 12.170; Towler & Sinnott (2022), Ex 20.8, p. 980', 'Karassik et al. (2008), p. 12.170; Towler & Sinnott (2022), Ex 20.8, p. 980'), explode: [-0.30, 0, 0],
     build(T3) { const m = mats(T3).pipe, g = new T3.Group();
-      g.add(mesh(T3, ringX(T3, 0.0395, 0.0445, xs - 0.40, xs - 0.02), m)); const f = flange(T3, 0.095, 0.018, xs - 0.038, 4, m); f.position.y = YS; g.add(f);
-      const dg = ringX(T3, 0.0265, 0.0305, 0, 0.30); dg.rotateZ(Math.PI / 2); const d = new T3.Mesh(dg, m); d.position.set(0, YS + X + 0.02, 0); g.add(d);
-      const f2 = flange(T3, 0.076, 0.018, 0, 4, m); f2.rotation.z = Math.PI / 2; f2.position.set(0, YS + X + 0.018, 0); g.add(f2); return g; },
+      g.add(mesh(T3, ringX(T3, 0.0395, 0.0445, xs - 0.40, xs - 0.02), m)); const f = flange(T3, FL3, xs - FL3.t, m, 0.0395); f.position.y = YS; g.add(f); const b3 = studs(T3, FL3, xs - FL3.t, mats(T3).black); b3.position.y = YS; g.add(b3);
+      const dg = ringX(T3, 0.0265, 0.0305, 0, 0.30); dg.rotateZ(Math.PI / 2); const d = new T3.Mesh(dg, m); d.position.set(0, YS + X + 0.002, 0); g.add(d);
+      const f2 = flange(T3, FL2, 0, m, 0.0265); f2.rotation.z = Math.PI / 2; f2.position.set(0, YS + X, 0); g.add(f2); const b2 = studs(T3, FL2, 0, mats(T3).black); b2.rotation.z = Math.PI / 2; b2.position.set(0, YS + X - FL2.t, 0); g.add(b2); return g; },
   },
   {
     id: 'iwr', tag: '8', name: T('แหวนกันสึกฝั่งใบพัด (Impeller wear ring; Table 1: Impeller ring)', 'Impeller wear ring (Table 1: Impeller ring)'), spin: true, noCut: true,
@@ -497,6 +514,90 @@ function inputsTab(panel, api) {
 }
 const fmt = v => Math.abs(v) >= 1000 ? v.toFixed(0) : v.toPrecision(4);
 
+// ---------- what if: scenarios on the same model.js the Performance tab and the Book check use ----------
+const Q_CUT = 36;                     // m³/h, author's choice: a flow both ways of control can reach inside the printed η range
+const root = (f, lo, hi) => { for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; (f(m) > Q_CUT) === (f(lo) > Q_CUT) ? lo = m : hi = m; } return (lo + hi) / 2; };
+const opOf = o => M.operatingPoint(M.EX208, { mode: 'book', ...o });
+const CASES = {
+  normal: { kValve: 0, s: 1 },
+  valve: { kValve: root(k => opOf({ kValve: k }).Q, 0, 60), s: 1 },
+  vsd: { kValve: 0, s: root(s => opOf({ s }).Q, 0.8, 1) },
+  deep: { kValve: 100, s: 1 },
+  level10: { z: 10 }, level8: { z: 8 },
+};
+const solved = {};
+function solve(id) {
+  if (solved[id]) return solved[id];
+  const c = CASES[id];
+  if (c.z != null) {
+    const q = M.EX207.m_kgh / M.EX207.rho, n = M.npshA(q, { ...M.EX207, z: c.z }), st = M.npshStatus(n.NPSHa, M.NPSH_GUIDE);
+    return solved[id] = { flow: 0.8, speed: 1, cav: st === 'cavitating' ? 1 : st === 'low-margin' ? 0.35 : 0, npsh: n.NPSHa, z: c.z, q,
+      kpis: [{ name: T('NPSHa', 'NPSHa'), value: n.NPSHa, digits: 2, unit: 'm', main: true }, { name: T('NPSHR (แนวทางในตำรา)', 'NPSHR (textbook guide)'), value: M.NPSH_GUIDE, digits: 1, unit: 'm' }, { name: T('ระดับของเหลวเหนือปั๊ม z', 'Liquid level above pump z'), value: c.z, digits: 0, unit: 'm', main: true }, { name: T('อัตราไหล Q', 'Flow Q'), value: q, digits: 1, unit: 'm³/h' }],
+      badge: { ok: { cls: 'b-ok', text: T('NPSH พอ', 'NPSH adequate') }, 'low-margin': { cls: 'b-warn', text: T('margin ไม่พอ', 'Margin too small') }, cavitating: { cls: 'b-bad', text: T('NPSHa < NPSHR', 'NPSHa < NPSHR') } }[st] };
+  }
+  const op = opOf(c), eta = M.pumpEff(op.Q, c.s), P_ = M.shaftPower_kW(op.Q, op.H, eta, M.EX208.rho), por = M.porRange(c.s), ok = op.Q >= por[0] && op.Q <= por[1];
+  return solved[id] = { flow: op.Q / 41, speed: c.s, cav: 0, op, P: P_, eta,
+    kpis: [{ name: T('Q', 'Q'), value: op.Q, digits: 1, unit: 'm³/h', main: true }, { name: T('H', 'H'), value: op.H, digits: 1, unit: 'm', main: true }, { name: T('กำลังเพลา', 'Shaft power'), value: P_, digits: 2, unit: 'kW', main: true },
+      { name: T('η', 'η'), value: eta && eta * 100, digits: 0, unit: '%' }, { name: T('รอบ N/N rated', 'Speed N/N rated'), value: c.s * 100, digits: 0, unit: '%' }, { name: T('วาล์วด้านส่ง (velocity heads)', 'Discharge valve (velocity heads)'), value: c.kValve, digits: 0 }, { name: T('Q / Q BEP', 'Q / Q BEP'), value: op.Q / (M.Q_BEP * c.s) * 100, digits: 0, unit: '%' }],
+    badge: ok ? { cls: 'b-ok', text: T('อยู่ใน POR', 'Inside POR') } : { cls: 'b-warn', text: T('นอก POR', 'Outside POR') } };
+}
+const r_ = { op: T('คำนวณจาก Towler & Sinnott (2022) Ex 20.8, Fig. 20.17, pp. 980–981', 'Computed from Towler & Sinnott (2022) Ex 20.8, Fig. 20.17, pp. 980–981'),
+  valve: T('Towler & Sinnott (2022), p. 979 (การสูญเสียในวาล์วควบคุม) และคำนวณจาก Ex 20.8, pp. 980–981', 'Towler & Sinnott (2022), p. 979 (control-valve loss); computed from Ex 20.8, pp. 980–981'),
+  vsd: T('affinity laws ใน model ของแท็บสมรรถนะ (ถือว่า η คงที่) และคำนวณจาก Ex 20.8, pp. 980–981', 'Affinity laws as used in the Performance tab (constant η); computed from Ex 20.8, pp. 980–981'),
+  por: T('API 610 10th ed. (2004), §3.39–3.40, p. 7, §5.1.14, p. 18; Karassik et al. (2008), p. 2.233', 'API 610 10th ed. (2004), §3.39–3.40, p. 7, §5.1.14, p. 18; Karassik et al. (2008), p. 2.233'),
+  npsh: T('Towler & Sinnott (2022) Eq. 20.21, Ex 20.7, pp. 977–979; API 610 10th ed. (2004), §3.30, p. 6 · z = 8 m เป็นค่าที่ผู้จัดทำเลือก', 'Towler & Sinnott (2022) Eq. 20.21, Ex 20.7, pp. 977–979; API 610 10th ed. (2004), §3.30, p. 6 · z = 8 m is the author’s choice') };
+const f1 = v => v.toFixed(1), f2 = v => v.toFixed(2);
+function explain(id) {
+  const r = solve(id), n = id === 'level10' || id === 'level8' ? null : solve('normal').op;
+  return { normal: () => ({ ref: r_.op, text: T(`เส้นปั๊มตัดเส้นระบบที่ ${f1(r.op.Q)} m³/h และ ${f1(r.op.H)} m จุดตัดนี้คือจุดทำงาน`, `The pump curve meets the system curve at ${f1(r.op.Q)} m³/h and ${f1(r.op.H)} m. That crossing is the operating point.`) }),
+    valve: () => ({ ref: r_.valve, text: T(`วาล์วที่หรี่เพิ่มการสูญเสีย เส้นระบบจึงชันขึ้น จุดทำงานเลื่อนไปตามเส้นปั๊มเดิม อัตราไหลลดจาก ${f1(n.Q)} เหลือ ${f1(r.op.Q)} m³/h แต่ head เพิ่มเป็น ${f1(r.op.H)} m`, `The throttled valve adds loss, so the system curve gets steeper. The operating point slides along the same pump curve: flow drops from ${f1(n.Q)} to ${f1(r.op.Q)} m³/h while head rises to ${f1(r.op.H)} m.`) }),
+    vsd: () => ({ ref: r_.vsd, text: T(`ลดรอบเหลือ ${(CASES.vsd.s * 100).toFixed(0)} % เส้นปั๊มเลื่อนลงทั้งเส้น ส่วนเส้นระบบอยู่ที่เดิม อัตราไหลเหลือ ${f1(r.op.Q)} m³/h และ head ลดเหลือ ${f1(r.op.H)} m`, `At ${(CASES.vsd.s * 100).toFixed(0)} % speed the whole pump curve moves down and the system curve stays put. Flow drops to ${f1(r.op.Q)} m³/h and head to ${f1(r.op.H)} m.`) }),
+    deep: () => ({ ref: r_.por, text: T(`อัตราไหลเหลือ ${f1(r.op.Q)} m³/h หรือ ${(r.op.Q / M.Q_BEP * 100).toFixed(0)} % ของ BEP ต่ำกว่าช่วงทำงานที่ต้องการ 70–120 % การสั่นสูงขึ้นเมื่อห่างจาก BEP และอาจมีเสียงครางจาก internal recirculation`, `Flow is down to ${f1(r.op.Q)} m³/h, ${(r.op.Q / M.Q_BEP * 100).toFixed(0)} % of BEP and below the preferred 70–120 % region. Vibration rises away from BEP, and rumbling from internal recirculation may appear.`) }),
+    level10: () => ({ ref: r_.npsh, text: T(`ของเหลวอยู่สูงกว่าปั๊ม 10 m NPSHa ได้ ${f2(r.npsh)} m มากกว่า NPSHR 3 m และเหลือ margin เกิน 1 m`, `With the liquid 10 m above the pump, NPSHa is ${f2(r.npsh)} m: above the 3 m NPSHR with more than 1 m of margin.`) }),
+    level8: () => ({ ref: r_.npsh, text: T(`ระดับลดลง 2 m NPSHa ก็ลดลง 2 m เท่ากัน เหลือ ${f2(r.npsh)} m ต่ำกว่า NPSHR 3 m เกิดฟองไอที่ตาใบพัด และ head ลดลงเกิน 3 %`, `The level falls 2 m and NPSHa falls by the same 2 m, to ${f2(r.npsh)} m. That is below the 3 m NPSHR: vapour bubbles form at the impeller eye and head drops by more than 3 %.`) }) }[id]();
+}
+function explainPair(a, b) {
+  const k = [a, b].sort().join('+');
+  if (k === 'valve+vsd') { const v = solve('valve'), d = solve('vsd'), pc = (1 - d.P / v.P) * 100;
+    return { ref: r_.vsd, text: T(`ได้อัตราไหลเท่ากัน ${Q_CUT} m³/h แต่หรี่วาล์วใช้กำลังเพลา ${f2(v.P)} kW ส่วนลดรอบใช้ ${f2(d.P)} kW น้อยกว่า ${pc.toFixed(0)} % เพราะปั๊มไม่ต้องสร้าง head ${f1(v.op.H - d.op.H)} m ไปทิ้งที่วาล์ว ตัวเลขนี้ยังไม่รวมการสูญเสียในมอเตอร์และไดรฟ์`, `Both give ${Q_CUT} m³/h, but throttling takes ${f2(v.P)} kW at the shaft and slowing down takes ${f2(d.P)} kW, ${pc.toFixed(0)} % less, because the pump no longer makes ${f1(v.op.H - d.op.H)} m of head only to lose it in the valve. Motor and drive losses are not included.`) }; }
+  if (k === 'level10+level8') return explain('level8');
+  return null;                          // otherwise the text of the first scenario
+}
+function whatIfChart(cv, api, ids, col) {
+  const th = api.lang === 'th', rs = ids.map(solve);
+  if (rs[0].z != null) { const qs = []; for (let q = 1; q <= 25; q += 0.5) qs.push(q);
+    return api.drawChart(cv, { x: [0, 25], y: [0, 10], xLabel: 'Q, m³/h', yLabel: 'NPSH, m', series: [...rs.map((r, i) => ({ pts: qs.map(q => [q, M.npshA(q, { ...M.EX207, z: r.z }).NPSHa]), color: col[i], label: `NPSHa, z = ${r.z} m` })), { pts: [[0, M.NPSH_GUIDE], [25, M.NPSH_GUIDE]], color: '#111827', dash: [5, 4], label: 'NPSHR' }], points: rs.map((r, i) => ({ x: r.q, y: r.npsh, color: col[i], label: f2(r.npsh) + ' m' })) }); }
+  const series = []; ids.forEach((id, i) => { const c = CASES[id], qm = M.pumpQmax(c.s), qs = []; for (let k = 0; k <= 80; k++) qs.push(qm * k / 80);
+    series.push({ pts: qs.map(q => [q, M.pumpHead(q, c.s)]), color: col[i], label: i ? undefined : (th ? 'ปั๊ม' : 'Pump') }, { pts: qs.map(q => [q, M.systemHead(q, M.EX208, { mode: 'book', ...c })]), color: col[i], dash: [6, 4], label: i ? undefined : (th ? 'ระบบ' : 'System') }); });
+  const por = M.porRange(CASES[ids[0]].s);
+  api.drawChart(cv, { x: [0, 70], y: [0, 30], xLabel: 'Q, m³/h', yLabel: 'Head, m', series, bands: [{ x0: por[0], x1: por[1], color: '#10b98118', label: 'POR' }], points: rs.map((r, i) => ({ x: r.op.Q, y: r.op.H, color: col[i], label: `${f1(r.op.Q)}, ${f1(r.op.H)}` })) });
+}
+const whatIf = {
+  focus: ['casing', 'impeller', 'cover', 'bracket'],
+  groups: [
+    { title: T('จุดทำงาน (ระบบใน Ex 20.8)', 'Operating point (system of Ex 20.8)'), cases: [{ id: 'normal', name: T('ปกติ', 'Normal') }, { id: 'valve', name: T('หรี่วาล์ว', 'Throttle the valve') }, { id: 'vsd', name: T('ลดรอบ', 'Slow the pump') }, { id: 'deep', name: T('หรี่มากเกินไป', 'Throttle too far') }] },
+    { title: T('ด้านดูด (คลอรีน Ex 20.7)', 'Suction side (chlorine, Ex 20.7)'), cases: [{ id: 'level10', name: T('ระดับ 10 m', 'Level 10 m') }, { id: 'level8', name: T('ระดับลดเหลือ 8 m', 'Level falls to 8 m') }] },
+  ],
+  solve, explain, explainPair, chart: whatIfChart,
+  note: id => CASES[id].z != null ? T('NPSHR 3 m เป็นแนวทางในตำรา (p. 977) ไม่ใช่ข้อมูลผู้ผลิต ปั๊มในภาพใช้แสดงแทนปั๊มของ Ex 20.7', 'The 3 m NPSHR is the textbook guide (p. 977), not vendor data. The pump shown stands in for the one in Ex 20.7.')
+    : T('เส้นทึบคือปั๊ม เส้นประคือระบบ ความเร็วอนุภาคแปรตาม Q และความเร็วใบพัดแปรตามรอบ แต่ค่าจริงบนจอเป็นเชิงภาพ อัตราไหลเป้าหมาย 36 m³/h เป็นค่าที่ผู้จัดทำเลือก กำลังแสดงเฉพาะช่วงที่ตำราให้ค่า η', 'Solid lines are the pump, dashed lines the system. Particle speed scales with Q and impeller speed with N, but the on-screen speeds are illustrative. The 36 m³/h target is the author’s choice. Power is shown only where the book gives η.'),
+  toPerf: id => { const c = CASES[id]; if (c.z != null) { P.tab = 'npsh'; Object.assign(P.npsh, { P_kPa: 700, Pv_kPa: 685, z: c.z, q: M.EX207.m_kgh / M.EX207.rho, NPSHr: M.NPSH_GUIDE }); } else { P.tab = 'op'; P.fmode = 'book'; P.kValve = c.kValve; P.s = c.s; } },
+};
+
+// ---------- proportions: lengths measured on the drawn meshes against cited real sizes ----------
+const mo = T('Nidec Motor (2014), แบบ 07-2807, โครง 184T', 'Nidec Motor (2014), print 07-2807, frame 184T'), b165 = T('ASME B16.5 Class 150 (ผ่านตาราง Projectmaterials)', 'ASME B16.5 Class 150 (via the Projectmaterials table)');
+const proportions = [
+  { id: 'motorC', name: T('ความยาวมอเตอร์ C', 'Motor length C'), unit: 'mm', real: MO.C, tol: 0.02, measure: d => d('motor').x, ref: mo },
+  { id: 'motorTop', name: T('ศูนย์เพลาถึงยอดหูยกมอเตอร์ O − D + T', 'Shaft centre to top of motor eyebolt O − D + T'), unit: 'mm', real: MO.O - MO.D + MO.T, tol: 0.02, measure: d => d('motor').max.y - YS, ref: mo },
+  { id: 'motorAB', name: T('ศูนย์เพลาถึงขอบกล่องสายไฟ AB', 'Shaft centre to edge of conduit box AB'), unit: 'mm', real: MO.AB, tol: 0.02, measure: d => d('motor').max.z, ref: mo },
+  { id: 'baseL', name: T('ความยาวฐาน HB', 'Baseplate length HB'), unit: 'mm', real: 45 * IN, tol: 0.01, measure: d => d('base').x, ref: R.b73base },
+  { id: 'shaftH', name: T('ศูนย์เพลาเหนือพื้น HD', 'Shaft centre above floor HD'), unit: 'mm', real: 12 * IN, tol: 0.01, measure: d => (d('shaft').min.y + d('shaft').max.y) / 2 - d('base').min.y, ref: R.b73base },
+  { id: 'cp', name: T('หน้าแปลนดูดถึงปลายเพลา CP', 'Suction face to shaft end CP'), unit: 'mm', real: 23.5 * IN, tol: 0.01, measure: d => d('shaft').max.x - d('casing').min.x, ref: R.b73 },
+  { id: 'x', name: T('ศูนย์เพลาถึงหน้าแปลนส่ง X', 'Shaft centre to discharge face X'), unit: 'mm', real: 9.5 * IN, tol: 0.01, measure: d => d('casing').max.y - YS, ref: R.b73 },
+  { id: 'imp', name: T('เส้นผ่านศูนย์กลางใบพัด', 'Impeller diameter'), unit: 'mm', real: 8 * IN, tol: 0.02, measure: d => d('impeller').z, ref: R.b73 },
+  { id: 'fl3', name: T('หน้าแปลนดูด 3 in', '3 in suction flange'), unit: 'mm', real: FL3.od, tol: 0.01, measure: d => d('piping').z, ref: b165 },
+];
+
 // cavitation bubbles at the impeller eye (shown when NPSH tab says so)
 let bubbles;
 function onFrame(api, dt) {
@@ -505,7 +606,7 @@ function onFrame(api, dt) {
     bubbles = new T3.InstancedMesh(new T3.SphereGeometry(0.0035, 8, 6), new T3.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, depthTest: false }), 60);
     bubbles.renderOrder = 6; api.scene.add(bubbles); bubbles.userData.seed = Array.from({ length: 60 }, () => [Math.random(), Math.random(), Math.random()]);
   }
-  const lvl = api.S.mode === 'perf' && P.tab === 'npsh' ? (api.S.cav ?? 0) : (api.S.mode === 'faults' && api.S.faultCav ? 1 : 0);
+  const lvl = api.S.mode === 'whatif' ? (api.S.view?.cav ?? 0) : api.S.mode === 'perf' && P.tab === 'npsh' ? (api.S.cav ?? 0) : (api.S.mode === 'faults' && api.S.faultCav ? 1 : 0);
   const imp = api.parts.get('impeller').obj.position, d = new T3.Object3D(), t = api.S.t;
   bubbles.visible = lvl > 0; if (!lvl) return; bubbles.count = Math.round(60 * lvl);
   bubbles.userData.seed.forEach(([a, b, c], i) => { if (i >= bubbles.count) return; const ph = (t * 1.5 + a) % 1, ang = b * Math.PI * 2 + t * 4, r = 0.03 + ph * 0.05;
@@ -519,7 +620,8 @@ export default {
   subtitle: T('โมเดลเชิงสอนที่รวมจากหลายแหล่ง: ขนาดตาม ASME B73.1M A60 (3×2×8) · ชื่อและเลขชิ้นส่วนตาม Karassik Table 1 · กราฟจาก Towler & Sinnott Ex 20.8', 'Teaching composite: envelope per ASME B73.1M A60 (3×2×8) · part names and numbers per Karassik Table 1 · curves from Towler & Sinnott Ex 20.8'),
   parts, fieldSteps, faults: faults.map(f => f.id === 'cav' ? { ...f, onShow: api => { api.S.faultCav = true; } } : { ...f, onShow: api => { api.S.faultCav = false; } }),
   quiz, flowPaths: flowPaths(), particleR: 0.0055, spinAxis: [YS, 0], lotoAt: [xShaftEnd + HT + 0.20, YS + 0.24, 0],
-  perf: { render: perfRender, onClose: api => { api.S.cav = 0; } }, onFrame, testPoints: M.testPoints,
+  perf: { render: perfRender, onClose: api => { api.S.cav = 0; } }, onFrame, testPoints: M.testPoints, whatIf, proportions,
+  labels: ['casing', 'impeller', 'motor', 'bracket', 'spacer', 'base', 'piping', 'cover', 'shaft', 'bearings', 'seal', 'foot', 'hubP', 'hubM', 'oiler'],
   viewDir: [0.32, 0.42, 1.0], viewDist: 0.62,
   refs: [
     '<b>โมเดลนี้เป็นโมเดลเชิงสอนที่รวมจากหลายแหล่ง / This is a teaching composite</b>: envelope ASME B73.1M A60; part names after Karassik Table 1; procedure after Girdhar &amp; Moniz and OSHA; performance from Towler &amp; Sinnott Ex 20.6–20.8.',
@@ -531,6 +633,8 @@ export default {
     'Menon, E. S. (2005). <i>Piping calculations manual</i>. McGraw-Hill. Churchill equation, Eqs. 5.21–5.23, p. 279.',
     'Churchill, S. W. (1977, November). [Friction-factor equation]. <i>Chemical Engineering</i> (title, volume and pages not verified in the library; cited via Menon, 2005, p. 279).',
     'Occupational Safety and Health Administration. (2002). 29 CFR 1910.147 The control of hazardous energy (lockout/tagout), (c)(9), (d)(1)–(6), pp. 493–494, Appendix A, p. 496; 29 CFR 1910.219(i)(2) Couplings, p. 664.',
+    'Nidec Motor Corporation. (2014). <i>Dimension print 07-2807: TEFC Corro-Duty, frame 182, 184T</i>. U.S. Motors.',
+    'Projectmaterials. (n.d.). <i>Flange dimensions class 150</i> (values per ASME B16.5-2020; secondary source).',
     'ADNOC. (n.d.). <i>AGES-SP-05-001 Centrifugal pumps specification</i> (amendments to API 610 11th ed.), p. 17.',
   ],
 };

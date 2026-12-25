@@ -4,7 +4,7 @@ export function drawChart(canvas, o) {
   const W = canvas.clientWidth || 320, H = canvas.clientHeight || 220;
   canvas.width = W * dpr; canvas.height = H * dpr;
   const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-  const m = { l: 44, r: o.y2 ? 40 : 12, t: 24, b: 34 };
+  const m = { l: o.ml ?? 44, r: o.y2 ? 40 : 12, t: 24, b: 34 };
   const pw = W - m.l - m.r, ph = H - m.t - m.b;
   const X = x => m.l + (x - o.x[0]) / (o.x[1] - o.x[0]) * pw;
   const Y = (y, ax = o.y) => m.t + ph - (y - ax[0]) / (ax[1] - ax[0]) * ph;
@@ -25,7 +25,7 @@ export function drawChart(canvas, o) {
     for (const [x, y] of s.pts) { if (y == null || !isFinite(y)) { pen = false; continue; } pen ? g.lineTo(X(x), Y(y, ax)) : g.moveTo(X(x), Y(y, ax)); pen = true; }
     g.stroke(); g.setLineDash([]);
   }
-  for (const p of o.points ?? []) { g.fillStyle = p.color; g.beginPath(); g.arc(X(p.x), Y(p.y, p.axis === 2 ? o.y2 : o.y), p.r ?? 5, 0, 7); g.fill(); if (p.label) { g.fillStyle = '#111827'; g.textAlign = 'left'; g.fillText(p.label, X(p.x) + 7, Y(p.y, p.axis === 2 ? o.y2 : o.y) - 6); } }
+  for (const p of o.points ?? []) { g.fillStyle = p.color; g.beginPath(); g.arc(X(p.x), Y(p.y, p.axis === 2 ? o.y2 : o.y), p.r ?? 5, 0, 7); g.fill(); if (p.label) { g.fillStyle = '#111827'; g.textAlign = 'left'; g.fillText(p.label, X(p.x) + (p.dx ?? 7), Y(p.y, p.axis === 2 ? o.y2 : o.y) - (p.dy ?? 6)); } }
   g.restore();
   let lx = m.l; const ly = 12;   // legend in the top margin, outside the plot
   for (const s of (o.series ?? []).filter(s => s.label)) { g.strokeStyle = s.color; g.lineWidth = 2; g.setLineDash(s.dash ?? []); g.beginPath(); g.moveTo(lx, ly - 4); g.lineTo(lx + 18, ly - 4); g.stroke(); g.setLineDash([]); g.fillStyle = '#111827'; g.textAlign = 'left'; g.fillText(s.label, lx + 22, ly); lx += 30 + g.measureText(s.label).width; }

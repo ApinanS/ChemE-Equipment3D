@@ -15,7 +15,7 @@ export const RB = B.rb, TB = 0.012, RBO = RB + TB;                         // bo
 export const XC0 = -B.L, XC1 = 0, TANB = Math.tan(B.beach * Math.PI / 180), RS = B.rs, XN = (RB - RS) / TANB, XN1 = XN + 0.057;   // cylinder, beach, neck with the solids openings
 export const RHUB = 0.062, PITCH = 0.10, XS0 = XC0 + 0.015, XS1 = XN - 0.010, XFZ0 = -0.090, XFZ1 = -0.020;   // conveyor hub, flight pitch, conveyor ends, feed zone
 export const XBL = -0.525, XBR = 0.512, RTR = 0.05, XGB0 = -0.86, XGB1 = -0.64, RGB = 0.125;   // main bearings, trunnion radius, gearbox
-export const XPU = 0.595, RPU = 0.11, YM = -0.08, ZM = -0.50, RMP = 0.07, XFT = 0.80;          // bowl pulley, main motor axis, motor pulley, feed tube flange
+export const XPU = 0.595, RPU = 0.085, YM = -0.08, ZM = -0.50, RMP = 0.192, XFT = 0.80;          // bowl pulley, main motor axis, motor pulley (ratio 4000/1770 = 2.26: the motor turns slower than the bowl), feed tube flange
 export const RCS = 0.27, TCS = 0.006, XK0 = -0.47, XK1 = -0.395, XK2 = 0.30, XK3 = 0.455, AOP = 35 * Math.PI / 180;   // casing radius and wall, end wall and partitions, half-angle of the chute openings
 export const YBT = -0.30, YBB = -0.38, ZBM = 0.30, YST = -0.44, YFL = -1.10, YCH = -0.95;      // frame beam top and bottom, beam centre z, top of the support structure, floor, chute flanges
 export const XFL = 1.00, YFD = -0.70, ZFW = -0.30, XSW = 0.95, ZSW = -0.85;                    // feed riser, feed header level, flush water branch, main switch post
@@ -69,7 +69,7 @@ export function flight(T3, x0, x1, pitch, ri, ro, t, seg = 40) {
   const n = Math.round((x1 - x0) / pitch * seg), pos = [], idx = [], h = t / 2;
   for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, a = 2 * Math.PI * x / pitch, c = Math.cos(a), s = Math.sin(a), r = ro(x);
     pos.push(x - h, ri * c, ri * s, x - h, r * c, r * s, x + h, r * c, r * s, x + h, ri * c, ri * s); }
-  const q = (a, b, c, d) => idx.push(a, b, c, a, c, d);
+  const q = (a, b, c, d) => idx.push(a, c, b, a, d, c);
   for (let i = 0; i < n; i++) { const k = 4 * i, m = k + 4; q(k, k + 1, m + 1, m); q(k + 1, k + 2, m + 2, m + 1); q(k + 2, k + 3, m + 3, m + 2); q(k + 3, k, m, m + 3); }
   q(0, 3, 2, 1); q(4 * n, 4 * n + 1, 4 * n + 2, 4 * n + 3);
   const g = new T3.BufferGeometry(); g.setAttribute('position', new T3.Float32BufferAttribute(pos, 3)); g.setIndex(idx); const f = g.toNonIndexed(); f.computeVertexNormals(); return f;
@@ -101,7 +101,7 @@ export function handValve(T3, p, axis, r = 0.022) {                       // sim
 export const LIVE = { step: -1, fault: null, perf: null, t: 0, lag: 0, depth: -1, dams: [], pond: null, cake: null, T3: null };
 export function pondGeo(T3, depth) {
   const rp = RB - depth, xw = Math.min(XN, depth / TANB);
-  return revX(T3, [[XC0, rp], [XC0, RB - 0.001], [XC1, RB - 0.001], [xw, rp], [XC0, rp]], 64);
+  return revX(T3, [[XC0, rp], [XC0, RB - 0.0005], [XC1, RB - 0.0005], [xw, rp], [XC0, rp]], 64);   // 0.5 mm inside the wall
 }
 export function cakeGeo(T3) {                                             // a thin layer of settled solids on the wall and up the beach (visual)
   const t = 0.007, x0 = XFZ1 - 0.26;

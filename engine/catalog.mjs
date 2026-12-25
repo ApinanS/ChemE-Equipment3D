@@ -36,7 +36,7 @@ const GROUPS = [
     why: { th: 'กลุ่มนี้รวมการไหลของของไหล (ปั๊ม วาล์วควบคุม) การแยกเฟสเชิงกลด้วยการตกตะกอนหรือแรงหนีศูนย์กลาง (ถังแยก decanter cyclone เครื่องเหวี่ยงแยก) การลดขนาดของแข็ง (ball mill) และถังความดัน (pressure vessel) ซึ่งเป็นงานเชิงกลที่ไม่มีกลุ่มของตัวเอง', en: 'This group holds fluid flow (pump, control valve), mechanical phase separation by settling or centrifugal force (separators, decanter, cyclone, centrifuge) size reduction (ball mill) and the pressure vessel, mechanical subjects with no group of their own.' } },
   { id: 'reaction', th: 'หน่วยปฏิกิริยา', en: 'Reaction units' },
 ];
-const VERSION = '1.23.0-f1';
+const VERSION = '1.24.0-about3';
 const items = [];
 for (const it of ITEMS) {
   const out = `/tmp/cat_${it.key}.mjs`;

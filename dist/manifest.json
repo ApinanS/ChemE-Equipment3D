@@ -1,6 +1,6 @@
 {
  "name": "Equipment3D",
- "version": "1.23.0-f1",
+ "version": "1.24.0-about3",
  "license": {
   "code": "MIT",
   "content": "CC BY-NC 4.0"
@@ -66,7 +66,7 @@
     "total": 13
    },
    "thumb": "thumbs/pump.jpg",
-   "bytes": 900284
+   "bytes": 945697
   },
   {
    "key": "hx-aes",
@@ -98,7 +98,7 @@
     "total": 17
    },
    "thumb": "thumbs/hx-aes.jpg",
-   "bytes": 914570
+   "bytes": 941135
   },
   {
    "key": "tray-column",
@@ -114,14 +114,14 @@
     "en": "Sieve-Tray Distillation Column"
    },
    "subtitle": {
-    "th": "โมเดลเชิงสอน: ขนาดถาดตาม Towler & Sinnott Ex 17.6 (Dc 914 mm, ระยะถาด 0.5 m, downcomer 12 %, รู 5 mm) · แสดง 5 จาก 17 ถาด · ชื่อชิ้นส่วนตาม Kister Fig. 7.1",
-    "en": "Teaching composite: tray sizes from Towler & Sinnott Ex 17.6 (Dc 914 mm, 0.5 m spacing, 12 % downcomer, 5 mm holes) · 5 of the 17 trays shown · part names after Kister Fig. 7.1"
+    "th": "โมเดลเชิงสอน: ขนาดถาดตาม Towler & Sinnott Ex 17.6 (Dc 914 mm, ระยะถาด 0.5 m, downcomer 12 %, รู 5 mm) · ครบ 17 ถาด · ชื่อชิ้นส่วนตาม Kister Fig. 7.1",
+    "en": "Teaching composite: tray sizes from Towler & Sinnott Ex 17.6 (Dc 914 mm, 0.5 m spacing, 12 % downcomer, 5 mm holes) · all 17 trays · part names after Kister Fig. 7.1"
    },
    "anchor": {
     "th": "Towler & Sinnott (2022) Ex 17.6 · Kister (1990)",
     "en": "Towler & Sinnott (2022) Ex 17.6 · Kister (1990)"
    },
-   "parts": 13,
+   "parts": 15,
    "steps": 11,
    "faults": 5,
    "quiz": 10,
@@ -130,7 +130,7 @@
     "total": 34
    },
    "thumb": "thumbs/tray-column.jpg",
-   "bytes": 938707
+   "bytes": 1077977
   },
   {
    "key": "packed-column",
@@ -162,7 +162,7 @@
     "total": 41
    },
    "thumb": "thumbs/packed-column.jpg",
-   "bytes": 935012
+   "bytes": 961575
   },
   {
    "key": "vertical-separator",
@@ -194,7 +194,7 @@
     "total": 11
    },
    "thumb": "thumbs/vertical-separator.jpg",
-   "bytes": 890777
+   "bytes": 917330
   },
   {
    "key": "horizontal-separator",
@@ -226,7 +226,7 @@
     "total": 20
    },
    "thumb": "thumbs/horizontal-separator.jpg",
-   "bytes": 888591
+   "bytes": 915144
   },
   {
    "key": "decanter",
@@ -258,7 +258,7 @@
     "total": 21
    },
    "thumb": "thumbs/decanter.jpg",
-   "bytes": 918276
+   "bytes": 944841
   },
   {
    "key": "psa-adsorber",
@@ -290,7 +290,7 @@
     "total": 13
    },
    "thumb": "thumbs/psa-adsorber.jpg",
-   "bytes": 945469
+   "bytes": 972036
   },
   {
    "key": "jacketed-reactor",
@@ -322,7 +322,7 @@
     "total": 17
    },
    "thumb": "thumbs/jacketed-reactor.jpg",
-   "bytes": 992784
+   "bytes": 1019351
   },
   {
    "key": "plate-hx",
@@ -354,7 +354,7 @@
     "total": 46
    },
    "thumb": "thumbs/plate-hx.jpg",
-   "bytes": 990104
+   "bytes": 1016671
   },
   {
    "key": "air-cooler",
@@ -386,7 +386,7 @@
     "total": 48
    },
    "thumb": "thumbs/air-cooler.jpg",
-   "bytes": 1006426
+   "bytes": 1032993
   },
   {
    "key": "kettle-reboiler",
@@ -418,7 +418,7 @@
     "total": 29
    },
    "thumb": "thumbs/kettle-reboiler.jpg",
-   "bytes": 1035577
+   "bytes": 1062150
   },
   {
    "key": "thermosiphon-reboiler",
@@ -450,7 +450,7 @@
     "total": 65
    },
    "thumb": "thumbs/thermosiphon-reboiler.jpg",
-   "bytes": 1101051
+   "bytes": 1127595
   },
   {
    "key": "reverse-osmosis",
@@ -482,7 +482,7 @@
     "total": 29
    },
    "thumb": "thumbs/reverse-osmosis.jpg",
-   "bytes": 1023564
+   "bytes": 1050127
   },
   {
    "key": "cyclone",
@@ -514,7 +514,7 @@
     "total": 34
    },
    "thumb": "thumbs/cyclone.jpg",
-   "bytes": 1037324
+   "bytes": 1063862
   },
   {
    "key": "ion-exchange",
@@ -546,7 +546,7 @@
     "total": 13
    },
    "thumb": "thumbs/ion-exchange.jpg",
-   "bytes": 1051961
+   "bytes": 1078575
   },
   {
    "key": "liquid-extraction",
@@ -578,7 +578,7 @@
     "total": 69
    },
    "thumb": "thumbs/liquid-extraction.jpg",
-   "bytes": 1062249
+   "bytes": 1088822
   },
   {
    "key": "fixed-bed-reactor",
@@ -610,7 +610,7 @@
     "total": 58
    },
    "thumb": "thumbs/fixed-bed-reactor.jpg",
-   "bytes": 1066009
+   "bytes": 1092592
   },
   {
    "key": "falling-film-evaporator",
@@ -642,7 +642,7 @@
     "total": 26
    },
    "thumb": "thumbs/falling-film-evaporator.jpg",
-   "bytes": 1033511
+   "bytes": 1060073
   },
   {
    "key": "ball-mill",
@@ -658,7 +658,7 @@
     "en": "Ball mill for limestone"
    },
    "subtitle": {
-    "th": "โมเดลเชิงสอน: งานบดจาก Towler & Sinnott (2022) Ex 18.5 สมการเดียวกันที่หน่วยสอดคล้องกันจาก McCabe et al. (1993) Ex 29.1 ขนาดหม้อบด ประจุลูกบอล และความเร็ววิกฤตจาก McCabe บทที่ 29 วงจรบดจาก Towler Fig. 18.71",
+    "th": "โมเดลเชิงสอน: งานบดจาก Towler & Sinnott (2022) Ex 18.5 สมการเดียวกันที่หน่วยสอดคล้องกันจาก McCabe et al. (1993) Ex 29.1 ขนาดหม้อบด กองลูกบอล และความเร็ววิกฤตจาก McCabe บทที่ 29 และวงจรบดจาก Towler Fig. 18.71",
     "en": "Teaching composite: the grinding work from Towler & Sinnott (2022) Ex 18.5, the same law in consistent units from McCabe et al. (1993) Ex 29.1, the mill size, charge and critical speed from McCabe ch. 29, and the circuit from Towler Fig. 18.71"
    },
    "anchor": {
@@ -666,7 +666,7 @@
     "en": "Towler & Sinnott (2022) Ex 18.5 · McCabe et al. (1993) Ex 29.1, ch. 29 · Rhodes (2008) ch. 12"
    },
    "parts": 34,
-   "steps": 12,
+   "steps": 13,
    "faults": 6,
    "quiz": 10,
    "check": {
@@ -674,7 +674,7 @@
     "total": 14
    },
    "thumb": "thumbs/ball-mill.jpg",
-   "bytes": 992915
+   "bytes": 1146608
   },
   {
    "key": "shell-side-condenser",
@@ -706,7 +706,7 @@
     "total": 47
    },
    "thumb": "thumbs/shell-side-condenser.jpg",
-   "bytes": 1051589
+   "bytes": 1078155
   },
   {
    "key": "fermenter",
@@ -738,7 +738,7 @@
     "total": 47
    },
    "thumb": "thumbs/fermenter.jpg",
-   "bytes": 1047952
+   "bytes": 1074517
   },
   {
    "key": "control-valve",
@@ -770,7 +770,7 @@
     "total": 22
    },
    "thumb": "thumbs/control-valve.jpg",
-   "bytes": 1070403
+   "bytes": 1096970
   },
   {
    "key": "decanter-centrifuge",
@@ -802,7 +802,7 @@
     "total": 8
    },
    "thumb": "thumbs/decanter-centrifuge.jpg",
-   "bytes": 1027282
+   "bytes": 1165801
   },
   {
    "key": "pressure-vessel",
@@ -834,7 +834,7 @@
     "total": 49
    },
    "thumb": "thumbs/pressure-vessel.jpg",
-   "bytes": 1156723
+   "bytes": 1183291
   }
  ]
 }
