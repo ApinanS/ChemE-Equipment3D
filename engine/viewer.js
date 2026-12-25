@@ -440,7 +440,8 @@ export function createViewer(spec) {
   let last = performance.now(), fpsAcc = 0, fpsN = 0;
   function tick(now) {
     if (!staticMode) requestAnimationFrame(tick);   // first, so that one failed frame cannot stop the loop
-    const dt = Math.min(0.05, (now - last) / 1000); last = now; update(dt); draw();
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;   // the first frame can carry a time stamp from before the page was built
+    update(dt); draw();
     fpsAcc += dt; fpsN++; if (fpsAcc > 0.5 && S.showFps) { const i = renderer.info.render; fpsBox.textContent = `${(fpsN / fpsAcc).toFixed(0)} fps · ${i.triangles.toLocaleString()} tris · ${i.calls} calls`; fpsAcc = 0; fpsN = 0; }
   }
   function draw() {

@@ -1,11 +1,12 @@
 // Centrifugal pump, OH1 end-suction chemical process pump (ASME B73.1M size A60, 3x2x8) — Equipment3D pilot 1
 import * as M from './model.js';
+import { about, whatIf as WHATIF, CASES } from './about.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 // ---------- sources (short keys used on cards) ----------
 const R = {
-  b73: { th: 'ASME B73.1M-1991, Table 1, p. 2 (ขนาด A60 3×2×8: CP, D, X, Y, F, 2E₁)', en: 'ASME B73.1M-1991, Table 1, p. 2 (size A60 3×2×8: CP, D, X, Y, F, 2E₁)' },
+  b73: { th: 'ASME B73.1M-1991, Table 1, p. 2 (ขนาด A60 3×2×8: CP, D, X, Y, F, 2E₁, 2E₂)', en: 'ASME B73.1M-1991, Table 1, p. 2 (size A60 3×2×8: CP, D, X, Y, F, 2E₁, 2E₂)' },
   b73base: { th: 'ASME B73.1M-1991, Table 2, p. 4 (baseplate 245: HB 45, HG ≤ 3.75, HD ≤ 12, HT ≥ 3.5, HL 4.5, HP 1.25 in)', en: 'ASME B73.1M-1991, Table 2, p. 4 (baseplate 245: HB 45, HG ≤ 3.75, HD ≤ 12, HT ≥ 3.5, HL 4.5, HP 1.25 in)' },
   k21: { th: 'Karassik et al. (2008), pp. 2.249, 2.252 (Table 1 ชื่อและเลขชิ้นส่วน)', en: 'Karassik et al. (2008), pp. 2.249, 2.252 (Table 1 part names and numbers)' },
   kar: { th: 'Karassik et al. (2008), p. 12.170', en: 'Karassik et al. (2008), p. 12.170' },
@@ -106,7 +107,7 @@ const parts = [
       'Collects liquid from the impeller and converts velocity to pressure in the spiral volute before the discharge. Its feet sit on the baseplate (dimensions D, 2E₁ per ASME B73.1M Table 1), and it stays connected to the piping during back pull-out maintenance.'),
     funcRef: T('Karassik et al. (2008), pp. 2.249, 2.252 (Table 1); ASME B73.1M-1991, §4.3.3–4.3.4, p. 6, Table 1, p. 2', 'Karassik et al. (2008), pp. 2.249, 2.252 (Table 1); ASME B73.1M-1991, §4.3.3–4.3.4, p. 6, Table 1, p. 2'),
     note: T('ช่องก้นหอยเริ่มที่ลิ้น volute (cutwater/tongue) ใกล้ขอบนอกใบพัด ถ้าลิ้นอยู่ใกล้ใบพัดเกินไปจะเกิดแรงดันกระเพื่อมที่ความถี่ใบพัด (Karassik et al. 2008, pp. 2.252, 2.234)', 'The volute starts at the tongue (cutwater) close to the impeller rim; a tongue too close to the impeller gives strong pressure pulsations at vane-pass frequency (Karassik et al. 2008, pp. 2.252, 2.234).'),
-    dimRef: R.b73, explode: [-0.30, 0, 0],
+    dimRef: T(R.b73.th + ' ส่วนเส้นผ่านศูนย์กลาง volute และความหนาเป็นสัดส่วนเชิงภาพ', R.b73.en + '; volute diameter and wall are visual'), explode: [-0.30, 0, 0],
     build(T3) {
       const m = mats(T3).casing, g = new T3.Group();
       g.add(mesh(T3, lathe(T3, [[xs, 0.0395], [xs, 0.052], [-0.045, 0.052], [-0.032, 0.085], [-0.026, VOL.R3 + 0.006], [-0.016, VOL.R3 + 0.02], [-0.016, 0.0495], [-0.024, 0.044], [-0.034, 0.0395], [xs, 0.0395]]), m));
@@ -155,32 +156,32 @@ const parts = [
   {
     id: 'gasket', tag: '', name: T('ปะเก็นระหว่างเรือนกับฝาปิด (Joint ring)', 'Casing joint ring'),
     func: T('ซีลรอยต่อระหว่าง volute casing กับ casing cover เมื่อแยกเรือนออกให้ตรวจผิวหน้าปะเก็น', 'Seals the joint between volute casing and casing cover; the gasket face is inspected when the casing is separated.'),
-    funcRef: T('Girdhar & Moniz (2005), p. 165', 'Girdhar & Moniz (2005), p. 165'),
+    funcRef: T('Girdhar และ Moniz (2005), p. 165', 'Girdhar & Moniz (2005), p. 165'),
     explode: [-0.06, 0.09, 0], build(T3) { return group(T3, mesh(T3, ringX(T3, VOL.R3 + 0.019, VOL.R3 + 0.029, 0.022, 0.025), mats(T3).gasket)); },
   },
   {
     id: 'cover', tag: '11', name: T('ฝาปิดเรือนปั๊ม (Casing cover; Table 1: Stuffing box cover)', 'Casing cover (Table 1: Stuffing box cover)'),
     func: T('ส่วนที่อยู่นิ่งที่ปิดด้านหลังของ volute casing และเป็นห้องบรรจุ seal (stuffing box cover)', 'Stationary part that closes the back of the volute casing and houses the seal (stuffing box cover).'),
-    funcRef: T('Karassik et al. (2008), p. 2.249; Girdhar & Moniz (2005), pp. 165–166', 'Karassik et al. (2008), p. 2.249; Girdhar & Moniz (2005), pp. 165–166'),
+    funcRef: T('Karassik et al. (2008), p. 2.249; Girdhar และ Moniz (2005), pp. 165–166', 'Karassik et al. (2008), p. 2.249; Girdhar & Moniz (2005), pp. 165–166'),
     explode: [0.06, 0, 0],
     build(T3) { return group(T3, mesh(T3, lathe(T3, [[0.025, 0.031], [0.025, VOL.R3 + 0.029], [0.037, VOL.R3 + 0.029], [0.037, 0.06], [0.095, 0.052], [0.095, 0.030], [0.04, 0.030], [0.04, 0.031], [0.025, 0.031]]), mats(T3).casing)); },
   },
   {
     id: 'seal', tag: '89', name: T('ซีลกล (Mechanical seal)', 'Mechanical seal'), noCut: true,
     func: T('กันของเหลวรั่วตามเพลาที่ทะลุเรือนปั๊ม ส่วนหัวที่หมุน (rotary head) อยู่บนปลอกเพลาและถอดออกพร้อมปลอก ตรวจหน้าสัมผัสหลักและซีลรอง (O-ring, ปะเก็น)', 'Prevents leakage where the shaft passes through the casing. The rotary head sits on the shaft sleeve and comes off with it; check the primary seal face and secondary seals (O-rings, gaskets).'),
-    funcRef: T('Girdhar & Moniz (2005), p. 166', 'Girdhar & Moniz (2005), p. 166'),
+    funcRef: T('Girdhar และ Moniz (2005), p. 166', 'Girdhar & Moniz (2005), p. 166'),
     explode: [0.14, 0.07, 0],
     build(T3) { const M_ = mats(T3); return group(T3, mesh(T3, ringX(T3, 0.0205, 0.028, 0.05, 0.058), M_.ceramic), mesh(T3, ringX(T3, 0.0205, 0.027, 0.058, 0.066), M_.carbon), mesh(T3, ringX(T3, 0.0205, 0.026, 0.066, 0.086), M_.steel)); },
   },
   {
     id: 'sleeve', tag: '14', name: T('ปลอกเพลา (Shaft sleeve)', 'Shaft sleeve'), spin: true, noCut: true,
-    func: T('ปลอกสวมบนเพลาช่วงที่ผ่าน seal chamber เวลาซ่อมจะดึงออกมาพร้อมส่วนหัวที่หมุนของ seal', 'Sleeve on the shaft where it passes through the seal chamber; pulled out with the rotary head of the seal at overhaul.'), funcRef: T('Karassik et al. (2008), p. 2.252 (Table 1); ASME B73.1M-1991, §4.5, p. 6; Girdhar & Moniz (2005), p. 166', 'Karassik et al. (2008), p. 2.252 (Table 1); ASME B73.1M-1991, §4.5, p. 6; Girdhar & Moniz (2005), p. 166'),
+    func: T('ปลอกสวมบนเพลาช่วงที่ผ่าน seal chamber เวลาซ่อมจะดึงออกมาพร้อมส่วนหัวที่หมุนของ seal', 'Sleeve on the shaft where it passes through the seal chamber; pulled out with the rotary head of the seal at overhaul.'), funcRef: T('Karassik et al. (2008), p. 2.252 (Table 1); ASME B73.1M-1991, §4.5, p. 6; Girdhar และ Moniz (2005), p. 166', 'Karassik et al. (2008), p. 2.252 (Table 1); ASME B73.1M-1991, §4.5, p. 6; Girdhar & Moniz (2005), p. 166'),
     explode: [0.20, -0.06, 0], build(T3) { return group(T3, mesh(T3, ringX(T3, 0.0165, 0.0205, 0.026, 0.11), mats(T3).steel)); },
   },
   {
     id: 'nut', tag: '24', name: T('น็อตยึดใบพัด (Impeller nut)', 'Impeller nut'), spin: true, noCut: true,
     func: T('ยึดใบพัดเข้ากับปลายเพลา คลายออกก่อนดึงใบพัด', 'Locks the impeller on the shaft end; opened before the impeller is removed.'),
-    funcRef: T('Girdhar & Moniz (2005), p. 166', 'Girdhar & Moniz (2005), p. 166'),
+    funcRef: T('Girdhar และ Moniz (2005), p. 166', 'Girdhar & Moniz (2005), p. 166'),
     explode: [-0.22, -0.05, 0], build(T3) { const g = new T3.CylinderGeometry(0.019, 0.019, 0.016, 6); g.rotateZ(-Math.PI / 2); g.translate(-0.012, 0, 0); return group(T3, mesh(T3, g, mats(T3).steel)); },
   },
   {
@@ -193,28 +194,28 @@ const parts = [
   },
   {
     id: 'bracket', tag: '19', name: T('โครงรองรับแบริ่ง (Bearing bracket; Table 1: Frame)', 'Bearing bracket (Table 1: Frame)'),
-    func: T('รองรับเพลาและแบริ่ง ยึดเข้ากับ casing cover เป็นชุด back pull-out ที่ถอดออกได้โดยไม่ต้องปลดท่อดูด/ท่อส่ง', 'Carries the shaft and bearings; bolted to the casing cover to form the back pull-out unit that comes out without disconnecting the suction or discharge piping.'),
-    funcRef: R.kar, explode: [0.30, 0.10, 0],
+    func: T('รองรับเพลาและแบริ่ง ยึดเข้ากับ casing cover เป็นชุด back pull-out ที่ถอดออกได้โดยไม่ต้องปลดท่อดูดและท่อส่ง', 'Carries the shaft and bearings; bolted to the casing cover to form the back pull-out unit that comes out without disconnecting the suction or discharge piping.'),
+    funcRef: R.kar, dimRef: T('ความยาวพอดีกับเพลา CP และระยะขา F ตาม ASME B73.1M Table 1 ส่วนเส้นผ่านศูนย์กลางเป็นสัดส่วนเชิงภาพ', 'Length fits the shaft length CP and the foot position F of ASME B73.1M Table 1; the diameters are visual'), explode: [0.30, 0.10, 0],
     build(T3) { const m = mats(T3).frame; return group(T3, mesh(T3, lathe(T3, [[0.095, 0.06], [0.095, 0.12], [0.11, 0.12], [0.15, 0.08], [0.43, 0.08], [0.43, 0.035], [0.415, 0.035], [0.415, 0.07], [0.15, 0.07], [0.11, 0.105], [0.105, 0.06], [0.095, 0.06]]), m)); },
   },
   {
     id: 'bearings', tag: '16 / 18', name: T('แบริ่ง (Bearings)', 'Bearings'), noCut: true,
-    func: T('แบริ่งด้านใน (inboard) และด้านนอก (outboard) รองรับเพลา เมื่อถอดซ่อมให้ตรวจความขรุขระและวัด endplay ของเพลา ควรอยู่ราว 0.02–0.07 mm', 'Inboard and outboard bearings carry the shaft. On overhaul, check them for roughness and measure the shaft endplay, about 0.02–0.07 mm.'),
-    funcRef: T('Girdhar & Moniz (2005), p. 166', 'Girdhar & Moniz (2005), p. 166'),
+    func: T('แบริ่งด้านใน (inboard) และด้านนอก (outboard) รองรับเพลา เมื่อถอดซ่อมให้ตรวจความขรุขระและวัด endplay ของเพลา ควรอยู่ประมาณ 0.02–0.07 mm', 'Inboard and outboard bearings carry the shaft. On overhaul, check them for roughness and measure the shaft endplay, about 0.02–0.07 mm.'),
+    funcRef: T('Girdhar และ Moniz (2005), p. 166', 'Girdhar & Moniz (2005), p. 166'),
     explode: [0.24, -0.11, 0],
     build(T3) { const s = mats(T3).steel; return group(T3, mesh(T3, ringX(T3, 0.0176, 0.036, 0.16, 0.183), s), mesh(T3, ringX(T3, 0.0176, 0.036, 0.385, 0.425), s)); },
   },
   {
     id: 'foot', tag: '', name: T('ขารองรับ (Support foot)', 'Support foot'),
-    func: T('รองรับ bearing bracket บนฐาน ห่างจากแนวท่อส่ง F = 12.5 in', 'Supports the bearing bracket on the baseplate, F = 12.5 in from the discharge centreline.'),
+    func: T('รองรับ bearing bracket บนฐาน ห่างจากแนวท่อส่ง F = 12.5 in ระยะระหว่างน็อตยึดขา 2E₂ = 7¼ in', 'Supports the bearing bracket on the baseplate, F = 12.5 in from the discharge centreline; its hold-down bolts are 2E₂ = 7¼ in apart.'),
     funcRef: R.b73, dimRef: R.b73,
     explode: [0.30, -0.16, 0],
-    build(T3) { const m = mats(T3).frame, h = YS - 0.08 - (YS - D); return group(T3, box(T3, 0.05, h, 0.10, m, [F, YS - D + h / 2, 0]), box(T3, 0.09, 0.016, 0.16, m, [F, YS - D + 0.008, 0])); },
+    build(T3) { const m = mats(T3).frame, h = YS - 0.08 - (YS - D); return group(T3, box(T3, 0.05, h, 0.10, m, [F, YS - D + h / 2, 0]), box(T3, 0.09, 0.016, 0.225, m, [F, YS - D + 0.008, 0])); },
   },
   {
     id: 'oiler', tag: '125', name: T('ถ้วยน้ำมันหล่อลื่น (Table 1: Grease (oil) cup)', 'Oil cup (Table 1: Grease (oil) cup)'),
     func: T('ถ้วยเติมน้ำมันหล่อลื่นแบริ่ง ตรวจสภาพและระดับน้ำมันเป็นส่วนหนึ่งของการตรวจก่อนถอดปั๊ม', 'Lubricating oil cup for the bearings; oil condition and level are checked before the pump is removed.'),
-    funcRef: T('Karassik et al. (2008), p. 2.252 (Table 1, item 125); Girdhar & Moniz (2005), p. 165', 'Karassik et al. (2008), p. 2.252 (Table 1, item 125); Girdhar & Moniz (2005), p. 165'), explode: [0.30, 0.18, 0.10],
+    funcRef: T('Karassik et al. (2008), p. 2.252 (Table 1, item 125); Girdhar และ Moniz (2005), p. 165', 'Karassik et al. (2008), p. 2.252 (Table 1, item 125); Girdhar & Moniz (2005), p. 165'), explode: [0.30, 0.18, 0.10],
     build(T3) { const M_ = mats(T3); const g = new T3.Group();
       const c = new T3.Mesh(new T3.CylinderGeometry(0.018, 0.018, 0.06, 24), M_.glass); c.position.set(0.25, YS - 0.03, 0.105); g.add(c);
       const st = new T3.Mesh(new T3.CylinderGeometry(0.006, 0.006, 0.05, 12), M_.brass); st.rotation.x = Math.PI / 2; st.position.set(0.25, YS - 0.06, 0.09); g.add(st);
@@ -249,8 +250,8 @@ const parts = [
   {
     id: 'guard', tag: '', noCut: true, name: T('ฝาครอบคัปปลิง (Coupling guard)', 'Coupling guard'),
     func: T('ครอบชิ้นที่หมุนของคัปปลิงไม่ให้เป็นอันตรายต่อผู้ปฏิบัติงาน', 'Guards the revolving coupling so that it presents no hazard to people.'),
-    funcRef: T('29 CFR 1910.219(i)(2), p. 664', '29 CFR 1910.219(i)(2), p. 664'), explode: [0.50, 0.30, 0],
-    build(T3) { const L_ = HT + 0.11; const g = new T3.CylinderGeometry(0.085, 0.085, L_, 32, 1, true, Math.PI, Math.PI * 1.35); g.rotateZ(-Math.PI / 2); g.translate(xShaftEnd - 0.05 + L_ / 2, YS, 0);
+    funcRef: T('29 CFR 1910.219(i)(2), p. 664', '29 CFR 1910.219(i)(2), p. 664'), dimRef: T('รูปทรงและขนาดเป็นเชิงภาพ ฝาครอบจริงแยกเป็นส่วนเพื่อให้ถอดออกได้', 'Shape and size are visual; a real guard is split so that it can be lifted off'), explode: [0.50, 0.30, 0],
+    build(T3) { const L_ = HT + 0.11; const g = new T3.CylinderGeometry(0.085, 0.085, L_, 48, 1, true); g.rotateZ(-Math.PI / 2); g.translate(xShaftEnd - 0.05 + L_ / 2, YS, 0);
       const m = new T3.Mesh(g, mats(T3).guard); m.renderOrder = 3; return group(T3, m); },
   },
   {
@@ -285,7 +286,7 @@ const parts = [
   {
     id: 'piping', tag: '', dimRef: T('หน้าแปลน 3 in และ 2 in Class 150 ตาม ASME B16.5 (ผ่านตาราง Projectmaterials) ความยาวท่อเป็นสัดส่วนเชิงภาพ', '3 in and 2 in Class 150 flanges per ASME B16.5 (via the Projectmaterials table); pipe lengths are visual'), name: T('ท่อดูดและท่อส่ง (Suction and discharge piping)', 'Suction and discharge piping'),
     func: T('ท่อยังต่ออยู่กับ volute casing ระหว่างการถอดแบบ back pull-out ท่อในโมเดลมีขนาด 80 mm เท่ากับท่อทั้งเส้นใน Example 20.8', 'The piping stays connected to the volute casing during back pull-out. The modelled line is 80 mm, the size of the whole line in Example 20.8.'),
-    funcRef: T('Karassik et al. (2008), p. 12.170; Towler & Sinnott (2022), Ex 20.8, p. 980', 'Karassik et al. (2008), p. 12.170; Towler & Sinnott (2022), Ex 20.8, p. 980'), explode: [-0.30, 0, 0],
+    funcRef: T('Karassik et al. (2008), p. 12.170; Towler และ Sinnott (2022), Ex 20.8, p. 980', 'Karassik et al. (2008), p. 12.170; Towler & Sinnott (2022), Ex 20.8, p. 980'), explode: [-0.30, 0, 0],
     build(T3) { const m = mats(T3).pipe, g = new T3.Group();
       g.add(mesh(T3, ringX(T3, 0.0395, 0.0445, xs - 0.40, xs - 0.02), m)); const f = flange(T3, FL3, xs - FL3.t, m, 0.0395); f.position.y = YS; g.add(f); const b3 = studs(T3, FL3, xs - FL3.t, mats(T3).black); b3.position.y = YS; g.add(b3);
       const dg = ringX(T3, 0.0265, 0.0305, 0, 0.30); dg.rotateZ(Math.PI / 2); const d = new T3.Mesh(dg, m); d.position.set(0, YS + X + 0.002, 0); g.add(d);
@@ -304,7 +305,7 @@ const parts = [
   },
   {
     id: 'lipseal', tag: '', name: T('ซีลน้ำมันแบริ่ง (Lip seal)', 'Bearing lip seal'), noCut: true,
-    func: T('ซีลน้ำมันที่ปลาย bearing bracket ตรวจบริเวณที่ lip seal สัมผัสเพลา ถ้าเสียหายต้องซ่อมหรือใส่ปลอก', 'Oil seal at the ends of the bearing bracket; the lip-seal area on the shaft is inspected and repaired or sleeved if damaged.'), funcRef: T('Girdhar & Moniz (2005), p. 172', 'Girdhar & Moniz (2005), p. 172'), explode: [0.36, 0.06, 0],
+    func: T('ซีลน้ำมันที่ปลาย bearing bracket ตรวจบริเวณที่ lip seal สัมผัสเพลา ถ้าเสียหายต้องซ่อมหรือใส่ปลอก', 'Oil seal at the ends of the bearing bracket; the lip-seal area on the shaft is inspected and repaired or sleeved if damaged.'), funcRef: T('Girdhar และ Moniz (2005), p. 172', 'Girdhar & Moniz (2005), p. 172'), explode: [0.36, 0.06, 0],
     build(T3) { const c = mats(T3).carbon; return group(T3, mesh(T3, ringX(T3, 0.0176, 0.026, 0.100, 0.106), c), mesh(T3, ringX(T3, 0.0145, 0.026, 0.431, 0.437), c)); },
   },
 ];
@@ -324,65 +325,87 @@ function flowPaths() {
 
 // ---------- field disassembly (real work order) ----------
 const BPO = ['cover', 'seal', 'sleeve', 'shaft', 'bracket', 'bearings', 'foot', 'oiler', 'impeller', 'iwr', 'nut', 'key', 'lipseal', 'hubP'];
-const GM = (pg) => T('Girdhar & Moniz (2005), ' + pg, 'Girdhar & Moniz (2005), ' + pg);
+const GM = (pg) => T('Girdhar และ Moniz (2005), ' + pg, 'Girdhar & Moniz (2005), ' + pg);
+const S2 = (...x) => T(x.join('; ').replace(/ & /g, ' และ ').replace(/ and /g, ' และ '), x.join('; ')), OS = '29 CFR 1910.147', PB = 'Perez & Bloch (2022), ', GI = 'Girdhar & Moniz (2005), ', KR = 'Karassik et al. (2008), ';
+const LIFT = [HT - 0.01, 0.32, 0.18];     // where the back pull-out unit stands while it is worked on
+const fieldNote = T('ลำดับขั้นจัดโดยผู้จัดทำ งานถอดและประกอบตาม Girdhar และ Moniz (2005) การหยุดและเริ่มเดินตาม Perez และ Bloch (2022) การตัดพลังงานตาม 29 CFR 1910.147 วาล์วกับกุญแจของวาล์ว ท่อ vent ท่อช่วย แผ่น blind และมาตรความดันไม่ได้วาด ป้ายในภาพแทนกุญแจที่สวิตช์มอเตอร์ งานจริงต้องทำตามใบอนุญาตและคู่มือของปั๊มตัวนั้น', 'The order is the author’s. Dismantling and assembly follow Girdhar & Moniz (2005), shutdown and start-up Perez & Bloch (2022), energy isolation 29 CFR 1910.147. The valves and their locks, the vent, the auxiliary lines, the blinds and the gauges are not drawn; the tag in the picture stands for the lock on the motor switch. Real work follows the permit and the manual of the pump.');
 const fieldSteps = [
-  { loto: true, highlight: ['motor'], title: T('1. หยุดเครื่อง ตัดแยกพลังงาน ล็อกและติดป้าย (LOTO)', '1. Shut down, isolate, lock out and tag out'),
-    text: T('แจ้งผู้เกี่ยวข้อง หยุดเครื่องตามขั้นตอนปกติ ตัดแยกมอเตอร์ออกจากแหล่งพลังงาน คล้องกุญแจสวิตช์มอเตอร์ และติดป้ายอันตรายที่วาล์วและมอเตอร์',
-      'Notify affected people, shut the machine down by the normal procedure, isolate the motor from its energy source, padlock the motor switch and danger-tag the valves and motor.'),
-    ref: T('29 CFR 1910.147(c)(9), (d)(1)–(4), p. 493; Girdhar & Moniz (2005), p. 165', '29 CFR 1910.147(c)(9), (d)(1)–(4), p. 493; Girdhar & Moniz (2005), p. 165') },
-  { loto: true, highlight: ['piping', 'drain', 'casing'], title: T('2. ปิดวาล์ว ระบายของเหลวและความดัน', '2. Close valves, drain and relieve pressure'),
-    text: T('ปิดวาล์วด้านดูดและด้านส่ง (ตัดแยกและติดป้าย) แล้วระบายของเหลวและความดันที่ค้างในปั๊มออก เพื่อปล่อยพลังงานสะสมทั้งหมด', 'Close and tag the suction and discharge valves, then drain the pump and relieve the trapped pressure so that all stored energy is released.'),
-    ref: T('29 CFR 1910.147(d)(5), p. 493; Girdhar & Moniz (2005), p. 165', '29 CFR 1910.147(d)(5), p. 493; Girdhar & Moniz (2005), p. 165') },
-  { loto: true, highlight: ['motor'], title: T('3. ยืนยันการตัดแยก (try)', '3. Verify isolation (try)'),
-    text: T('ก่อนเริ่มงาน ยืนยันว่าตัดแยกพลังงานแล้วจริง เช่น ลองสั่งเดินเครื่อง แล้วคืนสวิตช์กลับตำแหน่งหยุด', 'Before work starts, verify the isolation, e.g. try to start the motor, then return the control to off.'),
-    ref: T('29 CFR 1910.147(d)(6), p. 494; Appendix A, p. 496', '29 CFR 1910.147(d)(6), p. 494; Appendix A, p. 496') },
-  { loto: true, moves: [{ parts: ['guard'], by: [0, 0.30, 0] }, { parts: ['spacer'], by: [0, 0.20, 0] }], title: T('4. ถอดฝาครอบและตัวคั่นคัปปลิง (decouple)', '4. Remove guard and coupling spacer (decouple)'),
-    text: T('ถอดฝาครอบคัปปลิงและตัวคั่นออก ดุมทั้งสองยังอยู่บนเพลา มอเตอร์ยังอยู่บนฐาน เมื่อปั๊มแยกจากมอเตอร์แล้ว วัดค่าเยื้องแนวรัศมีและแนวแกนของปั๊มและมอเตอร์ และสังเกตแรงจากท่อที่กระทำต่อปั๊ม', 'Remove the coupling guard and spacer; both hubs stay on their shafts and the motor stays on the baseplate. Once decoupled, measure the radial and end clearance of pump and motor and watch for pipe strain on the pump.'),
-    ref: T('Karassik et al. (2008), p. 12.170; Girdhar & Moniz (2005), p. 165', 'Karassik et al. (2008), p. 12.170; Girdhar & Moniz (2005), p. 165') },
-  { loto: true, highlight: ['foot', 'bracket', 'casing'], title: T('5. ทำเครื่องหมายชิ้นส่วนและคลายน็อตเรือน', '5. Match-mark the parts and open the casing bolts'),
-    text: T('ทำเครื่องหมายคู่ชิ้นส่วนก่อนถอด แล้วคลายน็อตยึดเรือน volute casing ยังต่อกับท่อ (การคลายน็อตขารองรับเพื่อให้ถอยชุดได้เป็นขั้นที่ผู้จัดทำเพิ่ม)', 'Match-mark all parts before dismantling, then open the casing bolts. The volute casing stays on the piping. (Opening the support-foot bolts so the unit can move is the author’s added step.)'),
-    ref: T('Girdhar & Moniz (2005), p. 165; Karassik et al. (2008), p. 12.170', 'Girdhar & Moniz (2005), p. 165; Karassik et al. (2008), p. 12.170') },
+  { loto: true, highlight: ['motor'], title: T('1. หยุดปั๊ม ล็อกมอเตอร์ แล้วลองเดิน', '1. Stop the pump, lock out the motor and try it'),
+    text: T('แจ้งผู้เกี่ยวข้อง ถ้ามีปั๊มสำรองให้เดินแทนก่อน ปิดวาล์วส่งหรือเหลือเปิดประมาณ 5 % แล้วหยุดมอเตอร์ทันที ตัดไฟ คล้องกุญแจและติดป้ายที่สวิตช์มอเตอร์ จากนั้นลองกดเดิน ปั๊มต้องไม่หมุน แล้วบิดสวิตช์กลับไปที่ตำแหน่งหยุด',
+      'Tell the people affected. If there is a spare pump, put it on line first. Close the discharge valve or leave it about 5 % open, then stop the motor at once. Switch off the supply and put lock and tag on the motor switch. Now press start: the pump must not turn. Return the control to off.'),
+    ref: S2(OS + '(c)(9), (d)(1)–(4), (d)(6), pp. 493–494, App. A, p. 496', PB + 'pp. 120–121', GI + 'p. 165') },
+  { loto: true, highlight: ['piping'], title: T('2. ปิดและล็อกวาล์วรอบปั๊ม', '2. Close and lock the valves around the pump'),
+    text: T('ปิดวาล์วส่งให้สนิทแล้วปิดวาล์วดูด รวมทั้งท่อ minimum flow และท่อ flush ของ seal ถ้ามีไอน้ำอุ่นท่อ น้ำหล่อเย็น หรือน้ำมัน seal ให้ปิดด้วย คล้องกุญแจและติดป้ายทุกตัว ถ้าของเหลวเป็นพิษหรือไวไฟ วาล์วปิดตัวเดียวไม่พอ ต้องใช้ double block and bleed หรือใส่ blind หลังระบายแล้วในขั้นที่ 3',
+      'Shut the discharge valve fully and then the suction valve, as well as any minimum-flow line and seal flush. Shut off steam tracing, cooling water and seal oil if fitted. Lock and tag every one. If the liquid is toxic or flammable, one closed valve is not enough: use double block and bleed, or fit blinds once the pump is drained in step 3.'),
+    ref: T('29 CFR 1910.147(d)(3)–(4), p. 493; Perez และ Bloch (2022), p. 121; BP Pakistan (2001), pp. 14–15 (เกณฑ์ใช้ blind กับของเหลวอันตรายเป็นของผู้จัดทำ)', '29 CFR 1910.147(d)(3)–(4), p. 493; Perez & Bloch (2022), p. 121; BP Pakistan (2001), pp. 14–15 (asking for blinds with hazardous liquids is the author’s rule)') },
+  { loto: true, moves: [{ parts: ['drain'], by: [0, -0.045, 0.03] }], highlight: ['casing'], title: T('3. ระบายของเหลวและพิสูจน์ว่าไม่มีความดัน', '3. Drain and prove zero pressure'),
+    text: T('เปิด vent และจุดระบายไปยังระบบปิดหรือที่ปลอดภัย รอจนของเหลวหยุดไหลทั้งสองจุด ถ้ายังไหลไม่หยุดแสดงว่าวาล์วรั่ว ห้ามเปิดหน้าแปลนใด ให้ปิด คล้องกุญแจ และติดป้ายวาล์วตัวถัดออกไป แล้วระบายใหม่ ของเหลวที่ร้อน เป็นพิษ หรือไวไฟต้องล้างและไล่ก๊าซ เมื่อไม่มีความดันแล้วจึงใส่ blind ที่หน้าแปลนด้านปั๊มของวาล์วที่ล็อกไว้ถ้างานกำหนด เปิดจุดระบายค้างไว้ตลอดงาน',
+      'Open vent and drain to a closed system or a safe place and wait until both stop running. If the flow does not stop, a valve is leaking: open no flange, close, lock and tag the next valve further out and drain again. Flush and purge a pump that held hot, toxic or flammable liquid. Only at zero pressure fit blinds at the pump side of the locked valves, if the job calls for them. Leave the drain open for the whole job.'),
+    ref: T('29 CFR 1910.147(d)(5)–(6), pp. 493–494; Perez และ Bloch (2022), p. 121 (วิธีดูวาล์วรั่ว การล้าง และลำดับการใส่ blind เป็นของผู้จัดทำ)', '29 CFR 1910.147(d)(5)–(6), pp. 493–494; Perez & Bloch (2022), p. 121 (the leak check, the flushing and the order for blinds are the author’s)') },
+  { loto: true, moves: [{ parts: ['guard'], by: [0, 0.30, 0] }, { parts: ['spacer'], by: [0, 0.20, 0] }], title: T('4. ถอดฝาครอบและตัวคั่นคัปปลิง', '4. Remove guard and coupling spacer'),
+    text: T('ถอดฝาครอบคัปปลิง วัดแนวศูนย์ไว้เทียบกับตอนประกอบ แล้วถอดตัวคั่นออก ถ้าแนวเสียไปจากครั้งก่อน ให้สงสัยว่าท่อดึงปั๊ม ดุมทั้งสองยังอยู่บนเพลา และมอเตอร์ยังอยู่บนฐาน จากนั้นวัดระยะขยับแนวรัศมีและแนวแกนของเพลาทั้งสอง', 'Take off the coupling guard, record the alignment for comparison in step 14, then take out the spacer. If the alignment has drifted since the last job, suspect pull from the piping. Both hubs stay on their shafts and the motor stays on the baseplate. Then measure the radial and end play of both shafts.'),
+    ref: T('Karassik et al. (2008), p. 12.170; Girdhar และ Moniz (2005), p. 165 (การวัดแนวไว้เทียบเป็นขั้นที่ผู้จัดทำเพิ่ม)', 'Karassik et al. (2008), p. 12.170; Girdhar & Moniz (2005), p. 165 (recording the alignment first is the author’s addition)') },
+  { loto: true, highlight: ['foot', 'bracket', 'casing'], title: T('5. ถอดท่อช่วย พยุงชุด แล้วคลายน็อตเรือน', '5. Free the auxiliary lines, support the unit, open the casing bolts'),
+    text: T('ปล่อยความดันและระบายท่อ flush น้ำหล่อเย็น น้ำมัน seal และสายวัดเท่าที่มีไปยังที่ปลอดภัยก่อน เพราะจุดระบายของเรือนปั๊มไม่ได้ลดความดันในท่อเหล่านี้ แล้วจึงถอดออกและอุดปลายทั้งสองด้าน ระบายน้ำมันแบริ่ง และทำเครื่องหมายคู่บนชิ้นส่วน จากนั้นใช้อุปกรณ์ยกรับน้ำหนักชุดหมุนไว้ก่อน แล้วคลายน็อตเรือนทีละน้อยโดยยืนด้านข้าง เพราะอาจยังมีของเหลวค้างอยู่หลังใบพัดและในห้อง seal สุดท้ายจึงคลายน็อตขารองรับ เรือนปั๊มยังต่อกับท่ออยู่ตามเดิม', 'Relieve the pressure in whatever flush, cooling-water, seal-oil and instrument lines run to the pump and drain them to a safe place, because the casing drain does not relieve them. Then take them off and cap both ends. Drain the bearing oil and match-mark the parts. Take the weight of the rotating unit with lifting gear. Only then ease the casing bolts a little at a time, standing to the side, since liquid may remain behind the impeller and in the seal chamber. Undo the support-foot bolts last. The casing stays on the piping.'),
+    ref: T('29 CFR 1910.147(d)(5), p. 493; Perez และ Bloch (2022), p. 106; Girdhar และ Moniz (2005), p. 165; Karassik et al. (2008), p. 12.170 (การถอดท่อช่วย ระบายน้ำมัน ใช้อุปกรณ์ยก คลายทีละน้อย และน็อตขารองรับเป็นขั้นที่ผู้จัดทำเพิ่ม)', '29 CFR 1910.147(d)(5), p. 493; Perez & Bloch (2022), p. 106; Girdhar & Moniz (2005), p. 165; Karassik et al. (2008), p. 12.170 (the auxiliary lines, the oil, the lifting gear, easing the bolts and the support-foot bolts are the author’s additions)') },
   { loto: true, moves: [{ parts: BPO, by: [HT - 0.01, 0, 0] }], title: T('6. ดึงชุด back pull-out ถอยออก', '6. Draw the back pull-out unit back'),
-    text: T('ดึง bearing bracket และ casing cover พร้อมชุดหมุนถอยออกตามแนวแกนเข้าไปในช่องว่างที่ตัวคั่นเคยอยู่ โดยไม่ต้องปลดท่อดูดหรือท่อส่ง ตรวจสภาพเรือนและผิวหน้าปะเก็น', 'Draw the bearing bracket and casing cover with the rotating element back along the axis into the gap left by the spacer, without disconnecting the suction or discharge piping. Inspect the casing and the gasket face.'),
-    ref: T('Karassik et al. (2008), p. 12.170; Girdhar & Moniz (2005), p. 165', 'Karassik et al. (2008), p. 12.170; Girdhar & Moniz (2005), p. 165') },
-  { loto: true, moves: [{ parts: BPO, by: [0, 0.32, 0.18] }], title: T('7. ยกชุดออกไปโรงซ่อม', '7. Lift the unit out to the workshop'),
-    text: T('เมื่อพ้นแนว volute แล้ว ยกชุดออกไปถอดต่อที่โรงซ่อม (workshop)', 'Once clear of the volute, lift the unit out and take it to the workshop for dismantling.'), ref: GM('p. 165') },
+    text: T('ให้อุปกรณ์ยกรับน้ำหนักอยู่ตลอด ดันชุดออกด้วยสกรูดัน (jackscrew) ห้ามใช้ลิ่มตอก แล้วดึง bearing bracket และ casing cover พร้อมชุดหมุนถอยออกตามแนวแกน เข้าไปในช่องที่ตัวคั่นเคยอยู่ โดยไม่ต้องถอดท่อดูดหรือท่อส่ง จากนั้นตรวจเรือนและผิวหน้าปะเก็น', 'Keep the weight on the lifting gear. Start the unit off its fit with the jackscrews, never with wedges. Draw the bearing bracket and casing cover with the rotating element back along the axis into the gap left by the spacer, without undoing suction or discharge piping. Then inspect the casing and the gasket face.'),
+    ref: T('Karassik et al. (2008), p. 12.170; ASME B73.1M-1991, §4.3.4, p. 6; Girdhar และ Moniz (2005), p. 165 (การใช้อุปกรณ์ยกเป็นของผู้จัดทำ)', 'Karassik et al. (2008), p. 12.170; ASME B73.1M-1991, §4.3.4, p. 6; Girdhar & Moniz (2005), p. 165 (the lifting gear is the author’s addition)') },
+  { loto: true, moves: [{ parts: BPO, by: [0, 0.32, 0.18] }], title: T('7. ยกชุดไปโรงซ่อม', '7. Lift the unit out to the workshop'),
+    text: T('เมื่อใบพัดพ้นเรือนแล้ว ยกชุดไปถอดต่อที่โรงซ่อม ปิดช่องเปิดของเรือนไม่ให้สิ่งแปลกปลอมเข้า และคงกุญแจไว้ทุกจุดจนกว่างานจะเสร็จ', 'Once the impeller is clear of the casing, lift the unit out and take it to the workshop. Cover the open casing against foreign matter. All locks stay on until the job is finished.'), ref: T('Girdhar และ Moniz (2005), p. 165 (การปิดช่องและคงกุญแจเป็นของผู้จัดทำ)', 'Girdhar & Moniz (2005), p. 165 (covering the casing and keeping the locks are the author’s)') },
   { loto: true, moves: [{ parts: ['nut'], by: [-0.10, -0.04, 0] }, { parts: ['impeller', 'iwr'], by: [-0.14, 0.05, 0] }, { parts: ['key'], by: [-0.06, 0.08, 0] }], title: T('8. ถอดน็อตและใบพัด', '8. Remove impeller nut and impeller'),
-    text: T('คลายน็อตแล้วถอดใบพัดออกจากเพลา ตรวจใบพัดและน็อตว่าสึก กัดกร่อน หรือมีร่องรอย cavitation และตรวจ wear ring ว่ามีรอยเสียดสีหรือไม่', 'Open the nut and remove the impeller from the shaft. Inspect impeller and nut for wear, corrosion, erosion or signs of cavitation, and the wearing rings for rub.'),
+    text: T('คลายน็อตแล้วถอดใบพัดออกจากเพลา ตรวจใบพัดและน็อตว่าสึก กัดกร่อน หรือมีหลุมจาก cavitation และตรวจ wear ring ว่ามีรอยเสียดสีหรือไม่', 'Undo the nut and take the impeller off the shaft. Look at impeller and nut for wear, corrosion or the pits of cavitation, and at the wear rings for rubbing.'),
     ref: GM('pp. 165–166') },
   { loto: true, moves: [{ parts: ['cover'], by: [-0.08, 0.10, 0] }, { parts: ['sleeve', 'seal'], by: [-0.24, -0.08, 0] }], title: T('9. ถอดฝาปิดและ mechanical seal', '9. Remove casing cover and mechanical seal'),
-    text: T('คลายน็อตหน้าแปลน seal ถอด casing cover แล้วดึงปลอกเพลาออกพร้อมส่วนหัวที่หมุนของ seal ตรวจหน้าสัมผัสหลักและซีลรอง (O-ring, ปะเก็น) (ลำดับการถอดฝาปิดตรงนี้ผู้จัดทำเรียงเอง)', 'Open the seal-flange nuts, remove the casing cover, then pull the shaft sleeve out with the rotary head of the seal. Check the primary seal face and the secondary seals (O-rings, gaskets). (Taking the cover off at this point is the author’s ordering.)'),
-    ref: T('Girdhar & Moniz (2005), pp. 165–166; Karassik et al. (2008), p. 12.170', 'Girdhar & Moniz (2005), pp. 165–166; Karassik et al. (2008), p. 12.170') },
-  { loto: true, moves: [{ parts: ['hubP'], by: [0.12, 0.06, 0] }, { parts: ['shaft', 'bearings'], by: [0.20, -0.12, 0] }], title: T('10. ตรวจแบริ่งและเพลา', '10. Check bearings and shaft'),
-    text: T('ตรวจความขรุขระของแบริ่ง วัด endplay ของเพลา (ราว 0.02–0.07 mm) แล้วถอดคัปปลิงครึ่งฝั่งปั๊มและแบริ่งออกจนเพลาเปล่า เพื่อวัด runout บน V-block', 'Check the bearings for roughness and measure the shaft endplay (about 0.02–0.07 mm), then remove the coupling half and the bearings until the shaft is bare, to measure runout on V-blocks.'),
+    text: T('คลายน็อตหน้าแปลนของ seal ถอด casing cover แล้วดึงปลอกเพลาออกพร้อมส่วนหัวที่หมุนของ seal ตรวจหน้าสัมผัสหลักและซีลรอง (O-ring และปะเก็น)', 'Undo the seal-flange nuts, take off the casing cover, then pull the shaft sleeve out with the rotary head of the seal. Check the primary seal faces and the secondary seals (O-rings and gaskets).'),
+    ref: T('Girdhar และ Moniz (2005), pp. 165–166; Karassik et al. (2008), p. 12.170 (ลำดับการถอดฝาปิดเป็นของผู้จัดทำ)', 'Girdhar & Moniz (2005), pp. 165–166; Karassik et al. (2008), p. 12.170 (taking the cover off at this point is the author’s order)') },
+  { loto: true, moves: [{ parts: ['hubP'], by: [0.12, 0.06, 0] }, { parts: ['shaft'], by: [0.20, -0.12, 0.20] }, { parts: ['bearings'], by: [0.20, -0.20, 0.34] }], title: T('10. ตรวจแบริ่งและเพลา', '10. Check bearings and shaft'),
+    text: T('วัด endplay ของเพลาก่อนถอด ค่าที่ควรได้คือประมาณ 0.02–0.07 mm และตรวจว่าแบริ่งหมุนสะดุดหรือไม่ จากนั้นถอดดุมคัปปลิงและแบริ่งจนเหลือเพลาเปล่า วางบน V-block แล้ววัด runout', 'Measure the shaft endplay before dismantling; it should be about 0.02–0.07 mm. Feel the bearings for roughness. Then take off the coupling hub and the bearings until the shaft is bare, rest it on V-blocks and measure the runout.'),
     ref: GM('p. 166') },
   { loto: true, highlight: ['cwr', 'iwr'], title: T('11. ตรวจช่องว่าง wear ring', '11. Check the wear-ring clearance'),
-    text: T('วัดช่องว่าง (เส้นผ่านศูนย์กลาง) ระหว่าง wear ring ทั้งสอง เปลี่ยนแหวนเมื่อช่องว่างเพิ่มเป็นสองเท่าของค่าเดิม สำหรับแหวน Ø80–89.99 mm ค่าต่ำสุดตาม API 610 คือ 0.33 mm จึงควรเปลี่ยนเมื่อถึงราว 0.66 mm (คำนวณจากสองแหล่ง; 0.33 mm เป็นค่าต่ำสุดของปั๊ม API ค่าเริ่มต้นจริงของปั๊ม B73.1 ให้ดูจากผู้ผลิต)', 'Measure the diametral clearance between the rings. Replace them when the nominal clearance has doubled; for Ø80–89.99 mm the API 610 minimum is 0.33 mm, so replace at about 0.66 mm (combined from the two sources; 0.33 mm is the API minimum, and the actual nominal for a B73.1 pump comes from the vendor).'),
-    ref: T('Karassik et al. (2008), p. 2.131; API 610 10th ed. (2004), Table 5, p. 34', 'Karassik et al. (2008), p. 2.131; API 610 10th ed. (2004), Table 5, p. 34') },
+    text: T('วัดเส้นผ่านศูนย์กลางของแหวนทั้งสองแล้วหาช่องว่าง เปลี่ยนแหวนเมื่อช่องว่างเพิ่มเป็นสองเท่าของค่าเดิม แหวน Ø80–89.99 mm ของปั๊ม API 610 มีค่าต่ำสุด 0.33 mm จึงควรเปลี่ยนที่ประมาณ 0.66 mm ปั๊ม B73.1 ให้ใช้ค่าเดิมจากผู้ผลิต', 'Measure the diameters of both rings to find the clearance, and renew the rings once it has doubled. For Ø80–89.99 mm rings of an API 610 pump the minimum is 0.33 mm, so renew at about 0.66 mm. For a B73.1 pump take the original value from the maker.'),
+    ref: T('Karassik et al. (2008), p. 2.131; API 610 10th ed. (2004), Table 5, p. 34 (0.66 mm คำนวณจากสองแหล่ง)', 'Karassik et al. (2008), p. 2.131; API 610 10th ed. (2004), Table 5, p. 34 (0.66 mm combined from the two)') },
+  { loto: true, resetParts: BPO, moves: [{ parts: BPO, by: LIFT }], title: T('12. ประกอบชุดหมุนกลับ', '12. Rebuild the rotating unit'),
+    text: T('กดแบริ่งใหม่เข้าเพลาที่วงใน หล่อลื่นแล้วใส่เข้าเรือนแบริ่งที่สะอาดพร้อม lip seal ใหม่ ใส่หน้าสัมผัสที่อยู่นิ่งของ seal เข้ากับฝาปิด สวมฝาปิดผ่านเพลาแล้วยึดกับ bearing bracket ให้เครื่องหมายคู่ตรงกัน จากนั้นใส่ปลอกเพลาพร้อมส่วนหัวที่หมุน ลิ่ม ใบพัด และน็อต โดยใช้ O-ring ใหม่ทั้งหมดและตั้งระยะกดสปริงตามคู่มือ ใส่ดุมคัปปลิงกลับ แล้ววัด runout ของแหวนใบพัด ไม่ควรเกิน 0.05 mm', 'Press new bearings onto the shaft by the inner ring, lubricate them and fit them into the clean bearing housing with new lip seals. Put the stationary seal face into the casing cover, slide the cover over the shaft and bolt it to the bearing bracket on its match marks. Then fit the sleeve with the rotary head, key, impeller and nut, with all O-rings new and the spring compression as in the manual. Refit the coupling hub, then measure the runout of the impeller ring: no more than 0.05 mm.'),
+    ref: T('Girdhar และ Moniz (2005), pp. 172, 174–179 (การใส่ดุมคัปปลิงเป็นขั้นที่ผู้จัดทำเพิ่ม)', 'Girdhar & Moniz (2005), pp. 172, 174–179 (refitting the hub is the author’s addition)') },
+  { loto: true, resetParts: BPO, highlight: ['gasket', 'casing', 'cover'], title: T('13. ใส่ชุดกลับเข้าเรือน', '13. Put the unit back into the casing'),
+    text: T('เปิดฝาที่ปิดเรือนไว้ ดูให้แน่ใจว่าไม่มีสิ่งของค้างข้างใน ขัดผิวหน้าปะเก็นให้สะอาด ใส่ปะเก็นใหม่ นำชุดเข้าเรือนให้เครื่องหมายคู่ตรงกัน ขันน็อตให้ได้แรงบิดตามที่กำหนด น็อตที่ทาสารกันติดใช้ประมาณสองในสามของค่าแห้ง ขันขารองรับแล้วจึงปลดอุปกรณ์ยก ต่อท่อช่วยและสายวัดที่ถอดในขั้นที่ 5 กลับให้ครบ เติมน้ำมันแบริ่ง แล้วหมุนเพลาด้วยมือ ต้องหมุนได้โดยไม่เสียดสี', 'Take the cover off the casing opening and check that nothing is left inside. Clean the gasket face and fit a new gasket. Bring the unit into the casing with the match marks in line and tighten the bolts to the specified torque; with anti-seize use about two-thirds of the dry value. Bolt down the support foot before releasing the lifting gear. Reconnect every line taken off in step 5 and refill the bearing oil. Then turn the shaft by hand: it must turn without rubbing.'),
+    ref: T('Girdhar และ Moniz (2005), pp. 171, 179 (การเปิดฝาตรวจข้างใน ต่อท่อช่วย เติมน้ำมัน และหมุนเพลาด้วยมือเป็นขั้นที่ผู้จัดทำเพิ่ม)', 'Girdhar & Moniz (2005), pp. 171, 179 (the look inside, the auxiliary lines, the oil and turning the shaft by hand are the author’s additions)') },
+  { loto: true, resetParts: ['spacer', 'guard'], highlight: ['hubP', 'hubM', 'spacer', 'guard'], title: T('14. ถอด blind ตั้งแนวศูนย์ แล้วใส่ตัวคั่นและฝาครอบ', '14. Blinds out, align, refit spacer and guard'),
+    text: T('ถ้าใส่ blind ไว้ ให้ถอดขณะวาล์วยังล็อก ถือว่าช่องระหว่างวาล์วกับ blind มีของเหลวและความดัน จึงระบายช่องนี้ไปยังระบบปิดหรือที่ปลอดภัยก่อน ถ้าไม่มีจุดระบายให้คลายน็อตทีละน้อยโดยยืนด้านข้างและสวมอุปกรณ์ป้องกัน จากนั้นใส่ปะเก็นใหม่และขันหน้าแปลน เมื่อท่อต่อครบแล้วจึงวัดแนวเพลาด้วย dial indicator แบบ reverse หรือเลเซอร์ แล้วปรับที่มอเตอร์ เกณฑ์ทั่วไปที่ 3,600 rpm คือเยื้องไม่เกิน 2 mil (0.05 mm) ปั๊มที่ร้อนขณะเดินต้องเผื่อการขยายตัว จากนั้นใส่ตัวคั่นและฝาครอบก่อนปลดกุญแจ', 'If blinds were fitted, take them out while the valves are still locked. Treat the space between valve and blind as full and under pressure: drain it first to a closed system or a safe place or, without a drain point, ease the bolts slowly, standing to the side in protective equipment. Fit new gaskets and make up the flanges. Only with the piping made up, check the shaft alignment with reverse dial indicators or a laser and correct it at the motor. A general guide at 3,600 rpm is an offset below 2 mils (0.05 mm); a pump that runs hot needs an allowance for expansion. Fit spacer and guard before any lock comes off.'),
+    ref: T('Karassik et al. (2008), pp. 2.231–2.232; 29 CFR 1910.219(i)(2), p. 664 (การถอด blind และการปรับที่มอเตอร์เป็นของผู้จัดทำ)', 'Karassik et al. (2008), pp. 2.231–2.232; 29 CFR 1910.219(i)(2), p. 664 (taking out the blinds and correcting at the motor are the author’s)') },
+  { loto: true, resetParts: ['drain'], highlight: ['drain', 'casing', 'piping', 'oiler'], title: T('15. เติมของเหลวและหารอยรั่วขณะมอเตอร์ยังล็อก', '15. Fill and look for leaks with the motor still locked'),
+    text: T('ตรวจว่าเก็บเครื่องมือครบ คนพ้นพื้นที่ และระดับน้ำมันถูกต้อง จากนั้นปิดจุดระบายและ bleed ทุกจุด ให้ผู้ที่คล้องกุญแจวาล์วปลดเอง เปิดไอน้ำอุ่นท่อ น้ำหล่อเย็น น้ำมัน seal และ flush เท่าที่มีกลับก่อน และดูระดับในถังน้ำมัน seal จากนั้นเปิดวาล์วด้านดูดตัวอื่นที่ปิดไว้เพื่องานนี้ แล้วเปิดวาล์วดูดช้า ๆ โดยเปิด vent ไปที่ปลอดภัย จนของเหลวไหลสม่ำเสมอไม่มีไอ แล้วปิด vent และตรวจรอยรั่วที่หน้าแปลนและท่อช่วย',
+      'Check that tools are cleared away, people are out of the area and the oil level is right. Close the drain and every bleed. Each valve lock is removed by the person who put it on. First restore whatever steam tracing, cooling water, seal oil and flush the pump has, and check the seal pot level. Open any other valve closed for the job on the suction side, then the suction valve slowly, venting to a safe place until liquid runs steadily without vapour. Shut the vent and look for leaks at flanges and auxiliary lines.'),
+    ref: T('29 CFR 1910.147(e)(1)–(3), p. 494; Perez และ Bloch (2022), pp. 117–119 (การเติมก่อนปลดกุญแจมอเตอร์เป็นลำดับของผู้จัดทำ)', '29 CFR 1910.147(e)(1)–(3), p. 494; Perez & Bloch (2022), pp. 117–119 (filling before the motor lock comes off is the author’s order)') },
+  { lotoOff: true, reset: true, highlight: ['motor', 'piping', 'bearings', 'seal'], title: T('16. ปลดกุญแจมอเตอร์และเดินเครื่อง', '16. Release the motor and start'),
+    text: T('ปลดกุญแจมอเตอร์และแจ้งผู้เกี่ยวข้อง ตรวจว่าวาล์วดูดเปิดสุดและ flush ของ seal ไหลอยู่ เปิดท่อ minimum flow และวาล์วด้านส่งตัวอื่นที่ปิดไว้ถ้ามี จากนั้นเปิดวาล์วส่งประมาณ 10 % แล้วเดินปั๊ม ถ้าความดันส่งไม่ขึ้นให้หยุดทันที ถ้าขึ้นให้ค่อย ๆ เปิดวาล์วส่ง แล้วตรวจเสียง การสั่น อุณหภูมิแบริ่ง และการรั่วที่ seal',
+      'Take the lock off the motor and tell the people affected. Check that the suction valve is fully open and the seal flush is running, and open the minimum-flow line and any other valve closed for the job on the discharge side. Open the discharge valve about 10 % and start. If the discharge pressure does not rise, stop at once. If it does, open the valve slowly, then check noise, vibration, bearing temperature and seal leakage.'),
+    ref: S2(OS + '(e)(2)–(3), p. 494', PB + 'pp. 117–119') },
 ];
 
 // ---------- faults ----------
 const faults = [
   { id: 'cav', parts: ['impeller', 'cwr', 'iwr'], title: T('Cavitation', 'Cavitation'),
-    symptom: T('มีเสียงดัง และการสั่นแบบ broadband ต่ำกว่าความถี่รอบหมุนเพิ่มขึ้นเมื่อ NPSH ลดลง โดยเฉพาะที่อัตราไหลสูง ปั๊มอาจเสียหาย', 'Noise, and broadband vibration below running speed rising as NPSH falls, especially at high flow; the pump can be damaged.'),
-    cause: T('NPSH ที่มี (NPSHa) ไม่พอ ฟองไอเกิดเมื่อความดันต่ำกว่าความดันไอ แล้วยุบตัวสร้างคลื่นกระแทก NPSHR ของผู้ผลิตนิยามที่จุดที่ head ลดลง 3 %', 'Insufficient NPSH available: vapour bubbles form where the pressure falls below the vapour pressure and collapse with shock waves. The vendor’s NPSHR is defined at a 3 % head drop.'),
+    symptom: T('เสียงดังคล้ายกรวดไหลผ่านปั๊ม ความดันส่งไม่นิ่ง และการสั่นแบบ broadband เพิ่มขึ้นเมื่อ NPSH ลดลง โดยเฉพาะที่อัตราไหลสูง ตำราให้ย่านความถี่ต่างกัน Karassik ให้ต่ำกว่ารอบหมุน ส่วน Perez และ Bloch ให้ความถี่สูงใกล้ blade pass', 'A sound like gravel in the pump, an unsteady discharge pressure, and broadband vibration that rises as NPSH falls, especially at high flow. The books differ on its frequency: Karassik puts it below running speed, Perez & Bloch at higher frequencies near blade pass.'),
+    cause: T('NPSH ที่มี (NPSHa) ไม่พอ เมื่อความดันต่ำกว่าความดันไอจะเกิดฟองไอ แล้วฟองยุบตัวสร้างคลื่นกระแทกที่ทำให้ปั๊มเสียหายได้ ส่วน NPSHR ของผู้ผลิตนิยามที่จุดที่ head ลดลง 3 %', 'Insufficient NPSH available: vapour bubbles form where the pressure falls below the vapour pressure and collapse with shock waves that can damage the pump. The vendor’s NPSHR is defined at a 3 % head drop.'),
     remedy: T('ออกแบบด้านดูดให้ NPSHa มากกว่า NPSHR ทุกสภาวะ เช่น วางปั๊มต่ำลง (Ex 20.7 วางปั๊มในหลุม) ลดการสูญเสียในท่อดูด และเผื่อ margin (ลองในแท็บ NPSH)', 'Design the suction so NPSHa exceeds NPSHR at all conditions — e.g. lower the pump (Ex 20.7 puts it in a pit), cut suction losses, keep a margin (try the NPSH tab).'),
-    ref: T('Towler & Sinnott (2022), pp. 977–978; API 610 10th ed. (2004), §3.30, p. 6; Karassik et al. (2008), p. 2.233', 'Towler & Sinnott (2022), pp. 977–978; API 610 10th ed. (2004), §3.30, p. 6; Karassik et al. (2008), p. 2.233') },
+    ref: T('Towler และ Sinnott (2022), pp. 977–978; API 610 10th ed. (2004), §3.30, p. 6; Karassik et al. (2008), p. 2.233; Perez และ Bloch (2022), p. 125', 'Towler & Sinnott (2022), pp. 977–978; API 610 10th ed. (2004), §3.30, p. 6; Karassik et al. (2008), p. 2.233; Perez & Bloch (2022), p. 125') },
   { id: 'por', parts: ['impeller', 'bearings'], title: T('ทำงานนอกช่วง POR', 'Operation outside the POR'),
     symptom: T('การสั่นสูงขึ้นเมื่ออัตราไหลห่างจากจุดประสิทธิภาพสูงสุด (BEP) ที่ภาระต่ำอาจมีเสียงครางจาก internal recirculation', 'Vibration rises as flow moves away from the best efficiency point; at part load, rumbling from internal recirculation may appear.'),
     cause: T('API 610 กำหนดช่วงทำงานที่ต้องการ (POR) 70–120 % ของอัตราไหลที่ BEP ซึ่งการสั่นอยู่ในขีดจำกัดพื้นฐาน ส่วนขอบของช่วงที่ยอมให้ทำงาน (AOR) คืออัตราไหลที่การสั่นขึ้นถึงระดับสูงกว่าแต่ยังยอมรับได้ ซึ่งผู้ผลิตเป็นผู้กำหนด', 'API 610 sets a preferred operating region of 70–120 % of BEP flow, where vibration stays within the basic limit; the allowable operating region ends where vibration reaches a higher but still acceptable level, as stated by the manufacturer.'),
-    remedy: T('เลือกปั๊มให้จุดทำงานอยู่ใน 80–110 % ของ BEP และปรับวาล์ว/รอบให้อยู่ใน POR (ลองในแท็บจุดทำงาน)', 'Select the pump so the rated point lies at 80–110 % of BEP flow and keep operation inside the POR (try the operating-point tab).'),
+    remedy: T('เลือกปั๊มให้จุดทำงานอยู่ใน 80–110 % ของ BEP และปรับวาล์วหรือรอบให้อยู่ใน POR (ลองในแท็บจุดทำงาน)', 'Select the pump so the rated point lies at 80–110 % of BEP flow and keep operation inside the POR (try the operating-point tab).'),
     ref: T('API 610 10th ed. (2004), §3.39–3.40, p. 7, §5.1.14, p. 18, p. 38; Karassik et al. (2008), p. 2.233', 'API 610 10th ed. (2004), §3.39–3.40, p. 7, §5.1.14, p. 18, p. 38; Karassik et al. (2008), p. 2.233') },
   { id: 'wear', parts: ['cwr', 'iwr'], title: T('Wear ring สึก', 'Worn wear rings'),
-    symptom: T('สมรรถนะของปั๊มลดลง', 'Pump performance falls off.'),
-    cause: T('เมื่อแหวนกันสึกสึก ช่องว่างกว้างขึ้น การรั่วภายในจากด้านส่งกลับด้านดูดเพิ่มขึ้น', 'As the wearing rings wear, the clearance opens and internal leakage from discharge back to suction increases.'),
-    remedy: T('ถอดชุด back pull-out วัดช่องว่าง เปลี่ยนแหวนเมื่อช่องว่างเพิ่มเป็นสองเท่าของค่าเดิม (แหวน Ø80–89.99 mm: ค่าต่ำสุด 0.33 mm ตาม API 610)', 'Remove the back pull-out unit and measure the clearance; replace the rings when the nominal clearance has doubled (Ø80–89.99 mm rings: API 610 minimum 0.33 mm).'),
+    symptom: T('Head และอัตราไหลค่อย ๆ ลดลง แม้รอบและวาล์วเหมือนเดิม', 'Head and flow slowly fall off although speed and valves are unchanged.'),
+    cause: T('เมื่อแหวนกันสึก (wear ring) สึก ช่องว่างจะกว้างขึ้น ของเหลวจึงรั่วภายในจากด้านส่งกลับไปด้านดูดมากขึ้น', 'As the wearing rings wear, the clearance opens and internal leakage from discharge back to suction increases.'),
+    remedy: T('ถอดชุด back pull-out ออกมาวัดช่องว่าง และเปลี่ยนแหวนเมื่อช่องว่างเพิ่มเป็นสองเท่าของค่าเดิม (แหวน Ø80–89.99 mm: ค่าต่ำสุด 0.33 mm ตาม API 610)', 'Remove the back pull-out unit and measure the clearance; replace the rings when the nominal clearance has doubled (Ø80–89.99 mm rings: API 610 minimum 0.33 mm).'),
     ref: T('Karassik et al. (2008), pp. 2.130–2.131; API 610 10th ed. (2004), Table 5, p. 34', 'Karassik et al. (2008), pp. 2.130–2.131; API 610 10th ed. (2004), Table 5, p. 34') },
   { id: 'mis', parts: ['hubP', 'spacer', 'hubM', 'bearings'], title: T('แนวศูนย์คัปปลิงเยื้อง', 'Coupling misalignment'),
-    symptom: T('การสั่นที่ 1× รอบหมุน โดยการสั่นแนวแกนมากกว่าครึ่งหนึ่งของการสั่นแนวนอนหรือแนวตั้ง และอุณหภูมิน้ำมันแบริ่งสูง', 'Vibration at 1× running speed with axial vibration over half of the horizontal or vertical vibration, and high bearing-oil temperature.'),
+    symptom: T('การสั่นที่ 1× รอบหมุน โดยการสั่นแนวแกนมากกว่าครึ่งหนึ่งของการสั่นแนวนอนหรือแนวตั้ง บางครั้งมี 2× ด้วย และอุณหภูมิน้ำมันแบริ่งสูง', 'Vibration at 1× running speed with axial vibration over half of the horizontal or vertical vibration, sometimes 2× as well, and high bearing-oil temperature.'),
     cause: T('เพลาปั๊มกับเพลามอเตอร์ไม่อยู่ในแนวเดียวกันที่คัปปลิง', 'Pump and driver shafts misaligned at the coupling.'),
-    remedy: T('ตั้งศูนย์เพลา (alignment) ใหม่ แล้ววัดการสั่นซ้ำ', 'Re-align the shafts and re-measure vibration.'),
-    ref: T('Karassik et al. (2008), p. 2.234', 'Karassik et al. (2008), p. 2.234') },
+    remedy: T('ตั้งศูนย์เพลา (alignment) ใหม่ จากนั้นวัดการสั่นซ้ำ', 'Re-align the shafts and re-measure vibration.'),
+    ref: T('Karassik et al. (2008), p. 2.234; Perez และ Bloch (2022), p. 125', 'Karassik et al. (2008), p. 2.234; Perez & Bloch (2022), p. 125') },
 ];
 
 // ---------- quiz (identify the highlighted part) ----------
@@ -404,14 +427,14 @@ const quiz = [
 const P = { tab: 'op', kValve: 0, s: 1, fmode: 'book', npsh: { P_kPa: 700, Pv_kPa: 685, z: 10, q: M.EX207.m_kgh / M.EX207.rho, rho: M.EX207.rho, NPSHr: M.NPSH_GUIDE, margin: M.NPSH_MARGIN } };
 // input table: symbol · unit · default · min · max · source · validity (plan item 5)
 const INPUTS = [
-  { sym: 'k_valve', unit: T('velocity heads', 'velocity heads'), def: 0, min: 0, max: 150, src: T('Towler & Sinnott (2022), p. 979: control-valve loss ≈ 6 ถึงมากกว่า 100 velocity heads', 'Towler & Sinnott (2022), p. 979: control-valve loss from about 6 to over 100 velocity heads'), val: T('ช่วงเชิงสอน', 'teaching range') },
-  { sym: 'N/N_rated', unit: T('–', '–'), def: 1, min: 0.6, max: 1, src: T('ช่วงเชิงสอน (ไม่มีแหล่ง)', 'teaching range (no source)'), val: T('affinity laws ถือว่า η คงที่', 'affinity laws assume constant η') },
-  { sym: 'ρ, μ (Ex 20.8)', unit: T('kg/m³, mPa s', 'kg/m³, mPa s'), def: '900, 1.36', min: '–', max: '–', src: T('Towler & Sinnott (2022), Ex 20.8, p. 980', 'Towler & Sinnott (2022), Ex 20.8, p. 980'), val: T('μ < 50 mPa s จึงใช้กราฟน้ำได้ (p. 977)', 'μ < 50 mPa s, so the water curve applies (p. 977)') },
+  { sym: 'k_valve', unit: T('velocity heads', 'velocity heads'), def: 0, min: 0, max: 150, src: T('Towler และ Sinnott (2022), p. 979: control-valve loss ≈ 6 ถึงมากกว่า 100 velocity heads', 'Towler & Sinnott (2022), p. 979: control-valve loss from about 6 to over 100 velocity heads'), val: T('ช่วงเชิงสอน', 'teaching range') },
+  { sym: 'N/N_rated', unit: T('–', '–'), def: 1, min: 0.6, max: 1, src: T('ช่วงเชิงสอน (ไม่มีแหล่ง)', 'teaching range (no source)'), val: T('affinity laws ถือว่า η คงที่ (Girdhar และ Moniz 2005, pp. 99–100 ความคลาดเคลื่อนมากขึ้นเมื่อเปลี่ยนรอบเกิน ±25 %)', 'affinity laws assume constant η (Girdhar & Moniz 2005, pp. 99–100; the error grows beyond ±25 % change of speed)') },
+  { sym: 'ρ, μ (Ex 20.8)', unit: T('kg/m³, mPa s', 'kg/m³, mPa s'), def: '900, 1.36', min: '–', max: '–', src: T('Towler และ Sinnott (2022), Ex 20.8, p. 980', 'Towler & Sinnott (2022), Ex 20.8, p. 980'), val: T('μ < 50 mPa s จึงใช้กราฟน้ำได้ (p. 977)', 'μ < 50 mPa s, so the water curve applies (p. 977)') },
   { sym: 'P_surface', unit: T('kPa(a)', 'kPa(a)'), def: 700, min: 100, max: 1200, src: T('Ex 20.7: 7 bar a, p. 978', 'Ex 20.7: 7 bar a, p. 978'), val: T('ความดันสัมบูรณ์', 'absolute pressure') },
   { sym: 'Pv', unit: T('kPa(a)', 'kPa(a)'), def: 685, min: 0, max: 1100, src: T('Ex 20.7, p. 978', 'Ex 20.7, p. 978'), val: T('ที่อุณหภูมิสูงสุดที่ปั๊ม', 'at the highest temperature at the pump') },
   { sym: 'z_s', unit: T('m', 'm'), def: 10, min: -5, max: 15, src: T('Ex 20.7, p. 978', 'Ex 20.7, p. 978'), val: T('บวก = ระดับของเหลวสูงกว่าปั๊ม', 'positive = liquid above the pump') },
   { sym: 'Q (NPSH)', unit: T('m³/h', 'm³/h'), def: 12.4, min: 2, max: 25, src: T('Ex 20.7: 16,000 kg/h, p. 978', 'Ex 20.7: 16,000 kg/h, p. 978'), val: T('Re ที่ได้อยู่ในช่วงปั่นป่วน', 'resulting Re is turbulent') },
-  { sym: 'NPSHR (3 %)', unit: T('m', 'm'), def: 3.0, min: 1, max: 8, src: T('ค่าเริ่มต้นจากแนวทาง Towler & Sinnott (2022), p. 977 — ไม่ใช่ข้อมูลผู้ผลิต', 'Default from the Towler & Sinnott (2022) guide, p. 977 — not vendor data'), val: T('ใส่ค่าจากผู้ผลิตจริงแทนได้', 'replace with the vendor value') },
+  { sym: 'NPSHR (3 %)', unit: T('m', 'm'), def: 3.0, min: 1, max: 8, src: T('ค่าเริ่มต้นจากแนวทาง Towler และ Sinnott (2022), p. 977 — ไม่ใช่ข้อมูลผู้ผลิต', 'Default from the Towler & Sinnott (2022) guide, p. 977 — not vendor data'), val: T('ใส่ค่าจากผู้ผลิตจริงแทนได้', 'replace with the vendor value') },
 ];
 function perfRender(panel, api) {
   const th = api.lang === 'th';
@@ -439,8 +462,8 @@ function opTab(panel, api) {
   const cv = document.createElement('canvas'); cv.className = 'eq-chart'; panel.appendChild(cv);
   const out = document.createElement('div'); panel.appendChild(out);
   panel.insertAdjacentHTML('beforeend', `<div class="eq-src">${th
-    ? 'กราฟปั๊มและ η: Towler & Sinnott (2022) Fig. 20.17, p. 980 (digitize จากเส้นเวกเตอร์; เส้นประคือช่วงที่หนังสือวาดเป็นเส้นประ; η แสดงเฉพาะช่วงที่หนังสือพิมพ์ค่าไว้ 35.6–53.0 m³/h; ตำแหน่ง η คือจุดที่ขีดตัดเส้นกราฟ) · ระบบ: Ex 20.8, pp. 980–981 (โหมดหนังสือ: ลากเส้นตรงผ่านจุดในตาราง, static head 9.4 m ตามหนังสือ) · POR: API 610 10th ed. (2004), §5.1.14, p. 18 · AOR ผู้ผลิตเป็นผู้กำหนด (§3.39, p. 7) จึงไม่แสดง · affinity laws สำหรับการเปลี่ยนรอบ'
-    : 'Pump curve and η: Towler & Sinnott (2022) Fig. 20.17, p. 980 (digitized vector path; dashed where the book draws it dashed; η only where the book prints values, 35.6–53.0 m³/h; each η mark taken where its tick crosses the curve) · System: Ex 20.8, pp. 980–981 (book mode: straight lines through the table points, static head 9.4 m as printed) · POR: API 610 10th ed. (2004), §5.1.14, p. 18 · the AOR is set by the manufacturer (§3.39, p. 7), so it is not drawn · affinity laws for speed changes'}</div>`);
+    ? 'กราฟปั๊มและ η: Towler และ Sinnott (2022) Fig. 20.17, p. 980 (digitize จากเส้นเวกเตอร์; เส้นประคือช่วงที่หนังสือวาดเป็นเส้นประ; η แสดงเฉพาะช่วงที่หนังสือพิมพ์ค่าไว้ 35.6–53.0 m³/h; ตำแหน่ง η คือจุดที่ขีดตัดเส้นกราฟ) · ระบบ: Ex 20.8, pp. 980–981 (โหมดหนังสือ: ลากเส้นตรงผ่านจุดในตาราง, static head 9.4 m ตามหนังสือ) · POR: API 610 10th ed. (2004), §5.1.14, p. 18 · AOR ผู้ผลิตเป็นผู้กำหนด (§3.39, p. 7) จึงไม่แสดง · affinity laws สำหรับการเปลี่ยนรอบ: Girdhar และ Moniz (2005), pp. 99–100'
+    : 'Pump curve and η: Towler & Sinnott (2022) Fig. 20.17, p. 980 (digitized vector path; dashed where the book draws it dashed; η only where the book prints values, 35.6–53.0 m³/h; each η mark taken where its tick crosses the curve) · System: Ex 20.8, pp. 980–981 (book mode: straight lines through the table points, static head 9.4 m as printed) · POR: API 610 10th ed. (2004), §5.1.14, p. 18 · the AOR is set by the manufacturer (§3.39, p. 7), so it is not drawn · affinity laws for speed changes: Girdhar & Moniz (2005), pp. 99–100'}</div>`);
   function upd() {
     const opts = { mode: P.fmode, kValve: P.kValve, s: P.s }, op = M.operatingPoint(M.EX208, opts);
     const qmax = M.pumpQmax(P.s), qs = []; for (let q = 0; q <= qmax + 1e-9; q += qmax / 80) qs.push(q);
@@ -462,7 +485,7 @@ function opTab(panel, api) {
       <tr><td>Q / Q<sub>BEP</sub></td><td>${(op.Q / (M.Q_BEP * P.s) * 100).toFixed(0)} %</td></tr></table>
       <p><span class="eq-badge ${inPor ? 'b-ok' : 'b-warn'}">${inPor ? (th ? 'อยู่ใน POR' : 'Inside POR') : (th ? 'นอก POR (70–120 % BEP)' : 'Outside POR (70–120 % BEP)')}</span>
       ${op.runout ? `<span class="eq-badge b-bad">${th ? 'ปลายกราฟ (runout)' : 'Runout'}</span>` : ''}</p>
-      ${P.fmode === 'churchill' ? `<div class="eq-warnline">${th ? 'โหมด Churchill ให้จุดทำงานต่ำกว่าคำตอบในหนังสือราว 3 % เพราะหนังสืออ่านค่า f จากกราฟ (Fig. 20.5) ได้ต่ำกว่าสมการที่ Re สูง' : 'Churchill mode puts the operating point about 3 % below the book answer because the book reads f from a chart (Fig. 20.5) that is lower than the equation at high Re'}</div>` : ''}`;
+      ${P.fmode === 'churchill' ? `<div class="eq-warnline">${th ? 'โหมด Churchill ให้จุดทำงานต่ำกว่าคำตอบในหนังสือประมาณ 3 % เพราะหนังสืออ่านค่า f จากกราฟ (Fig. 20.5) ได้ต่ำกว่าสมการที่ Re สูง' : 'Churchill mode puts the operating point about 3 % below the book answer because the book reads f from a chart (Fig. 20.5) that is lower than the equation at high Re'}</div>` : ''}`;
     api.setFlowRate(op.Q / 41); api.setSpeed(P.s);
   }
   upd();
@@ -483,7 +506,7 @@ function npshTab(panel, api) {
   const cv = document.createElement('canvas'); cv.className = 'eq-chart'; panel.appendChild(cv);
   const out = document.createElement('div'); panel.appendChild(out);
   panel.insertAdjacentHTML('beforeend', `<div class="eq-src">${th
-    ? 'สมการ NPSHa และระบบท่อดูด: Towler & Sinnott (2022) Eq. 20.21, Ex 20.7, pp. 978–979 · ค่าเริ่มต้น 3 m: แนวทางทั่วไปใน Towler & Sinnott (2022), p. 977 · NPSHR = NPSH ที่ head ลด 3 %: API 610 10th ed. (2004), §3.30, p. 6 · margin 1 m: ADNOC AGES-SP-05-001, p. 17 (ข้อกำหนดบริษัท; ที่ปลายกราฟอย่างน้อย 0.3 m; บริการสุญญากาศหรือต่ำกว่า 0 °C ใช้ 2 m; ของเหลวมีก๊าซละลายให้ NPSHa ≥ 1.5 × NPSH3 โดย margin อย่างน้อย 5 m และที่ปลายกราฟอย่างน้อย 0.5 m) ส่วน API 610 §5.1.10, p. 17 ให้ผู้ซื้อพิจารณา margin เอง'
+    ? 'สมการ NPSHa และระบบท่อดูด: Towler และ Sinnott (2022) Eq. 20.21, Ex 20.7, pp. 978–979 · ค่าเริ่มต้น 3 m: แนวทางทั่วไปใน Towler และ Sinnott (2022), p. 977 · NPSHR = NPSH ที่ head ลด 3 %: API 610 10th ed. (2004), §3.30, p. 6 · margin 1 m: ADNOC AGES-SP-05-001, p. 17 (ข้อกำหนดบริษัท; ที่ปลายกราฟอย่างน้อย 0.3 m; บริการสุญญากาศหรือต่ำกว่า 0 °C ใช้ 2 m; ของเหลวมีก๊าซละลายให้ NPSHa ≥ 1.5 × NPSH3 โดย margin อย่างน้อย 5 m และที่ปลายกราฟอย่างน้อย 0.5 m) ส่วน API 610 §5.1.10, p. 17 ให้ผู้ซื้อพิจารณา margin เอง'
     : 'NPSHa equation and suction system: Towler & Sinnott (2022) Eq. 20.21, Ex 20.7, pp. 978–979 · 3 m default: general guide in Towler & Sinnott (2022), p. 977 · NPSHR = NPSH at a 3 % head drop: API 610 10th ed. (2004), §3.30, p. 6 · 1 m margin: ADNOC AGES-SP-05-001, p. 17 (company spec; at least 0.3 m at end of curve; 2 m for vacuum or below-0 °C service; for liquids with dissolved gas NPSHa ≥ 1.5 × NPSH3 with a margin of at least 5 m, and 0.5 m at end of curve) — API 610 §5.1.10, p. 17 leaves the margin to the purchaser'}</div>`);
   function upd() {
     const cfg = { ...M.EX207, P_bar: n.P_kPa / 100, Pv_kPa: n.Pv_kPa, z: n.z }, qs = []; for (let q = 1; q <= 25; q += 0.5) qs.push(q);
@@ -503,7 +526,7 @@ function npshTab(panel, api) {
 }
 function checkTab(panel, api) {
   const th = api.lang === 'th', tp = M.testPoints();
-  panel.insertAdjacentHTML('beforeend', `<p>${th ? 'ค่าที่โปรแกรมคำนวณเทียบกับคำตอบในตำรา (Towler & Sinnott 2022) จุดที่ไม่ผ่านมีคำอธิบายด้านล่าง' : 'Values computed here against the textbook answers (Towler & Sinnott 2022); failing points are explained below'}</p>
+  panel.insertAdjacentHTML('beforeend', `<p>${th ? 'ค่าที่โปรแกรมคำนวณเทียบกับคำตอบในตำรา (Towler และ Sinnott 2022) จุดที่ไม่ผ่านมีคำอธิบายด้านล่าง' : 'Values computed here against the textbook answers (Towler & Sinnott 2022); failing points are explained below'}</p>
     <table class="eq-kv">${tp.map(t => `<tr><td>${t.id} ${th ? t.whatTh : t.what}</td><td>${fmt(t.value)} / ${t.book} ${t.unit}<br><span class="eq-badge ${t.pass ? 'b-ok' : 'b-warn'}">${t.pass ? 'PASS' : 'FAIL'} ${(t.dev * 100).toFixed(2)} %</span></td></tr>`).join('')}</table>
     <div class="eq-warnline">${th ? 'P4, P7: ใช้ f จากสมการ Churchill แทนค่าที่หนังสืออ่านจากกราฟ · P5: หนังสือปัด ΔP 0.687×10⁵ เป็น 0.7×10⁵ (P5b ใช้ค่าปัดเดียวกันแล้วผ่าน) · P6d: หนังสือรวมสี่เทอมที่ปัดเป็นทศนิยม 1 ตำแหน่ง ผลรวมที่ไม่ปัดคือ 5.50 m' : 'P4, P7 use Churchill f instead of the book’s chart reading · P5: the book rounds ΔP 0.687×10⁵ to 0.7×10⁵ (P5b uses the same rounding and passes) · P6d: the book adds four terms each rounded to 0.1 m; the unrounded sum is 5.50 m'}</div>`);
 }
@@ -514,75 +537,8 @@ function inputsTab(panel, api) {
 }
 const fmt = v => Math.abs(v) >= 1000 ? v.toFixed(0) : v.toPrecision(4);
 
-// ---------- what if: scenarios on the same model.js the Performance tab and the Book check use ----------
-const Q_CUT = 36;                     // m³/h, author's choice: a flow both ways of control can reach inside the printed η range
-const root = (f, lo, hi) => { for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; (f(m) > Q_CUT) === (f(lo) > Q_CUT) ? lo = m : hi = m; } return (lo + hi) / 2; };
-const opOf = o => M.operatingPoint(M.EX208, { mode: 'book', ...o });
-const CASES = {
-  normal: { kValve: 0, s: 1 },
-  valve: { kValve: root(k => opOf({ kValve: k }).Q, 0, 60), s: 1 },
-  vsd: { kValve: 0, s: root(s => opOf({ s }).Q, 0.8, 1) },
-  deep: { kValve: 100, s: 1 },
-  level10: { z: 10 }, level8: { z: 8 },
-};
-const solved = {};
-function solve(id) {
-  if (solved[id]) return solved[id];
-  const c = CASES[id];
-  if (c.z != null) {
-    const q = M.EX207.m_kgh / M.EX207.rho, n = M.npshA(q, { ...M.EX207, z: c.z }), st = M.npshStatus(n.NPSHa, M.NPSH_GUIDE);
-    return solved[id] = { flow: 0.8, speed: 1, cav: st === 'cavitating' ? 1 : st === 'low-margin' ? 0.35 : 0, npsh: n.NPSHa, z: c.z, q,
-      kpis: [{ name: T('NPSHa', 'NPSHa'), value: n.NPSHa, digits: 2, unit: 'm', main: true }, { name: T('NPSHR (แนวทางในตำรา)', 'NPSHR (textbook guide)'), value: M.NPSH_GUIDE, digits: 1, unit: 'm' }, { name: T('ระดับของเหลวเหนือปั๊ม z', 'Liquid level above pump z'), value: c.z, digits: 0, unit: 'm', main: true }, { name: T('อัตราไหล Q', 'Flow Q'), value: q, digits: 1, unit: 'm³/h' }],
-      badge: { ok: { cls: 'b-ok', text: T('NPSH พอ', 'NPSH adequate') }, 'low-margin': { cls: 'b-warn', text: T('margin ไม่พอ', 'Margin too small') }, cavitating: { cls: 'b-bad', text: T('NPSHa < NPSHR', 'NPSHa < NPSHR') } }[st] };
-  }
-  const op = opOf(c), eta = M.pumpEff(op.Q, c.s), P_ = M.shaftPower_kW(op.Q, op.H, eta, M.EX208.rho), por = M.porRange(c.s), ok = op.Q >= por[0] && op.Q <= por[1];
-  return solved[id] = { flow: op.Q / 41, speed: c.s, cav: 0, op, P: P_, eta,
-    kpis: [{ name: T('Q', 'Q'), value: op.Q, digits: 1, unit: 'm³/h', main: true }, { name: T('H', 'H'), value: op.H, digits: 1, unit: 'm', main: true }, { name: T('กำลังเพลา', 'Shaft power'), value: P_, digits: 2, unit: 'kW', main: true },
-      { name: T('η', 'η'), value: eta && eta * 100, digits: 0, unit: '%' }, { name: T('รอบ N/N rated', 'Speed N/N rated'), value: c.s * 100, digits: 0, unit: '%' }, { name: T('วาล์วด้านส่ง (velocity heads)', 'Discharge valve (velocity heads)'), value: c.kValve, digits: 0 }, { name: T('Q / Q BEP', 'Q / Q BEP'), value: op.Q / (M.Q_BEP * c.s) * 100, digits: 0, unit: '%' }],
-    badge: ok ? { cls: 'b-ok', text: T('อยู่ใน POR', 'Inside POR') } : { cls: 'b-warn', text: T('นอก POR', 'Outside POR') } };
-}
-const r_ = { op: T('คำนวณจาก Towler & Sinnott (2022) Ex 20.8, Fig. 20.17, pp. 980–981', 'Computed from Towler & Sinnott (2022) Ex 20.8, Fig. 20.17, pp. 980–981'),
-  valve: T('Towler & Sinnott (2022), p. 979 (การสูญเสียในวาล์วควบคุม) และคำนวณจาก Ex 20.8, pp. 980–981', 'Towler & Sinnott (2022), p. 979 (control-valve loss); computed from Ex 20.8, pp. 980–981'),
-  vsd: T('affinity laws ใน model ของแท็บสมรรถนะ (ถือว่า η คงที่) และคำนวณจาก Ex 20.8, pp. 980–981', 'Affinity laws as used in the Performance tab (constant η); computed from Ex 20.8, pp. 980–981'),
-  por: T('API 610 10th ed. (2004), §3.39–3.40, p. 7, §5.1.14, p. 18; Karassik et al. (2008), p. 2.233', 'API 610 10th ed. (2004), §3.39–3.40, p. 7, §5.1.14, p. 18; Karassik et al. (2008), p. 2.233'),
-  npsh: T('Towler & Sinnott (2022) Eq. 20.21, Ex 20.7, pp. 977–979; API 610 10th ed. (2004), §3.30, p. 6 · z = 8 m เป็นค่าที่ผู้จัดทำเลือก', 'Towler & Sinnott (2022) Eq. 20.21, Ex 20.7, pp. 977–979; API 610 10th ed. (2004), §3.30, p. 6 · z = 8 m is the author’s choice') };
-const f1 = v => v.toFixed(1), f2 = v => v.toFixed(2);
-function explain(id) {
-  const r = solve(id), n = id === 'level10' || id === 'level8' ? null : solve('normal').op;
-  return { normal: () => ({ ref: r_.op, text: T(`เส้นปั๊มตัดเส้นระบบที่ ${f1(r.op.Q)} m³/h และ ${f1(r.op.H)} m จุดตัดนี้คือจุดทำงาน`, `The pump curve meets the system curve at ${f1(r.op.Q)} m³/h and ${f1(r.op.H)} m. That crossing is the operating point.`) }),
-    valve: () => ({ ref: r_.valve, text: T(`วาล์วที่หรี่เพิ่มการสูญเสีย เส้นระบบจึงชันขึ้น จุดทำงานเลื่อนไปตามเส้นปั๊มเดิม อัตราไหลลดจาก ${f1(n.Q)} เหลือ ${f1(r.op.Q)} m³/h แต่ head เพิ่มเป็น ${f1(r.op.H)} m`, `The throttled valve adds loss, so the system curve gets steeper. The operating point slides along the same pump curve: flow drops from ${f1(n.Q)} to ${f1(r.op.Q)} m³/h while head rises to ${f1(r.op.H)} m.`) }),
-    vsd: () => ({ ref: r_.vsd, text: T(`ลดรอบเหลือ ${(CASES.vsd.s * 100).toFixed(0)} % เส้นปั๊มเลื่อนลงทั้งเส้น ส่วนเส้นระบบอยู่ที่เดิม อัตราไหลเหลือ ${f1(r.op.Q)} m³/h และ head ลดเหลือ ${f1(r.op.H)} m`, `At ${(CASES.vsd.s * 100).toFixed(0)} % speed the whole pump curve moves down and the system curve stays put. Flow drops to ${f1(r.op.Q)} m³/h and head to ${f1(r.op.H)} m.`) }),
-    deep: () => ({ ref: r_.por, text: T(`อัตราไหลเหลือ ${f1(r.op.Q)} m³/h หรือ ${(r.op.Q / M.Q_BEP * 100).toFixed(0)} % ของ BEP ต่ำกว่าช่วงทำงานที่ต้องการ 70–120 % การสั่นสูงขึ้นเมื่อห่างจาก BEP และอาจมีเสียงครางจาก internal recirculation`, `Flow is down to ${f1(r.op.Q)} m³/h, ${(r.op.Q / M.Q_BEP * 100).toFixed(0)} % of BEP and below the preferred 70–120 % region. Vibration rises away from BEP, and rumbling from internal recirculation may appear.`) }),
-    level10: () => ({ ref: r_.npsh, text: T(`ของเหลวอยู่สูงกว่าปั๊ม 10 m NPSHa ได้ ${f2(r.npsh)} m มากกว่า NPSHR 3 m และเหลือ margin เกิน 1 m`, `With the liquid 10 m above the pump, NPSHa is ${f2(r.npsh)} m: above the 3 m NPSHR with more than 1 m of margin.`) }),
-    level8: () => ({ ref: r_.npsh, text: T(`ระดับลดลง 2 m NPSHa ก็ลดลง 2 m เท่ากัน เหลือ ${f2(r.npsh)} m ต่ำกว่า NPSHR 3 m เกิดฟองไอที่ตาใบพัด และ head ลดลงเกิน 3 %`, `The level falls 2 m and NPSHa falls by the same 2 m, to ${f2(r.npsh)} m. That is below the 3 m NPSHR: vapour bubbles form at the impeller eye and head drops by more than 3 %.`) }) }[id]();
-}
-function explainPair(a, b) {
-  const k = [a, b].sort().join('+');
-  if (k === 'valve+vsd') { const v = solve('valve'), d = solve('vsd'), pc = (1 - d.P / v.P) * 100;
-    return { ref: r_.vsd, text: T(`ได้อัตราไหลเท่ากัน ${Q_CUT} m³/h แต่หรี่วาล์วใช้กำลังเพลา ${f2(v.P)} kW ส่วนลดรอบใช้ ${f2(d.P)} kW น้อยกว่า ${pc.toFixed(0)} % เพราะปั๊มไม่ต้องสร้าง head ${f1(v.op.H - d.op.H)} m ไปทิ้งที่วาล์ว ตัวเลขนี้ยังไม่รวมการสูญเสียในมอเตอร์และไดรฟ์`, `Both give ${Q_CUT} m³/h, but throttling takes ${f2(v.P)} kW at the shaft and slowing down takes ${f2(d.P)} kW, ${pc.toFixed(0)} % less, because the pump no longer makes ${f1(v.op.H - d.op.H)} m of head only to lose it in the valve. Motor and drive losses are not included.`) }; }
-  if (k === 'level10+level8') return explain('level8');
-  return null;                          // otherwise the text of the first scenario
-}
-function whatIfChart(cv, api, ids, col) {
-  const th = api.lang === 'th', rs = ids.map(solve);
-  if (rs[0].z != null) { const qs = []; for (let q = 1; q <= 25; q += 0.5) qs.push(q);
-    return api.drawChart(cv, { x: [0, 25], y: [0, 10], xLabel: 'Q, m³/h', yLabel: 'NPSH, m', series: [...rs.map((r, i) => ({ pts: qs.map(q => [q, M.npshA(q, { ...M.EX207, z: r.z }).NPSHa]), color: col[i], label: `NPSHa, z = ${r.z} m` })), { pts: [[0, M.NPSH_GUIDE], [25, M.NPSH_GUIDE]], color: '#111827', dash: [5, 4], label: 'NPSHR' }], points: rs.map((r, i) => ({ x: r.q, y: r.npsh, color: col[i], label: f2(r.npsh) + ' m' })) }); }
-  const series = []; ids.forEach((id, i) => { const c = CASES[id], qm = M.pumpQmax(c.s), qs = []; for (let k = 0; k <= 80; k++) qs.push(qm * k / 80);
-    series.push({ pts: qs.map(q => [q, M.pumpHead(q, c.s)]), color: col[i], label: i ? undefined : (th ? 'ปั๊ม' : 'Pump') }, { pts: qs.map(q => [q, M.systemHead(q, M.EX208, { mode: 'book', ...c })]), color: col[i], dash: [6, 4], label: i ? undefined : (th ? 'ระบบ' : 'System') }); });
-  const por = M.porRange(CASES[ids[0]].s);
-  api.drawChart(cv, { x: [0, 70], y: [0, 30], xLabel: 'Q, m³/h', yLabel: 'Head, m', series, bands: [{ x0: por[0], x1: por[1], color: '#10b98118', label: 'POR' }], points: rs.map((r, i) => ({ x: r.op.Q, y: r.op.H, color: col[i], label: `${f1(r.op.Q)}, ${f1(r.op.H)}` })) });
-}
-const whatIf = {
-  focus: ['casing', 'impeller', 'cover', 'bracket'],
-  groups: [
-    { title: T('จุดทำงาน (ระบบใน Ex 20.8)', 'Operating point (system of Ex 20.8)'), cases: [{ id: 'normal', name: T('ปกติ', 'Normal') }, { id: 'valve', name: T('หรี่วาล์ว', 'Throttle the valve') }, { id: 'vsd', name: T('ลดรอบ', 'Slow the pump') }, { id: 'deep', name: T('หรี่มากเกินไป', 'Throttle too far') }] },
-    { title: T('ด้านดูด (คลอรีน Ex 20.7)', 'Suction side (chlorine, Ex 20.7)'), cases: [{ id: 'level10', name: T('ระดับ 10 m', 'Level 10 m') }, { id: 'level8', name: T('ระดับลดเหลือ 8 m', 'Level falls to 8 m') }] },
-  ],
-  solve, explain, explainPair, chart: whatIfChart,
-  note: id => CASES[id].z != null ? T('NPSHR 3 m เป็นแนวทางในตำรา (p. 977) ไม่ใช่ข้อมูลผู้ผลิต ปั๊มในภาพใช้แสดงแทนปั๊มของ Ex 20.7', 'The 3 m NPSHR is the textbook guide (p. 977), not vendor data. The pump shown stands in for the one in Ex 20.7.')
-    : T('เส้นทึบคือปั๊ม เส้นประคือระบบ ความเร็วอนุภาคแปรตาม Q และความเร็วใบพัดแปรตามรอบ แต่ค่าจริงบนจอเป็นเชิงภาพ อัตราไหลเป้าหมาย 36 m³/h เป็นค่าที่ผู้จัดทำเลือก กำลังแสดงเฉพาะช่วงที่ตำราให้ค่า η', 'Solid lines are the pump, dashed lines the system. Particle speed scales with Q and impeller speed with N, but the on-screen speeds are illustrative. The 36 m³/h target is the author’s choice. Power is shown only where the book gives η.'),
-  toPerf: id => { const c = CASES[id]; if (c.z != null) { P.tab = 'npsh'; Object.assign(P.npsh, { P_kPa: 700, Pv_kPa: 685, z: c.z, q: M.EX207.m_kgh / M.EX207.rho, NPSHr: M.NPSH_GUIDE }); } else { P.tab = 'op'; P.fmode = 'book'; P.kValve = c.kValve; P.s = c.s; } },
-};
+// ---------- what if (scenarios and texts in about.js): carry a scenario into the Performance tab ----------
+const whatIf = { ...WHATIF, toPerf: id => { const c = CASES[id]; if (c.z != null) { P.tab = 'npsh'; Object.assign(P.npsh, { P_kPa: 700, Pv_kPa: 685, z: c.z, q: M.EX207.m_kgh / M.EX207.rho * c.m, NPSHr: M.NPSH_GUIDE }); } else { P.tab = 'op'; P.fmode = 'book'; P.kValve = c.kValve; P.s = c.s; } } };
 
 // ---------- proportions: lengths measured on the drawn meshes against cited real sizes ----------
 const mo = T('Nidec Motor (2014), แบบ 07-2807, โครง 184T', 'Nidec Motor (2014), print 07-2807, frame 184T'), b165 = T('ASME B16.5 Class 150 (ผ่านตาราง Projectmaterials)', 'ASME B16.5 Class 150 (via the Projectmaterials table)');
@@ -594,6 +550,9 @@ const proportions = [
   { id: 'shaftH', name: T('ศูนย์เพลาเหนือพื้น HD', 'Shaft centre above floor HD'), unit: 'mm', real: 12 * IN, tol: 0.01, measure: d => (d('shaft').min.y + d('shaft').max.y) / 2 - d('base').min.y, ref: R.b73base },
   { id: 'cp', name: T('หน้าแปลนดูดถึงปลายเพลา CP', 'Suction face to shaft end CP'), unit: 'mm', real: 23.5 * IN, tol: 0.01, measure: d => d('shaft').max.x - d('casing').min.x, ref: R.b73 },
   { id: 'x', name: T('ศูนย์เพลาถึงหน้าแปลนส่ง X', 'Shaft centre to discharge face X'), unit: 'mm', real: 9.5 * IN, tol: 0.01, measure: d => d('casing').max.y - YS, ref: R.b73 },
+  { id: 'd', name: T('ศูนย์เพลาเหนือฐาน D', 'Shaft centre above the baseplate D'), unit: 'mm', real: 8.25 * IN, tol: 0.01, measure: d => YS - d('casing').min.y, ref: R.b73 },
+  { id: 'f', name: T('แนวท่อส่งถึงขารองรับ F', 'Discharge centreline to support foot F'), unit: 'mm', real: 12.5 * IN, tol: 0.01, measure: d => (d('foot').min.x + d('foot').max.x) / 2, ref: R.b73 },
+  { id: 'fl2', name: T('หน้าแปลนส่ง 2 in', '2 in discharge flange'), unit: 'mm', real: FL2.od, tol: 0.01, measure: d => 2 * d('piping').max.x, ref: b165 },
   { id: 'imp', name: T('เส้นผ่านศูนย์กลางใบพัด', 'Impeller diameter'), unit: 'mm', real: 8 * IN, tol: 0.02, measure: d => d('impeller').z, ref: R.b73 },
   { id: 'fl3', name: T('หน้าแปลนดูด 3 in', '3 in suction flange'), unit: 'mm', real: FL3.od, tol: 0.01, measure: d => d('piping').z, ref: b165 },
 ];
@@ -617,22 +576,27 @@ function onFrame(api, dt) {
 export default {
   id: 'pump-oh1', kicker: T('Equipment3D · ปั๊มหอยโข่ง', 'Equipment3D · Centrifugal pump'),
   title: T('Centrifugal Pump (OH1)', 'Centrifugal Pump (OH1)'),
-  subtitle: T('โมเดลเชิงสอนที่รวมจากหลายแหล่ง: ขนาดตาม ASME B73.1M A60 (3×2×8) · ชื่อและเลขชิ้นส่วนตาม Karassik Table 1 · กราฟจาก Towler & Sinnott Ex 20.8', 'Teaching composite: envelope per ASME B73.1M A60 (3×2×8) · part names and numbers per Karassik Table 1 · curves from Towler & Sinnott Ex 20.8'),
+  subtitle: T('โมเดลเชิงสอนที่รวมจากหลายแหล่ง: ขนาดตาม ASME B73.1M A60 (3×2×8) · ชื่อและเลขชิ้นส่วนตาม Karassik Table 1 · กราฟจาก Towler และ Sinnott Ex 20.8', 'Teaching composite: envelope per ASME B73.1M A60 (3×2×8) · part names and numbers per Karassik Table 1 · curves from Towler & Sinnott Ex 20.8'),
   parts, fieldSteps, faults: faults.map(f => f.id === 'cav' ? { ...f, onShow: api => { api.S.faultCav = true; } } : { ...f, onShow: api => { api.S.faultCav = false; } }),
   quiz, flowPaths: flowPaths(), particleR: 0.0055, spinAxis: [YS, 0], lotoAt: [xShaftEnd + HT + 0.20, YS + 0.24, 0],
-  perf: { render: perfRender, onClose: api => { api.S.cav = 0; } }, onFrame, testPoints: M.testPoints, whatIf, proportions,
+  perf: { render: perfRender, onClose: api => { api.S.cav = 0; } }, onFrame, testPoints: M.testPoints, whatIf, proportions, about, fieldNote,
   labels: ['casing', 'impeller', 'motor', 'bracket', 'spacer', 'base', 'piping', 'cover', 'shaft', 'bearings', 'seal', 'foot', 'hubP', 'hubM', 'oiler'],
   viewDir: [0.32, 0.42, 1.0], viewDist: 0.62,
   refs: [
     '<b>โมเดลนี้เป็นโมเดลเชิงสอนที่รวมจากหลายแหล่ง / This is a teaching composite</b>: envelope ASME B73.1M A60; part names after Karassik Table 1; procedure after Girdhar &amp; Moniz and OSHA; performance from Towler &amp; Sinnott Ex 20.6–20.8.',
-    'Towler, G., &amp; Sinnott, R. (2022). <i>Chemical engineering design</i> (3rd ed.). Butterworth-Heinemann. Ex 20.6–20.8, Fig. 20.17, pp. 976–981.',
+    'Towler, G., &amp; Sinnott, R. (2022). <i>Chemical engineering design</i> (3rd ed.). Butterworth-Heinemann. Table 7.2, pp. 254–255; Table 20.2, p. 957; §20.7, pp. 973–982; Ex 20.6–20.8, Fig. 20.17, pp. 976–981.',
     'American Petroleum Institute. (2004). <i>Centrifugal pumps for petroleum, petrochemical and natural gas industries</i> (API Standard 610, 10th ed.; ISO 13709:2003). pp. 6–7, 17–18, 34 (Table 5), 38.',
-    'ASME. (1991). <i>Specification for horizontal end suction centrifugal pumps for chemical process</i> (ASME B73.1M-1991). Table 1 (p. 2), Table 2 (p. 4).',
-    'Karassik, I. J., Messina, J. P., Cooper, P., &amp; Heald, C. C. (2008). <i>Pump handbook</i> (4th ed.). McGraw-Hill. pp. 2.130–2.131, 2.233–2.234, 2.249, 2.252, 12.170.',
-    'Girdhar, P., &amp; Moniz, O. (2005). <i>Practical centrifugal pumps: Design, operation and maintenance</i>. Newnes. pp. 165–166, 172.',
+    'ASME. (1991). <i>Specification for horizontal end suction centrifugal pumps for chemical process</i> (ASME B73.1M-1991). Table 1 (p. 2), Table 2 (p. 4), §4.3–4.5 (p. 6), §4.8 (p. 11).',
+    'Karassik, I. J., Messina, J. P., Cooper, P., &amp; Heald, C. C. (2008). <i>Pump handbook</i> (4th ed.). McGraw-Hill. pp. 2.130–2.131, 2.231–2.234, 2.249, 2.252, 12.170.',
+    'Girdhar, P., &amp; Moniz, O. (2005). <i>Practical centrifugal pumps: Design, operation and maintenance</i>. Newnes. pp. 4, 31, 99–100, 111–121, 165–179.',
+    'Perez, R. X., &amp; Bloch, H. P. (2022). <i>Pump wisdom: Essential centrifugal pump knowledge for operators and specialists</i> (2nd ed.). AIChE/Wiley. pp. 1–18, 34–35, 117–127, 191–196.',
+    'Bachus, L., &amp; Custodio, A. (2003). <i>Know and understand centrifugal pumps</i>. Elsevier. pp. 25–29, 41, 53, 57–64.',
+    'BP. (2005). <i>Hazardous substances in refineries</i>. IChemE. p. 50 (chlorine).',
+    'BP Pakistan Exploration &amp; Production. (2001). <i>Energy isolation</i> (PRO/SFTY/006, Rev. 3), pp. 14–15.',
+    'Economics Studio (instructor’s workbook), record D229: Seider et al. (2016), <i>Product and process design principles</i> (4th ed.), ch. 16, via the AssessCCUS cost database. The book itself was not read.',
     'Menon, E. S. (2005). <i>Piping calculations manual</i>. McGraw-Hill. Churchill equation, Eqs. 5.21–5.23, p. 279.',
     'Churchill, S. W. (1977, November). [Friction-factor equation]. <i>Chemical Engineering</i> (title, volume and pages not verified in the library; cited via Menon, 2005, p. 279).',
-    'Occupational Safety and Health Administration. (2002). 29 CFR 1910.147 The control of hazardous energy (lockout/tagout), (c)(9), (d)(1)–(6), pp. 493–494, Appendix A, p. 496; 29 CFR 1910.219(i)(2) Couplings, p. 664.',
+    'Occupational Safety and Health Administration. (2002). 29 CFR 1910.147 The control of hazardous energy (lockout/tagout), (c)(9), (d)(1)–(6), (e)(1)–(3), pp. 493–494; 29 CFR 1910.219(i)(2) Couplings, p. 664.',
     'Nidec Motor Corporation. (2014). <i>Dimension print 07-2807: TEFC Corro-Duty, frame 182, 184T</i>. U.S. Motors.',
     'Projectmaterials. (n.d.). <i>Flange dimensions class 150</i> (values per ASME B16.5-2020; secondary source).',
     'ADNOC. (n.d.). <i>AGES-SP-05-001 Centrifugal pumps specification</i> (amendments to API 610 11th ed.), p. 17.',

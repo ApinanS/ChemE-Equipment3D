@@ -101,6 +101,52 @@ export function hydraulics(p) {
     ok: { flood: d.floodD < 100, dP: g.dP >= 15 && g.dP <= 50, D: d.Dreq <= EX.Dround, Z: Z <= EX.Zbook, wet: d.Lw >= 2.7 } };   // dP range p. 707; wetting 2.7 kg/m2s (Norman 1961) p. 717
 }
 
+// ---------- the column as drawn: what it does at given flows (author's rating with the equations of Ex 17.9) ----------
+// Pressure drop from Fig 17.54 read backwards: K4 from the real gas flux, FLV from the real flows; between curves the same log interpolation as K4chart
+export function dPreal(FLV, K4) {
+  if (K4 >= K4flood(FLV).v) return { v: NaN, out: true, flood: true };
+  if (K4 <= K4chart(FLV, 4).v) return { v: 4, out: true, low: true };
+  if (K4 >= K4chart(FLV, 125).v) return { v: 125, out: true, high: true };
+  let a = 4, b = 125; for (let i = 0; i < 60; i++) { const c = Math.sqrt(a * b); if (K4chart(FLV, c).v < K4) a = c; else b = c; } return { v: Math.sqrt(a * b), out: false };
+}
+export function onda(Lw, Vw, size = EX.size) {                            // Eqs 17.82–17.86 at local mass fluxes, kg/m2s
+  const g = EX, { a } = INTALOX[size], dp = size * 1e-3, rhoV = g.Mair / 22.4 * 273 / g.T, ScV = g.muV / (rhoV * g.Dv);
+  const awa = 1 - Math.exp(-1.45 * (g.sigmaC / g.sigmaL) ** 0.75 * (Lw / (a * g.muL)) ** 0.1 * (Lw ** 2 * a / (g.rhoL ** 2 * g.g)) ** -0.05 * (Lw ** 2 / (g.rhoL * g.sigmaL * a)) ** 0.2), aw = awa * a;
+  const kL = 0.0051 * (Lw / (aw * g.muL)) ** (2 / 3) * (g.muL / (g.rhoL * g.DL)) ** -0.5 * (a * dp) ** 0.4 / (g.rhoL / (g.muL * g.g)) ** (1 / 3);
+  const kG = g.K5 * (Vw / (a * g.muV)) ** 0.7 * ScV ** (1 / 3) * (a * dp) ** -2.0 * a * g.Dv / (g.R * g.T);
+  return { awa, aw, HG: Vw / g.Mair / (kG * aw * g.Pbar), HL: Lw / g.Mw / (kL * aw * (g.rhoL / g.Mw)) };
+}
+// y1/y2 reached with N transfer units above a level (Eq 17.77 solved for y1/y2; solute-free water)
+export const yRatio = (r, N) => Math.abs(1 - r) < 1e-9 ? 1 + N : (Math.exp((1 - r) * N) - r) / (1 - r);
+// Gkgh gas, L water kg/s, size mm, Z m of packing, D m; margin: Onda's HOG times the ratio of the book's design HOG to its Onda HOG, 1.3/0.78
+export const HFAC = 1.3 / 0.78;
+export function rate({ Gkgh = EX.Gkgh, L = 29.5, size = EX.size, Z = EX.Zbook, D = EX.Dround } = {}) {
+  const g = EX, A = Math.PI / 4 * D * D, G = Gkgh / 3600, Vw = G / A, Lw = L / A, m = book().m, rhoV = g.Mair / 22.4 * 273 / g.T;
+  const r = m * (G / g.Mair) / (L / g.Mw), pk = INTALOX[size], FLV = L / G * Math.sqrt(rhoV / g.rhoL);
+  const K4 = 13.1 * Vw ** 2 * pk.Fp * (g.muL / g.rhoL) ** 0.1 / (rhoV * (g.rhoL - rhoV)), K4f = K4flood(FLV), flood = Math.sqrt(K4 / K4f.v) * 100, dP = dPreal(FLV, K4);
+  const o = onda(Lw, Vw, size), HOG = HFAC * (o.HG + r * o.HL), N = Z / HOG, q = yRatio(r, N), rec = 1 - 1 / q, x1 = r / m * g.ySO2 * rec;
+  return { Gkgh, L, size, Z, D, A, G, Vw, Lw, m, r, FLV, K4, K4f, flood, dP, dPtot: dP.v * Z, HG: HFAC * o.HG, HL: HFAC * o.HL, HOG, N, ratio: q, rec, y2: g.ySO2 / q, x1, ug: Vw / rhoV, uL: Lw / g.rhoL, wet: Lw / g.rhoL,
+    y: h => g.ySO2 * yRatio(r, (Z - h) / HOG) / q };                      // mole fraction of SO2 at height h above the bottom of the packing
+}
+// Uneven water: a part f of the cross-section gets the share s of the water, the gas is spread evenly, and the two zones do not mix inside a bed.
+// mix false: the pattern goes through the whole height. mix true: a redistributor collects and mixes both streams halfway, and the lower bed is watered evenly.
+export function uneven({ f = 1 / 3, s = 1 / 6, mix = false, ...p } = {}) {
+  const c = rate(p), m = c.m, y1 = EX.ySO2, zone = [[f, s], [1 - f, 1 - s]].map(([a, w]) => { const Lw = c.Lw * w / a, r = c.r * a / w, o = onda(Lw, c.Vw, c.size); return { a, w, Lw, r, HOG: HFAC * (o.HG + r * o.HL) }; });
+  const Zb = mix ? c.Z / 2 : c.Z, up = (yb, xt, z, Z) => { const q = yRatio(z.r, Z / z.HOG); return m * xt + (yb - m * xt) / q; };   // y at the top of a bed from y below and x above
+  let ym = y1, xm = 0;                                                      // gas and water between the beds
+  if (mix) for (let i = 0; i < 200; i++) { ym = up(y1, xm, { r: c.r, HOG: c.HOG }, Zb); xm = zone.reduce((t, z) => t + z.w * z.r / m * (ym - up(ym, 0, z, Zb)), 0); }
+  const top = zone.map(z => up(ym, 0, z, Zb)), y2 = zone.reduce((t, z, i) => t + z.a * top[i], 0);
+  const y = (h, i) => { const z = zone[i]; if (mix && h < Zb) { const yt = m * xm; return yt + (y1 - yt) * yRatio(c.r, (Zb - h) / c.HOG) / yRatio(c.r, Zb / c.HOG); } const H = mix ? h - Zb : h; return ym * yRatio(z.r, (Zb - H) / z.HOG) / yRatio(z.r, Zb / z.HOG); };
+  return { ...c, zone, top, ym, xm, y2, rec: 1 - y2 / y1, ratio: y1 / y2, x1: c.r / m * (y1 - y2), Neff: NOG(c.r, y1 / y2), y, mix };
+}
+// Liquid head on an orifice distributor, Kister Eq 3.2: Q (gpm) = 5.46 K n d² h^½, d and h in inches; K 0.707 for punched holes
+export const HOLE = { K: 0.707, d: 15 / 25.4 };                          // 15 mm holes: author’s choice
+export const headOn = (L, n) => (L / EX.rhoL / 6.30902e-5 / (5.46 * HOLE.K * n * HOLE.d ** 2)) ** 2 * 0.0254;
+export const G0 = 9.81, CS = 7850;
+export const TMIN = D => D <= 1 ? 5 : D <= 2 ? 7 : D <= 2.5 ? 9 : D <= 3 ? 10 : 12;   // least practical wall, mm, Towler p. 450; corrosion allowance of 2 mm included
+export const shellMass = (D, H, t) => 240 * (D + t / 1000) * H * t / G0;                // Eq 14.33 without its factor and head term, kg
+export const costV304 = S => 17400 + 79 * S ** 0.85, costVcs = S => 11600 + 34 * S ** 0.85, PACKUSD = { ceramic: 2000, pall304: 8500, struct304: 7600 };   // Table 7.2, p. 254, Jan. 2010 US$, US$/m3 for packing
+
 // Why each FAIL fails, and notes on passing points next to a book error (Book check tab and self-check)
 export const EXPLAIN = {
   C4a: ['Eq 17.77 (and Fig 17.49) gives NOG 4.70 at mGm/Lm 0.5 and y1/y2 20; the table on p. 709 prints 3.7. The 0.7–1.0 entries agree with the equation within 2 %, so the 0.5 and 0.6 entries do not match it (apparently misread off the chart). The design value at 0.8 (C3) is not affected.', 'สมการ 17.77 (และกราฟ 17.49) ให้ NOG 4.70 ที่ mGm/Lm 0.5 และ y1/y2 20 ตารางหน้า 709 พิมพ์ 3.7 ค่าที่ 0.7–1.0 ตรงกับสมการภายใน 2 % ค่าที่ 0.5 และ 0.6 จึงไม่ตรงกับสมการ (ดูเหมือนอ่านกราฟผิด) ค่าออกแบบที่ 0.8 (C3) ไม่ได้รับผลกระทบ'],

@@ -1,6 +1,6 @@
 {
  "name": "Equipment3D",
- "version": "1.27.0-about6",
+ "version": "1.28.0-about7",
  "license": {
   "code": "MIT",
   "content": "CC BY-NC 4.0"
@@ -50,7 +50,7 @@
     "en": "Centrifugal Pump (OH1)"
    },
    "subtitle": {
-    "th": "โมเดลเชิงสอนที่รวมจากหลายแหล่ง: ขนาดตาม ASME B73.1M A60 (3×2×8) · ชื่อและเลขชิ้นส่วนตาม Karassik Table 1 · กราฟจาก Towler & Sinnott Ex 20.8",
+    "th": "โมเดลเชิงสอนที่รวมจากหลายแหล่ง: ขนาดตาม ASME B73.1M A60 (3×2×8) · ชื่อและเลขชิ้นส่วนตาม Karassik Table 1 · กราฟจาก Towler และ Sinnott Ex 20.8",
     "en": "Teaching composite: envelope per ASME B73.1M A60 (3×2×8) · part names and numbers per Karassik Table 1 · curves from Towler & Sinnott Ex 20.8"
    },
    "anchor": {
@@ -58,7 +58,7 @@
     "en": "Towler & Sinnott (2022) Ex 20.6–20.8 · API 610 · ASME B73.1M"
    },
    "parts": 24,
-   "steps": 11,
+   "steps": 16,
    "faults": 4,
    "quiz": 10,
    "check": {
@@ -66,7 +66,7 @@
     "total": 13
    },
    "thumb": "thumbs/pump.jpg",
-   "bytes": 946149
+   "bytes": 1056031
   },
   {
    "key": "hx-aes",
@@ -74,7 +74,7 @@
    "file": "hx-aes.html",
    "specId": "hx-aes",
    "kicker": {
-    "th": "Equipment3D · เครื่องแลกเปลี่ยนความร้อนแบบเปลือกและท่อ",
+    "th": "Equipment3D · เครื่องแลกเปลี่ยนความร้อนแบบ shell and tube",
     "en": "Equipment3D · Shell & tube heat exchanger"
    },
    "title": {
@@ -82,23 +82,23 @@
     "en": "Shell & Tube HX (TEMA AES)"
    },
    "subtitle": {
-    "th": "โมเดลเชิงสอน: ขนาดตาม Towler & Sinnott Ex 19.3 (360 ท่อ 4 pass, shell 596 mm) · ชื่อและเลขชิ้นส่วนตาม TEMA Table N-2",
-    "en": "Teaching composite: sizes from Towler & Sinnott Ex 19.3 (360 tubes, 4 passes, 596 mm shell) · part names and numbers per TEMA Table N-2"
+    "th": "โมเดลเชิงสอน: ขนาดตาม Towler & Sinnott Ex 19.3 (น้ำมันก๊าดถ่ายความร้อนให้น้ำมันดิบ 360 ท่อ 4 pass, shell 596 mm) · ชื่อและหมายเลขชิ้นส่วนตาม TEMA",
+    "en": "Teaching composite: sizes from Towler & Sinnott Ex 19.3 (kerosene heating crude oil, 360 tubes, 4 passes, 596 mm shell) · part names and numbers after TEMA"
    },
    "anchor": {
     "th": "Towler & Sinnott (2022) Ex 19.3 · TEMA (2019)",
     "en": "Towler & Sinnott (2022) Ex 19.3 · TEMA (2019)"
    },
-   "parts": 20,
-   "steps": 13,
-   "faults": 4,
+   "parts": 26,
+   "steps": 19,
+   "faults": 6,
    "quiz": 10,
    "check": {
     "pass": 13,
     "total": 17
    },
    "thumb": "thumbs/hx-aes.jpg",
-   "bytes": 941587
+   "bytes": 1185301
   },
   {
    "key": "tray-column",
@@ -130,7 +130,7 @@
     "total": 34
    },
    "thumb": "thumbs/tray-column.jpg",
-   "bytes": 1078429
+   "bytes": 1078441
   },
   {
    "key": "packed-column",
@@ -146,23 +146,23 @@
     "en": "Packed Absorption Column"
    },
    "subtitle": {
-    "th": "โมเดลเชิงสอน: ขนาดตาม Towler & Sinnott Ex 17.9 (ดูดซับ SO₂ ด้วยน้ำ, D 1.50 m, INTALOX saddle เซรามิก 38 mm, packing 11 m) วาดเป็นสอง bed กับตัวกระจายซ้ำ · ชิ้นส่วนภายในตาม Towler §17.14.5 และ Kister ch. 8",
-    "en": "Teaching composite: sizes from Towler & Sinnott Ex 17.9 (SO₂ absorbed in water, D 1.50 m, 38 mm ceramic INTALOX saddles, 11 m of packing) drawn as two beds with a redistributor · internals after Towler §17.14.5 and Kister ch. 8"
+    "th": "โมเดลเชิงสอน: ขนาดตาม Towler & Sinnott Ex 17.9 (ดูดซับ SO₂ ด้วยน้ำ หอกว้าง 1.50 m, INTALOX saddle เซรามิก 38 mm สูง 11 m) วาดเป็นสอง bed กับตัวกระจายซ้ำ",
+    "en": "Teaching composite: sizes from Towler & Sinnott Ex 17.9 (SO₂ absorbed in water, 1.50 m wide, 11 m of 38 mm ceramic INTALOX saddles), drawn as two beds with a redistributor"
    },
    "anchor": {
     "th": "Towler & Sinnott (2022) Ex 17.9 · Kister (1990)",
     "en": "Towler & Sinnott (2022) Ex 17.9 · Kister (1990)"
    },
-   "parts": 15,
-   "steps": 11,
-   "faults": 6,
+   "parts": 24,
+   "steps": 16,
+   "faults": 7,
    "quiz": 10,
    "check": {
     "pass": 26,
     "total": 41
    },
    "thumb": "thumbs/packed-column.jpg",
-   "bytes": 962027
+   "bytes": 1162610
   },
   {
    "key": "vertical-separator",
@@ -170,7 +170,7 @@
    "file": "vertical-separator.html",
    "specId": "vertical-separator",
    "kicker": {
-    "th": "Equipment3D · ถังแยกก๊าซ–ของเหลวแนวตั้ง",
+    "th": "Equipment3D · ถังแยกก๊าซกับของเหลวแบบตั้ง",
     "en": "Equipment3D · Vertical gas–liquid separator"
    },
    "title": {
@@ -178,23 +178,23 @@
     "en": "Vertical Gas–Liquid Separator"
    },
    "subtitle": {
-    "th": "โมเดลเชิงสอน: ขนาดตาม Towler & Sinnott Ex 16.2 (ไอน้ำ 2000 kg/h + น้ำ 1000 kg/h ที่ 4 bar, D 1.25 m, ไม่มี demister, ของเหลวลึก 0.3 m) · ความสูงตามสัดส่วนใน Fig. 16.11",
-    "en": "Teaching composite: sizes from Towler & Sinnott Ex 16.2 (steam 2000 kg/h + water 1000 kg/h at 4 bar, D 1.25 m, no demister, 0.3 m liquid depth) · heights from the Fig. 16.11 proportions"
+    "th": "โมเดลเชิงสอน: ขนาดตาม Towler & Sinnott Ex 16.2 (ไอน้ำ 2000 kg/h กับน้ำ 1000 kg/h ที่ 4 bar ถังกว้าง 1.25 m ไม่มีแผ่นดักหยด น้ำลึก 0.3 m) · ความสูงตามระยะใน Fig. 16.11",
+    "en": "Teaching composite: sizes from Towler & Sinnott Ex 16.2 (2000 kg/h of steam and 1000 kg/h of water at 4 bar, 1.25 m vessel without a mist pad, 0.3 m of water) · heights from the distances of Fig. 16.11"
    },
    "anchor": {
     "th": "Towler & Sinnott (2022) Ex 16.2 · Menon (2005) · Kister (1990)",
     "en": "Towler & Sinnott (2022) Ex 16.2 · Menon (2005) · Kister (1990)"
    },
-   "parts": 11,
-   "steps": 9,
-   "faults": 5,
+   "parts": 18,
+   "steps": 12,
+   "faults": 7,
    "quiz": 10,
    "check": {
-    "pass": 10,
-    "total": 11
+    "pass": 12,
+    "total": 14
    },
    "thumb": "thumbs/vertical-separator.jpg",
-   "bytes": 917782
+   "bytes": 1116110
   },
   {
    "key": "horizontal-separator",
@@ -202,7 +202,7 @@
    "file": "horizontal-separator.html",
    "specId": "horizontal-separator",
    "kicker": {
-    "th": "Equipment3D · ถังแยกก๊าซ–ของเหลวแนวนอน",
+    "th": "Equipment3D · ถังแยกก๊าซกับของเหลวแบบนอน",
     "en": "Equipment3D · Horizontal gas–liquid separator"
    },
    "title": {
@@ -210,23 +210,23 @@
     "en": "Horizontal Gas–Liquid Separator"
    },
    "subtitle": {
-    "th": "โมเดลเชิงสอน: ขนาดตาม Towler & Sinnott Ex 16.3 (ของเหลว 10,000 kg/h + ไอ 12,500 kg/h ที่ 21 bar, D 1.1 m, L/D 4, ของเหลวครึ่งเส้นผ่านศูนย์กลาง, ไม่มี demister) · ฝายตาม Fig. 16.12 (ไม่อยู่ใน Ex 16.3)",
-    "en": "Teaching composite: sizes from Towler & Sinnott Ex 16.3 (liquid 10,000 kg/h + vapour 12,500 kg/h at 21 bar, D 1.1 m, L/D 4, liquid at half the diameter, no demister) · weir from Fig. 16.12 (not in Ex 16.3)"
+    "th": "โมเดลเชิงสอน: ขนาดตาม Towler & Sinnott Ex 16.3 (ของเหลว 10,000 kg/h กับไอ 12,500 kg/h ที่ 21 bar ถัง 1.1 × 4.4 m ของเหลวครึ่งถัง ไม่มีแผ่นดักหยด) · ฝายตาม Fig. 16.12 ซึ่ง Ex 16.3 ไม่มี",
+    "en": "Teaching composite: sizes from Towler & Sinnott Ex 16.3 (10,000 kg/h of liquid and 12,500 kg/h of vapour at 21 bar, 1.1 × 4.4 m, half full, no mist pad) · weir from Fig. 16.12, not part of Ex 16.3"
    },
    "anchor": {
     "th": "Towler & Sinnott (2022) Ex 16.3 · Kister (1990)",
     "en": "Towler & Sinnott (2022) Ex 16.3 · Kister (1990)"
    },
-   "parts": 10,
-   "steps": 9,
-   "faults": 5,
+   "parts": 21,
+   "steps": 14,
+   "faults": 7,
    "quiz": 10,
    "check": {
     "pass": 17,
     "total": 20
    },
    "thumb": "thumbs/horizontal-separator.jpg",
-   "bytes": 915596
+   "bytes": 1134077
   },
   {
    "key": "decanter",
@@ -234,7 +234,7 @@
    "file": "decanter.html",
    "specId": "decanter",
    "kicker": {
-    "th": "Equipment3D · ถังแยกของเหลว–ของเหลว",
+    "th": "Equipment3D · ถังแยกของเหลวกับของเหลว",
     "en": "Equipment3D · Liquid–liquid decanter"
    },
    "title": {
@@ -242,15 +242,15 @@
     "en": "Vertical Liquid–Liquid Decanter"
    },
    "subtitle": {
-    "th": "โมเดลเชิงสอน: ขนาดตาม Towler & Sinnott Ex 16.4 (น้ำมัน 1000 kg/h กระจายในน้ำ 5000 kg/h, D 1.2 m, สูง 2.4 m) · ทางออกน้ำปรับความสูงได้",
-    "en": "Teaching composite: sizes from Towler & Sinnott Ex 16.4 (oil 1000 kg/h dispersed in water 5000 kg/h, D 1.2 m, height 2.4 m) · adjustable water take-off"
+    "th": "โมเดลเชิงสอน: ขนาดตาม Towler & Sinnott Ex 16.4 (น้ำมัน 1000 kg/h เป็นหยดในน้ำ 5000 kg/h ถังกว้าง 1.2 m สูง 2.4 m) · ทางออกของน้ำปรับความสูงได้",
+    "en": "Teaching composite: sizes from Towler & Sinnott Ex 16.4 (1000 kg/h of oil dispersed in 5000 kg/h of water, 1.2 m wide, 2.4 m high) · adjustable water take-off"
    },
    "anchor": {
     "th": "Towler & Sinnott (2022) Ex 16.4 · Perry & Green (2008) · Kister (1990)",
     "en": "Towler & Sinnott (2022) Ex 16.4 · Perry & Green (2008) · Kister (1990)"
    },
-   "parts": 14,
-   "steps": 9,
+   "parts": 20,
+   "steps": 15,
    "faults": 6,
    "quiz": 10,
    "check": {
@@ -258,7 +258,7 @@
     "total": 21
    },
    "thumb": "thumbs/decanter.jpg",
-   "bytes": 945293
+   "bytes": 1144572
   },
   {
    "key": "psa-adsorber",
@@ -290,7 +290,7 @@
     "total": 13
    },
    "thumb": "thumbs/psa-adsorber.jpg",
-   "bytes": 972488
+   "bytes": 972500
   },
   {
    "key": "jacketed-reactor",
@@ -322,7 +322,7 @@
     "total": 17
    },
    "thumb": "thumbs/jacketed-reactor.jpg",
-   "bytes": 1019803
+   "bytes": 1019815
   },
   {
    "key": "plate-hx",
@@ -354,7 +354,7 @@
     "total": 46
    },
    "thumb": "thumbs/plate-hx.jpg",
-   "bytes": 1140392
+   "bytes": 1140404
   },
   {
    "key": "air-cooler",
@@ -386,7 +386,7 @@
     "total": 48
    },
    "thumb": "thumbs/air-cooler.jpg",
-   "bytes": 1130490
+   "bytes": 1130502
   },
   {
    "key": "kettle-reboiler",
@@ -418,7 +418,7 @@
     "total": 29
    },
    "thumb": "thumbs/kettle-reboiler.jpg",
-   "bytes": 1062602
+   "bytes": 1062614
   },
   {
    "key": "thermosiphon-reboiler",
@@ -450,7 +450,7 @@
     "total": 65
    },
    "thumb": "thumbs/thermosiphon-reboiler.jpg",
-   "bytes": 1250484
+   "bytes": 1250496
   },
   {
    "key": "reverse-osmosis",
@@ -482,7 +482,7 @@
     "total": 29
    },
    "thumb": "thumbs/reverse-osmosis.jpg",
-   "bytes": 1171961
+   "bytes": 1171973
   },
   {
    "key": "cyclone",
@@ -514,7 +514,7 @@
     "total": 34
    },
    "thumb": "thumbs/cyclone.jpg",
-   "bytes": 1178663
+   "bytes": 1178675
   },
   {
    "key": "ion-exchange",
@@ -546,7 +546,7 @@
     "total": 13
    },
    "thumb": "thumbs/ion-exchange.jpg",
-   "bytes": 1079028
+   "bytes": 1079040
   },
   {
    "key": "liquid-extraction",
@@ -578,7 +578,7 @@
     "total": 69
    },
    "thumb": "thumbs/liquid-extraction.jpg",
-   "bytes": 1089274
+   "bytes": 1089286
   },
   {
    "key": "fixed-bed-reactor",
@@ -610,7 +610,7 @@
     "total": 58
    },
    "thumb": "thumbs/fixed-bed-reactor.jpg",
-   "bytes": 1093045
+   "bytes": 1093057
   },
   {
    "key": "falling-film-evaporator",
@@ -642,7 +642,7 @@
     "total": 26
    },
    "thumb": "thumbs/falling-film-evaporator.jpg",
-   "bytes": 1175440
+   "bytes": 1175452
   },
   {
    "key": "ball-mill",
@@ -674,7 +674,7 @@
     "total": 14
    },
    "thumb": "thumbs/ball-mill.jpg",
-   "bytes": 1147587
+   "bytes": 1147599
   },
   {
    "key": "shell-side-condenser",
@@ -706,7 +706,7 @@
     "total": 47
    },
    "thumb": "thumbs/shell-side-condenser.jpg",
-   "bytes": 1078607
+   "bytes": 1078619
   },
   {
    "key": "fermenter",
@@ -738,7 +738,7 @@
     "total": 47
    },
    "thumb": "thumbs/fermenter.jpg",
-   "bytes": 1074969
+   "bytes": 1074981
   },
   {
    "key": "control-valve",
@@ -770,7 +770,7 @@
     "total": 22
    },
    "thumb": "thumbs/control-valve.jpg",
-   "bytes": 1236076
+   "bytes": 1236088
   },
   {
    "key": "decanter-centrifuge",
@@ -802,7 +802,7 @@
     "total": 8
    },
    "thumb": "thumbs/decanter-centrifuge.jpg",
-   "bytes": 1166289
+   "bytes": 1166301
   },
   {
    "key": "pressure-vessel",
@@ -825,7 +825,7 @@
     "th": "Towler & Sinnott (2022) Ex 14.1, 14.2, 14.3 · API 510 (1997) · API RP 572 (2001) · BP Hazards of Water (2004) · Kister (1990) · 29 CFR 1910.147",
     "en": "Towler & Sinnott (2022) Ex 14.1, 14.2, 14.3 · API 510 (1997) · API RP 572 (2001) · BP Hazards of Water (2004) · Kister (1990) · 29 CFR 1910.147"
    },
-   "parts": 27,
+   "parts": 28,
    "steps": 12,
    "faults": 6,
    "quiz": 10,
@@ -834,7 +834,7 @@
     "total": 49
    },
    "thumb": "thumbs/pressure-vessel.jpg",
-   "bytes": 1183715
+   "bytes": 1225952
   }
  ]
 }

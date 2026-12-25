@@ -5,6 +5,8 @@ import * as M from './model.js';
 import * as S from './shared.js';
 import { T, TW, BW, KI, BI, OS, DEF, LIVE, num } from './shared.js';
 import { parts } from './parts.js';
+import { whatIf as WI, proportions, about, CASES } from './about.js';
+import { hang, showStress } from './stress.js';
 import { fieldSteps, faults, quiz, CUTS, BLIND_ON, RIG_ON, LEVEL, ALL } from './field.js';
 
 const { R, YB, YT, NZ, MW, YBL, XBF, BLINDS, tagAt } = S;
@@ -12,11 +14,11 @@ const X2 = M.EX2, X3 = M.EX3, X1 = M.EX1, NC = M.NC;
 
 // ---------- flow paths (process streams of the column in service; what happens on the plates is in the sieve-tray viewer) ----------
 const PATHS = [
-  { color: 0x0d9488, n: 16, pts: [[3.4, 28, 0], [1.6, 28, 0], [0.4, 28, 0], [0.2, 27.4, 0]] },                                              // feed
-  { color: 0xf59e0b, n: 70, pts: [[0.3, 5.5, 0], [0.35, 30, 0], [0.15, 53.0, 0], [0, 54.6, 0], [0, 56.2, 0]] },                             // vapour up and out
-  { color: 0x0ea5e9, n: 70, pts: [[-0.3, 51.2, 0], [-0.35, 28, 0], [-0.15, 4, 0], [0, 2.2, 0], [0, 1.4, 0], [0.3, YBL, 0], [XBF, YBL, 0], [XBF + 0.9, YBL, 0]] },   // liquid down and out
-  { color: 0x0ea5e9, n: 14, pts: [[-3.2, 51.6, 0], [-1.6, 51.6, 0], [-0.4, 51.6, 0], [-0.3, 51.2, 0]] },                                    // reflux
-  { color: 0xf59e0b, n: 14, pts: [[-3.4, 4.6, 0], [-1.6, 4.6, 0], [-0.4, 4.6, 0], [0.3, 5.5, 0]] },                                         // reboiler return
+  { wi: () => false, color: 0x0d9488, n: 16, pts: [[3.4, 28, 0], [1.6, 28, 0], [0.4, 28, 0], [0.2, 27.4, 0]] },                                              // feed
+  { wi: () => false, color: 0xf59e0b, n: 70, pts: [[0.3, 5.5, 0], [0.35, 30, 0], [0.15, 53.0, 0], [0, 54.6, 0], [0, 56.2, 0]] },                             // vapour up and out
+  { wi: () => false, color: 0x0ea5e9, n: 70, pts: [[-0.3, 51.2, 0], [-0.35, 28, 0], [-0.15, 4, 0], [0, 2.2, 0], [0, 1.4, 0], [0.3, YBL, 0], [XBF, YBL, 0], [XBF + 0.9, YBL, 0]] },   // liquid down and out
+  { wi: () => false, color: 0x0ea5e9, n: 14, pts: [[-3.2, 51.6, 0], [-1.6, 51.6, 0], [-0.4, 51.6, 0], [-0.3, 51.2, 0]] },                                    // reflux
+  { wi: () => false, color: 0xf59e0b, n: 14, pts: [[-3.4, 4.6, 0], [-1.6, 4.6, 0], [-0.4, 4.6, 0], [0.3, 5.5, 0]] },                                         // reboiler return
 ];
 
 // ---------- performance panel ----------
@@ -130,8 +132,8 @@ function liveTab(panel, api) {
     const xs = [], difs = [], comps = [], scs = []; for (let i = 0; i < NC; i++) for (let k = 0; k <= 10; k++) { const x = P.Hv * (i + k / 10 - (k === 0 ? 0 : 1e-9)) / NC + (k === 0 ? 1e-6 : 0), q = M.plane(h.P, P.Di * 1000, Math.max(h.courses[i], 0.1), h.Wtot * x / P.Hv, h.W, x); xs.push(x); difs.push([x, q.dif]); comps.push([x, q.comp]); scs.push([x, q.sc]); }
     const ym = Math.max(200, P.S * 1.2);
     api.drawChart(cv, { x: [0, P.Hv], y: [0, ym], xLabel: L2('ระยะจาก top tangent line (m)', 'Distance below the top tangent line (m)'), yLabel: 'N/mm²',
-      series: [{ pts: difs.map(([x, y]) => [x, Math.min(y, ym)]), color: '#b91c1c', label: L2('ผลต่างความเค้นหลัก', 'stress difference') }, { pts: [[0, P.S], [P.Hv, P.S]], color: '#111827', dash: [5, 4], label: 'S' },
-        { pts: comps.map(([x, y]) => [x, Math.min(y, ym)]), color: '#2563eb', label: L2('ความเค้นอัด (ไม่มีความดัน)', 'compressive (no pressure)') }, { pts: scs.map(([x, y]) => [x, Math.min(y, ym)]), color: '#2563eb', dash: [2, 3], label: 'σc' }] });
+      series: [{ pts: difs.map(([x, y]) => [x, Math.min(y, ym)]), color: '#b91c1c', label: L2('ผลต่างความเค้น', 'difference') }, { pts: [[0, P.S], [P.Hv, P.S]], color: '#111827', dash: [5, 4], label: 'S' },
+        { pts: comps.map(([x, y]) => [x, Math.min(y, ym)]), color: '#2563eb', label: L2('ความเค้นอัด', 'compression') }, { pts: scs.map(([x, y]) => [x, Math.min(y, ym)]), color: '#2563eb', dash: [2, 3], label: 'σc' }] });
     o2.innerHTML = tbl([L2('ค่า', 'Quantity'), L2('ผล', 'Result')], [
       [L2('น้ำหนักน้ำในส่วนทรงกระบอก · น้ำหนักรวมขณะทดสอบ', 'Weight of water in the cylinder · total weight in the test'), kN(h.Wcyl) + ' · ' + kN(h.Wtest)],
       [L2('โมเมนต์ดัดที่ฐาน skirt (สมการ 14.34)', 'Bending moment at the base of the skirt (Eq 14.34)'), fmt(h.Ms / 1000) + ' kN m'],
@@ -155,7 +157,7 @@ function liveTab(panel, api) {
     const ps = []; for (let q = 2; q <= 40; q += 1) ps.push(q); const D1 = P.D1 * 1000, ser = (f, col, lab) => ({ pts: ps.map(q => [q, f(q * 0.1)]), color: col, label: lab });
     const ymax = Math.max(40, Math.ceil(M.tTori(4, D1, P.S1) / 10) * 10);
     api.drawChart(cv3, { x: [0, 40], y: [0, ymax], xLabel: L2('ความดันออกแบบ (bar)', 'Design pressure (bar)'), yLabel: L2('ความหนา (mm)', 'Thickness (mm)'),
-      series: [ser(q => M.tTori(q, D1, P.S1), '#d97706', 'torispherical'), ser(q => M.tCyl(q, D1, P.S1), '#111827', L2('ทรงกระบอก', 'cylinder')), ser(q => M.tEllip(q, D1, P.S1), '#2563eb', 'ellipsoidal'), ser(q => M.tHemi(q, D1, P.S1), '#059669', L2('ครึ่งทรงกลม', 'hemispherical'))],
+      series: [ser(q => M.tTori(q, D1, P.S1), '#d97706', 'torispherical'), ser(q => M.tCyl(q, D1, P.S1), '#111827', L2('ทรงกระบอก', 'cylinder')), ser(q => M.tEllip(q, D1, P.S1), '#2563eb', 'ellipsoidal'), ser(q => M.tHemi(q, D1, P.S1), '#059669', L2('ครึ่งกลม', 'hemisphere'))],
       points: [{ x: P.P1, y: Math.min(ymax, hd.tori), color: '#d97706' }, { x: P.P1, y: hd.ellip, color: '#2563eb' }, { x: P.P1, y: hd.hemi, color: '#059669' }] });
     LIVE.perf = {};
   }
@@ -179,7 +181,7 @@ function inputsTab(panel, api) {
 // ---------- hooks ----------
 // camera close-ups: [target, distance, view direction]
 const VD = [0.35, 0.22, 1], BASE = [[0.8, 1.3, 0], 10, [0.55, 0.25, 1]], TOP = [[0, 53.9, 0], 9, [0.2, 0.3, 1]], MID = [[0.8, 26.5, 0], 13, [0.5, 0.15, 1]];
-const FOCUS = [null, BASE, [[1.4, 6.2, 0], 7, [1, 0.2, 0.9]], TOP, [[1.6, 0.9, -0.3], 8, [0.6, 0.3, 1]], null, [[0.3, 54.1, 0], 6.5, [0.25, 0.25, 1]], MID, null, [[1.2, 1.0, 0], 7.5, [0.5, 0.25, 1]], [[-0.5, 54.4, 0], 5.5, [-0.3, 0.25, 1]], null];
+const FOCUS = [null, BASE, [[1.4, 6.2, 0], 7, [1, 0.2, 0.9]], TOP, [[1.6, 0.9, -0.3], 8, [0.6, 0.3, 1]], null, [[0.3, 54.1, 0], 6.5, [0.25, 0.25, 1]], MID, null, [[0.8, 2.6, 0], 11, [0.5, 0.2, 1]], [[-0.5, 54.4, 0], 5.5, [-0.3, 0.25, 1]], null];
 const near = (p, d, dir = VD) => [p, d, dir];
 const PF = { tophead: TOP, vapournoz: near([0, 54.4, 0], 6), vent: near([0.55, 54.4, 0], 4.5), prv: near([-0.55, 54.6, 0], 5, [-0.3, 0.25, 1]), refluxnoz: near([-1.2, 51.6, 0], 5, [-0.5, 0.2, 1]), feednoz: near([1.2, 28, 0], 5, [0.5, 0.2, 1]),
   returnnoz: near([-1.2, 4.6, 0], 6, [-0.5, 0.2, 1]), manways: near([1.2, MW[0].p[1], 0], 6, [0.9, 0.2, 1]), manwaycovers: near([1.3, MW[0].p[1], 0], 6, [0.9, 0.2, 1]), pads: near([1.1, MW[0].p[1], 0], 5, [0.9, 0.2, 1]), platforms: near([0.8, MW[0].p[1] - 0.6, 0], 10, [0.6, 0.35, 1]),
@@ -188,6 +190,7 @@ const PF = { tophead: TOP, vapournoz: near([0, 54.4, 0], 6), vent: near([0.55, 5
 const INNER = ['trays', 'testwater', 'bottomhead', 'bottomsnoz'];
 // faults: [focus, cutaway, water level, test set shown, blinds shown]
 const FF = { support: [BASE, true, 0.75, false, ALL], brittle: [MID, true, 1, true, ALL], vacuum: [TOP, true, 0.55, false, ALL], overfill: [[[1.0, 1.6, 0], 9, [0.5, 0.25, 1]], true, 0.6, true, ALL], blind: [TOP, false, 0, false, ALL], buckle: [[[0, 6, 0], 17, [0.5, 0.15, 1]], false, 0, false, []] };
+const NONE = ['stress'], REAL = parts.map(q => q.id).filter(k => k !== 'stress');            // parts out of sight: the coloured column in normal use, everything else in What if
 let home = null, fly = null, cutWas = null, shown = null;
 function focusOn(api, f, leave) {
   const V = api.THREE.Vector3, c = api.controls; if (!home && leave) return;
@@ -196,18 +199,27 @@ function focusOn(api, f, leave) {
   fly = { t, p: f ? t.clone().addScaledVector(dir, f[1]) : home.p.clone(), n: 0 }; if (leave) home = null;
 }
 function onStep(api, i) { LIVE.step = i; if (i >= 0) { focusOn(api, FOCUS[i], false); if (!LIVE.inField) LIVE.level = LEVEL[i]; LIVE.inField = true; } }
+function setHid(api, hid) { if (hid === LIVE.hid) return; (LIVE.hid || []).forEach(k => { api.parts.get(k).obj.visible = true; }); hid.forEach(k => { api.parts.get(k).obj.visible = false; }); LIVE.hid = hid; }
 function viewState(api, key, cut, f) {                                 // key: what is on show; cut: true, false or null (leave as it was); f: close-up, or undefined to keep the camera
-  if (key === shown) return; shown = key;
+  if (key === shown) return; const key0 = shown; shown = key;
   if (key) { if (cutWas === null) cutWas = api.S.cut; const want = cut === null ? cutWas : cut; if (api.S.cut !== want) api.ui.setCut(want); if (f !== undefined) focusOn(api, f, false); }
-  else { if (cutWas !== null && api.S.cut !== cutWas) api.ui.setCut(cutWas); cutWas = null; focusOn(api, null, true); }
+  else { if (cutWas !== null && api.S.cut !== cutWas) api.ui.setCut(cutWas); cutWas = null; if (api.S.mode === 'view' && !api.S.selected) { home = fly = null; if (key0 && key0 !== 'whatif') LIVE.refit = key0.startsWith('field') ? 1.2 : 0.05; } else focusOn(api, null, true); }
 }
 function onFrame(api, dt) {
   const St = api.S, field = St.mode === 'field', fault = St.mode === 'faults' ? LIVE.fault : null, s = Math.max(0, LIVE.step), F = fault ? FF[fault] : null;
   if (!field) LIVE.inField = false;
   if (api.camera.near > 0.2) { api.camera.near = 0.2; api.camera.updateProjectionMatrix(); }
   const sel = !field && !fault && St.mode !== 'perf' && St.mode !== 'quiz' && !St.explodeTarget && (PF[St.selected] || INNER.includes(St.selected)) ? St.selected : null;
-  if (F) viewState(api, 'f' + fault, F[1], F[0]); else if (field) viewState(api, 'field' + (CUTS[s] ? 'c' : ''), CUTS[s]); else if (sel) viewState(api, 's' + sel, INNER.includes(sel) ? true : null, PF[sel] ?? null); else viewState(api, null);
+  const wi = St.mode === 'whatif' && St.view, lone = !field && !F && !wi && St.mode === 'view' && St.selected === 'stress' && !St.explodeTarget, hid = wi || lone ? REAL : NONE;
+  if (St.mode === 'quiz' && St.explodeTarget) api.ui.setExplode(0);
+  if (LIVE.sun && LIVE.sun.castShadow === !!F) { LIVE.sun.castShadow = !F; }     // no shadows of faded parts in the faults
+  setHid(api, hid);
+  if (wi) showStress(St.view.perf.id, St.viewAng); else { hang(['p10']); showStress('p10', 0); }
+  const qp = St.mode === 'quiz' && St.quizOrder[St.quizIdx]?.part;        // quiz: close-up on small parts, the whole column for the shell and the insulation
+  if (wi) viewState(api, 'whatif', true); else if (qp) viewState(api, 'q' + qp, null, ['shell', 'insulation'].includes(qp) ? null : PF[qp] ?? null); else if (lone) viewState(api, 'stress', null, [[-2, 27, 0], 78, [0.1, 0.05, 1]]); else if (F) viewState(api, 'f' + fault, F[1], F[0]); else if (field) viewState(api, 'field' + (CUTS[s] ? 'c' : ''), CUTS[s]); else if (sel) viewState(api, 's' + sel, INNER.includes(sel) ? true : null, PF[sel] ?? null); else viewState(api, null);
   if (fly) { const k = Math.min(1, dt * 6); api.controls.target.lerp(fly.t, k); api.camera.position.lerp(fly.p, k); if ((fly.n += dt) > 1.2) { api.controls.target.copy(fly.t); api.camera.position.copy(fly.p); fly = null; } }
+  if (LIVE.refit > 0) { if (St.mode !== 'view' || St.selected || St.explodeTarget) LIVE.refit = 0; else if ((LIVE.refit -= dt) <= 0) api.ui.frame(); }
+  if (wi || lone) return;
   // temporary equipment: the blinds, the test set and the test water show in the field steps, in the faults that involve them, or when selected
   const out = St.explode > 0.03, on = F ? F[4] : field ? BLIND_ON[s] : St.selected === 'blinds' || out ? ALL : [];
   LIVE.blinds.forEach((o, i) => { o.visible = on.includes(i); });
@@ -217,30 +229,34 @@ function onFrame(api, dt) {
   LIVE.level += Math.sign(to - LIVE.level) * Math.min(Math.abs(to - LIVE.level), dt * (field ? 0.5 : 3));
   const lv = LIVE.level, vis = lv > 0.002; W.cyl.visible = W.bot.visible = W.surf.visible = vis; W.top.visible = lv > 0.998; W.cyl.scale.y = Math.max(1e-3, lv * H); W.surf.position.y = YB + lv * H; W.surf.visible = vis && lv < 0.998;
 }
+// the column of the cases on show hangs on the part before the engine frames it; a change of height without a change of layout is framed again here
+let tallest = 0;
+const whatIf = { ...WI, chart(cv, api, ids, col) { hang(ids); setHid(api, REAL); const h = Math.max(...ids.map(id => CASES[id].Hv ?? DEF.Hv)); const phone = innerWidth < 600; if (phone || (tallest && h !== tallest)) setTimeout(() => { if (api.S.mode !== 'whatif') return; api.ui.frame({ keepDir: true }); if (phone) { const c = api.camera.position, t = api.controls.target; c.sub(t).multiplyScalar(ids.length < 2 ? 1.2 : 1.12).add(t); c.y += h * 0.05; t.y += h * 0.05; api.controls.update(); } }); tallest = h; return WI.chart(cv, api, ids, col); }, toPerf: id => { Object.assign(P, DEF, CASES[id]); P.tab = 'live'; } };
 function onClose() { LIVE.perf = null; }
 
 export default {
   id: 'pressure-vessel', kicker: T('Equipment3D · ถังความดัน', 'Equipment3D · Pressure vessel'),
   title: T('Pressure Vessel (Tall Column on a Skirt)', 'Pressure Vessel (Tall Column on a Skirt)'),
   subtitle: T('โมเดลเชิงสอน: หอกลั่นสูง 50 m เส้นผ่านศูนย์กลาง 2 m บน skirt สูง 3 m วาดตามมาตราส่วนจาก Towler & Sinnott Ex 14.2 และ 14.3 · ความหนาเปลือกถัง skirt และหัวถัง เทียบกับ Ex 14.1, 14.2 และ 14.3', 'Teaching model: a 50 m distillation column of 2 m diameter on a 3 m skirt, drawn to scale from Towler & Sinnott Ex 14.2 and 14.3 · shell thickness, skirt and heads checked against Ex 14.1, 14.2 and 14.3'),
-  fieldNote: T('ลำดับขั้นจัดโดยผู้จัดทำ จาก Towler & Sinnott (2022) §14.13, BP Hazards of Water (2004), Kister (1990) §11.4 และ §11.5 และ 29 CFR 1910.147 ข้อกำหนดของการทดสอบถังที่ใช้งานแล้วมาจาก API 510 (ฉบับที่ 8 ปี 1997 พร้อม addenda ถึงปี 2001) ข้อ 5.2, 6.5 และ 7.2.10 และ API RP 572 (ฉบับที่ 2 ปี 2001) ข้อ 10.8 ข้อกำหนดของ code ที่ใช้สร้างถังมาจาก ASME BPV Code Sec. VIII Div. 1 ฉบับปี 2007 ข้อ UG-99, UG-100 และ UG-102 ซึ่งอ่านจากไฟล์สแกน ทั้งสามฉบับเป็นฉบับเก่า ฉบับปัจจุบันอาจต่างออกไป หนังสือคู่มือ Pressure Vessels: The ASME Code Simplified (2004) ใช้เฉพาะกรณีอุบัติเหตุและแนวปฏิบัติ หนังสือเล่มนี้ยังพิมพ์ตัวคูณ 1½ และให้ตรวจที่สองในสามของความดันทดสอบ ซึ่งต่างจาก 1.3 และความดันทดสอบหารด้วย 1.3 ของ code ฉบับปี 2007 ข้อที่อ่านไม่ได้กำหนดเวลาที่คงความดันและขั้นของการเพิ่มความดันสำหรับการทดสอบด้วยน้ำ สองเรื่องนี้จึงเป็นเรื่องของขั้นตอนของโรงงาน ให้ใช้ code ฉบับที่บังคับใช้กับถังจริงและขั้นตอนของโรงงานเสมอ ขั้นตอนนี้เริ่มหลังงานซ่อมเสร็จ ไม่รวมการหยุดเดินเครื่อง การไล่แก๊ส การใส่ blind และการเข้าที่อับอากาศ สิ่งที่ไม่ได้วาด: วาล์วตัดแยกของท่อแต่ละเส้น ท่อน้ำเข้าปั๊มทดสอบ วาล์ว bleed อุปกรณ์ป้องกันความดันเกิน และ compound gauge ช่วงวัดต่ำของชุดทดสอบ ท่อทางออกของวาล์วนิรภัย ทางระบายน้ำ จุดต่อแก๊สเฉื่อยสำหรับ purge และ reboiler กับ condenser ชานพักวงแหวนที่ยอดหอเป็นเชิงภาพ หอจริงเข้าถึง vent และ relief valve จากชานพักเหนือหัวถัง',
-    'The order of the steps is the author’s, from Towler & Sinnott (2022) §14.13, BP Hazards of Water (2004), Kister (1990) §11.4 and §11.5, and 29 CFR 1910.147. The rules for testing a vessel in service are from API 510 (8th edition, 1997, with addenda to 2001), 5.2, 6.5 and 7.2.10, and API RP 572 (2nd edition, 2001), 10.8; the rules of the construction code are from ASME BPV Code Sec. VIII Div. 1, 2007 edition, UG-99, UG-100 and UG-102, read from a scanned copy. All three are old editions and the current ones may differ. Pressure Vessels: The ASME Code Simplified (2004) is used only for its accident cases and practice; it still prints a factor of 1½ and an examination at two-thirds of the test pressure, where the 2007 code has 1.3 and the test pressure divided by 1.3. The paragraphs read set no holding time and no stages for raising a hydrostatic pressure, so those two remain with the site procedure; always use the edition of the code that applies to the real vessel, and the site procedure. The procedure starts when the repair is finished: it does not include the shutdown, the purging, the blinding or the confined space entry. Not drawn: the block valves of each line, the water supply to the test pump, the bleed, the over-pressure protection and the low-range compound gauge of the test set, the tail pipe of the relief valve, the drain it discharges to, the inert gas connection for the purge, and the reboiler and condenser. The ring platform at the top is visual: on a real column the vent and the relief valve are reached from a platform over the head.'),
-  parts, fieldSteps, faults, quiz, flowPaths: PATHS, particleR: 0.09, onStep, onFrame,
-  init(api) { api.scene.traverse(o => { if (o.isDirectionalLight && o.castShadow) o.shadow.normalBias = 0.05; }); onFrame(api, 0); api.controls.addEventListener('start', () => { fly = null; }); },
+  fieldNote: T('ลำดับขั้นจัดโดยผู้จัดทำ ขั้นตอนเริ่มหลังซ่อมเสร็จ จึงไม่รวมการหยุดเดินเครื่อง การไล่ก๊าซ การใส่ blind และการเข้าที่อับอากาศ API 510 (1997), API RP 572 (2001) และ ASME Sec. VIII Div. 1 (2007) ที่อ้างเป็นฉบับเก่า ฉบับปัจจุบันอาจต่างออกไป ให้ใช้ code ฉบับที่บังคับใช้กับถังจริงและขั้นตอนของโรงงานเสมอ ข้อที่อ่านไม่ได้กำหนดเวลาคงความดันและขั้นของการเพิ่มความดัน หนังสือ ASME Code Simplified (2004) ใช้เฉพาะกรณีอุบัติเหตุและแนวปฏิบัติ เพราะยังพิมพ์ตัวคูณ 1½ และให้ตรวจที่สองในสามของความดันทดสอบ สิ่งที่ไม่ได้วาด: วาล์วตัดแยกของท่อแต่ละเส้น ท่อน้ำเข้าปั๊มทดสอบ bleed อุปกรณ์ระบายความดันและ compound gauge ของชุดทดสอบ ท่อทางออกของวาล์วนิรภัย ทางระบายน้ำ จุดต่อก๊าซเฉื่อย reboiler และ condenser ชานพักที่ยอดเป็นเชิงภาพ หอจริงเข้าถึง vent และวาล์วนิรภัยจากชานพักเหนือหัวถัง',
+    'The order of the steps is the author’s. The procedure starts when the repair is finished, so it leaves out the shutdown, the purging, the blinding and the confined space entry. API 510 (1997), API RP 572 (2001) and ASME Sec. VIII Div. 1 (2007) are old editions and the current ones may differ; always use the edition that applies to the real vessel, and the site procedure. The paragraphs read set no holding time and no stages for raising the pressure. The ASME Code Simplified (2004) is used only for accident cases and practice, since it still prints a factor of 1½ and an examination at two-thirds of the test pressure. Not drawn: the block valves of the lines, the water supply to the test pump, the bleed, relief device and compound gauge of the test set, the tail pipe of the relief valve, the drain it leads to, the inert gas connection, the reboiler and the condenser. The platform at the top is visual; on a real column the vent and the relief valve are reached from a platform over the head.'),
+  parts, whatIf, proportions, about, fieldSteps, faults, quiz, flowPaths: PATHS, particleR: 0.09, onStep, onFrame,
+  init(api) { api.scene.traverse(o => { if (o.isDirectionalLight && o.castShadow) { o.shadow.normalBias = 0.05; LIVE.sun = o; } }); onFrame(api, 0); api.controls.addEventListener('start', () => { fly = null; LIVE.refit = 0; }); },
   lotoAt: BLINDS.map(b => [...tagAt(b), 'blinds']), lotoScale: 4,
   perf: { render: perfRender, onClose }, testPoints: M.testPoints, capColor: 0x64748b,
   viewDir: VD, viewDist: 1.1,
   refs: [
-    '<b>โมเดลนี้เป็นโมเดลเชิงสอน / This is a teaching composite</b>: the tall distillation column of Examples 14.2 and 14.3 of Towler &amp; Sinnott (2022), drawn to scale. Printed sizes: 2 m inside diameter, 50 m between tangent lines, hemispherical heads, five shell courses of 10, 12, 14, 16 and 18 mm, a straight skirt 3 m high and 20 mm thick, 75 mm of mineral wool and 100 plates. Everything else is the author’s and is marked as visual on the cards: the nozzles and their positions, the manways, the reinforcing pads, the flanges, the base ring and anchor bolts, the platforms and ladder, the vent, the drain, the relief valve and the temporary test equipment. Five equal courses of 10 m are the author’s reading of the example. The insulation is left open at the front so that the shell can be seen. The plates are drawn in outline only; how they work is in the sieve-tray column viewer. No holes are drawn through the head under the vent and the relief valve nozzles. Not drawn: a nameplate, tray support rings, the reboiler, the condenser and the block valves of the connected lines. The calculations are the preliminary estimates of the book, not a design to a pressure vessel code.',
-    'Towler, G., &amp; Sinnott, R. (2022). <i>Chemical engineering design</i> (3rd ed.). Butterworth-Heinemann. Ch. 14, pp. 447–450, 451–458, 459–470, 472–481, 486; Tables 14.2 and 14.3; Ex 14.1, 14.2 and 14.3.',
+    '<b>โมเดลนี้เป็นโมเดลเชิงสอน / This is a teaching composite</b>: the tall distillation column of Examples 14.2 and 14.3 of Towler &amp; Sinnott (2022), drawn to scale. Printed sizes: 2 m inside diameter, 50 m between tangent lines, hemispherical heads, five shell courses of 10, 12, 14, 16 and 18 mm, a straight skirt 3 m high and 20 mm thick, 75 mm of mineral wool and 100 plates. Everything else is the author’s and is marked as visual on the cards: the nozzles and their positions, the manways, the reinforcing pads, the flanges, the base ring and anchor bolts, the platforms and ladder, the vent, the drain, the relief valve and the temporary test equipment. Five equal courses of 10 m are the author’s reading of the example. The insulation is left open at the front so that the shell can be seen. The plates are drawn in outline only; how they work is in the sieve-tray column viewer. Not drawn: a nameplate, tray support rings, the reboiler, the condenser and the block valves of the connected lines. The calculations are the preliminary estimates of the book, not a design to a pressure vessel code.',
+    'Towler, G., &amp; Sinnott, R. (2022). <i>Chemical engineering design</i> (3rd ed.). Butterworth-Heinemann. Ch. 14, pp. 441–458, 460–470, 472–481, 483, 486–487; Tables 14.2 and 14.3; Ex 14.1, 14.2 and 14.3. Ch. 7, p. 252 and Table 7.2, pp. 254–255 (purchase cost).',
     'BP. (2004). <i>Hazards of water</i> (8th ed.). BP Process Safety Series, pp. 7–9, 13–14, 38, 48.',
     'Kister, H. Z. (1990). <i>Distillation operation</i>. McGraw-Hill. §10.9.7–10.9.8, p. 282; §11.3, p. 290; §11.4, pp. 291–294; §11.5, pp. 294–295.',
     'BP Pakistan Exploration &amp; Production. (2001). <i>Energy isolation</i> (PRO/SFTY/006, Rev. 3), p. 4.',
-    'American Petroleum Institute. (1997). <i>Pressure vessel inspection code: Maintenance inspection, rating, repair, and alteration</i> (API 510, 8th ed., with addenda to 2001). 5.2, 6.5, 7.2.10.',
-    'American Petroleum Institute. (2001). <i>Inspection of pressure vessels (towers, drums, reactors, heat exchangers, and condensers)</i> (API RP 572, 2nd ed.). 10.8.1–10.8.3, pp. 34–36.',
+    'American Petroleum Institute. (1997). <i>Pressure vessel inspection code: Maintenance inspection, rating, repair, and alteration</i> (API 510, 8th ed., with addenda to 2001). §5.1–5.2, 5.4–5.5, 6.3–6.6, 7.2.10.',
+    'American Petroleum Institute. (2001). <i>Inspection of pressure vessels (towers, drums, reactors, heat exchangers, and condensers)</i> (API RP 572, 2nd ed.). Pp. 2–4, 8, 10–12, 15, 19–22; §10.8.1–10.8.3, pp. 34–36.',
     'American Society of Mechanical Engineers. (2007). <i>ASME BPVC Section VIII, Division 1: Rules for construction of pressure vessels</i>. UG-99, UG-100, pp. 74–75; UG-102, p. 80.',
     '<i>Pressure vessels: The ASME code simplified</i>. (2004). McGraw-Hill (first author Ellenberger, from the data of the file; the title page was not in the copy read). Ch. 4, p. 126; ch. 5, pp. 147, 161–163.',
     'Occupational Safety and Health Administration. (2002). 29 CFR 1910.147 The control of hazardous energy (lockout/tagout), (d)(3)–(4), p. 493; (e)(1)–(3), p. 494.',
+    'Economics Studio (the instructor’s teaching workbook), record D224 of Seider, W. D., Lewin, D. R., Seader, J. D., Widagdo, S., Gani, R., &amp; Ng, K. M. (2016), <i>Product and process design principles</i> (4th ed.), ch. 16, taken from the AssessCCUS capital equipment cost database (Townsend &amp; Faber, 2021). The book itself was not read.',
   ],
 };
 void [BW, KI, BI, OS, X3, X1, R, YT, NZ];

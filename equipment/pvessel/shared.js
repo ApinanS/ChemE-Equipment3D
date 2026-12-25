@@ -65,12 +65,27 @@ export const boxG = (T3, sx, sy, sz, p) => new T3.BoxGeometry(sx, sy, sz).transl
 export const cylYg = (T3, r, y0, y1, x = 0, z = 0, seg = 16) => new T3.CylinderGeometry(r, r, y1 - y0, seg).translate(x, (y0 + y1) / 2, z);
 // turn a geometry built along +y at the origin to the direction d and move it to p
 export function orient(T3, g, d, p) { g.applyQuaternion(new T3.Quaternion().setFromUnitVectors(new T3.Vector3(0, 1, 0), new T3.Vector3(...d).normalize())); g.translate(...p); return g; }
-// a cylindrical band with square openings: holes = [[angle, half-angle, y0, y1], ...] that do not overlap in y
-export function bandY(T3, ri, ro, y0, y1, holes = [], seg = 72) {
-  const gs = [], hs = holes.filter(h => h[2] < y1 && h[3] > y0).sort((a, b) => a[2] - b[2]); let y = y0;
-  for (const [a, da, h0, h1] of hs) { if (h0 > y) gs.push(tubeY(T3, ri, ro, y, h0, seg)); gs.push(tubeY(T3, ri, ro, Math.max(h0, y0), Math.min(h1, y1), seg, a + da, a - da + 2 * PI)); y = Math.min(h1, y1); }
-  if (y < y1) gs.push(tubeY(T3, ri, ro, y, y1, seg));
-  return gs;
+// ---- walls with round openings ----
+// one opening: from the outline (closed list of points [a, b] in the plane normal to the nozzle) to the circle of radius r about c; lift puts a point of that plane on the inner (0) or outer (1) surface
+function patch(outline, c, r, lift, flip) {
+  const n = outline.length, K = 4, A = outline.map(([a, b]) => Math.atan2(b - c[1], a - c[0])), pt = (i, k) => { const u = (k / K) ** 1.4, q = outline[i % n], e = [c[0] + r * Math.cos(A[i % n]), c[1] + r * Math.sin(A[i % n])]; return [e[0] + (q[0] - e[0]) * u, e[1] + (q[1] - e[1]) * u]; };
+  const out = [], inn = [], edge = [], quad = (to, a, b, d, e, f) => f ? to.push(...a, ...d, ...b, ...a, ...e, ...d) : to.push(...a, ...b, ...d, ...a, ...d, ...e);
+  for (let i = 0; i < n; i++) { for (let k = 0; k < K; k++) { const q = [pt(i, k), pt(i + 1, k), pt(i + 1, k + 1), pt(i, k + 1)]; quad(out, ...q.map(v => lift(v, 1)), flip); quad(inn, ...q.map(v => lift(v, 0)), !flip); }
+    const a = pt(i, 0), b = pt(i + 1, 0); quad(edge, lift(a, 0), lift(b, 0), lift(b, 1), lift(a, 1), flip); }
+  return { out, inn, edge };
+}
+const raw = (T3, pos, nrm) => { const g = new T3.BufferGeometry(); g.setAttribute('position', new T3.Float32BufferAttribute(pos, 3)); if (nrm) { const n = []; for (let i = 0; i < pos.length; i += 3) n.push(...nrm(pos[i], pos[i + 1], pos[i + 2])); g.setAttribute('normal', new T3.Float32BufferAttribute(n, 3)); } else g.computeVertexNormals(); return g; };
+const lathe = (T3, pts, seg, a0, a1) => new T3.LatheGeometry(pts.map(([r, y]) => new T3.Vector2(r, y)), seg, a0, a1 - a0);
+// shell course with round side openings, holes = [[sx, yc, r], ...] on ±x at different heights; returns the outside with its ends and the inside apart
+export function courseG(T3, ri, ro, y0, y1, holes = [], seg = 72) {
+  const outer = [], inner = [], da = 2 * PI / seg, wall = (a, b, k0 = 0, k1 = seg) => { outer.push(lathe(T3, [[ro, a], [ro, b]], k1 - k0, k0 * da, k1 * da)); inner.push(lathe(T3, [[ri, b], [ri, a]], k1 - k0, k0 * da, k1 * da)); };
+  let y = y0; for (const [sx, yc, r] of holes.filter(h => h[1] > y0 && h[1] < y1).sort((a, b) => a[1] - b[1])) {
+    const w = Math.ceil(Math.asin(Math.min(1, r / ri)) * 1.35 / da) + 1, ya = yc - r * 1.4, yb = yc + r * 1.4, mid = sx > 0 ? seg / 4 : 3 * seg / 4; wall(y, ya); wall(ya, yb, mid + w, mid - w + seg);
+    // outline in (z, y): the vertical sides sit on facet edges; every point is lifted along the facets of the wall, so no step shows at the join
+    const ol = []; for (let k = -w; k < w; k++) ol.push([Math.sin(k * da), ya, k]); for (let i = 0; i < 6; i++) ol.push([Math.sin(w * da), ya + (yb - ya) * i / 6, w]); for (let k = w; k > -w; k--) ol.push([Math.sin(k * da), yb, k]); for (let i = 0; i < 6; i++) ol.push([Math.sin(-w * da), yb - (yb - ya) * i / 6, -w]);
+    const o = patch(ol.map(q => [q[0] * ri, q[1]]), [0, yc], r, ([z, h], s) => { const R_ = s ? ro : ri; return [sx * Math.sqrt(R_ * R_ - z * z), h, z]; }, sx < 0); outer.push(raw(T3, o.out, (a, b, c) => [a / ro, 0, c / ro]), raw(T3, o.edge)); inner.push(raw(T3, o.inn, (a, b, c) => [-a / ri, 0, -c / ri])); y = yb; }
+  wall(y, y1); outer.push(lathe(T3, [[ri, y0], [ro, y0]], seg, 0, 2 * PI), lathe(T3, [[ro, y1], [ri, y1]], seg, 0, 2 * PI));
+  return { outer, inner };
 }
 // hemispherical shell about the y axis with its equator at yc: up = +1 (top head) or −1 (bottom head); rh = radius of the opening at the pole
 export function hemiY(T3, ri, ro, yc, up, rh = 0, seg = 64, a0 = 0, a1 = 2 * PI) {
@@ -78,6 +93,31 @@ export function hemiY(T3, ri, ro, yc, up, rh = 0, seg = 64, a0 = 0, a1 = 2 * PI)
   for (let i = 0; i <= n; i++) { const a = ao * i / n, b = ai * i / n; out.push([ro * Math.cos(a), yc + up * ro * Math.sin(a)]); inn.push([ri * Math.cos(b), yc + up * ri * Math.sin(b)]); }
   const pts = up > 0 ? [inn[0], ...out, ...inn.reverse()] : [out[0], ...inn, ...out.reverse()];
   return revY(T3, pts, seg, a0, a1);
+}
+// top head with an opening at the crown (rh) and round vertical openings on ±x, holes = [[xc, r], ...], one on each side
+export function topHeadG(T3, ri, ro, yc, rh, holes, seg = 72) {
+  const da = 2 * PI / seg, g = [], ra = Math.min(...holes.map(([x, r]) => Math.abs(x) - r * 1.5)), rb = Math.max(...holes.map(([x, r]) => Math.abs(x) + r * 1.5)), Y = (R_, r) => yc + Math.sqrt(Math.max(0, R_ * R_ - r * r));
+  const zone = (r0, r1, n, k0 = 0, k1 = seg) => { const p = [], q = []; for (let i = 0; i <= n; i++) { const r = r1 + (r0 - r1) * i / n; p.push([r, Y(ro, r)]); q.unshift([r, Y(ri, r)]); } g.push(lathe(T3, p, k1 - k0, k0 * da, k1 * da), lathe(T3, q, k1 - k0, k0 * da, k1 * da)); };
+  zone(rh, ra, 6); const w = holes.map(([x, r]) => Math.ceil(Math.asin(r / Math.abs(x)) * 1.4 / da) + 1);
+  holes.forEach(([x, r], i) => { const mid = x > 0 ? seg / 4 : 3 * seg / 4, k = w[i], j = 1 - i, nx = x > 0 ? 3 * seg / 4 - w[j] : seg / 4 - w[j] + seg; zone(ra, rb, 6, mid + k, nx);
+    const C = (R_, q) => [R_ * Math.sin((mid + q) * da), R_ * Math.cos((mid + q) * da)], ol = []; for (let q = -k; q < k; q++) ol.push(C(ra, q)); for (let s = 0; s < 6; s++) ol.push(C(ra + (rb - ra) * s / 6, k)); for (let q = k; q > -k; q--) ol.push(C(rb, q)); for (let s = 0; s < 6; s++) ol.push(C(rb - (rb - ra) * s / 6, -k));
+    const o = patch(ol, [x, 0], r, ([a, b], s) => [a, Y(s ? ro : ri, Math.hypot(a, b)), b], true); g.push(raw(T3, o.out, (a, b, c) => [a / ro, (b - yc) / ro, c / ro]), raw(T3, o.inn, (a, b, c) => [-a / ri, (yc - b) / ri, -c / ri]), raw(T3, o.edge)); });
+  const a1 = Math.acos(rb / ro), n = 14, p = [], q = []; for (let i = 0; i <= n; i++) { const r = ri + (rb - ri) * i / n, e = a1 * i / n; p.push([ro * Math.cos(e), yc + ro * Math.sin(e)]); const f = Math.acos(rb / ri) * i / n; q.unshift([ri * Math.cos(f), yc + ri * Math.sin(f)]); }
+  g.push(lathe(T3, p, seg, 0, 2 * PI), lathe(T3, q, seg, 0, 2 * PI), lathe(T3, [[ri, yc], [ro, yc]], seg, 0, 2 * PI), lathe(T3, [[rh, Y(ro, rh)], [rh, Y(ri, rh)]], seg, 0, 2 * PI));
+  return g;
+}
+// a skirt band with square openings: holes = [[angle, half-angle, y0, y1], ...] that do not overlap in y
+export function bandY(T3, ri, ro, y0, y1, holes = [], seg = 72) {
+  const gs = [], hs = holes.filter(h => h[2] < y1 && h[3] > y0).sort((a, b) => a[2] - b[2]); let y = y0;
+  for (const [a, da, h0, h1] of hs) { if (h0 > y) gs.push(tubeY(T3, ri, ro, y, h0, seg)); gs.push(tubeY(T3, ri, ro, Math.max(h0, y0), Math.min(h1, y1), seg, a + da, a - da + 2 * PI)); y = Math.min(h1, y1); }
+  if (y < y1) gs.push(tubeY(T3, ri, ro, y, y1, seg));
+  return gs;
+}
+// make the inner end of a nozzle neck flush with the inside of the vessel: the points at the start of the neck slide along its axis d onto the inside surface
+export function flush(g, n) {
+  const p = g.attributes.position, s = n.d[0] || n.d[1]; for (let i = 0; i < p.count; i++) { const v = [p.getX(i), p.getY(i), p.getZ(i)], k = n.d[0] ? 0 : 1; if (Math.abs(v[k] - n.p[k]) > 1e-4) continue;
+    if (k === 0) p.setX(i, s * Math.sqrt(R * R - v[2] * v[2])); else p.setY(i, (s > 0 ? YT : YB) + s * Math.sqrt(Math.max(0, R * R - v[0] * v[0] - v[2] * v[2]))); }
+  p.needsUpdate = true; return g;
 }
 // nozzle neck with a welding-neck flange, built along +y from the inside surface (y = 0) to the flange face (y = len); set bolts to add the bolt heads
 export function neckG(T3, n) {

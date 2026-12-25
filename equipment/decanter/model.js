@@ -79,3 +79,34 @@ export function testPoints() {
   ];
   return P.map(([id, what, whatTh, value, bk, unit]) => { const dev = (value - bk) / bk; return { id, what: 'Ex 16.4 ' + what, whatTh: 'Ex 16.4 ' + whatTh, value, book: bk, unit, tol: t, dev, pass: Math.abs(dev) <= t }; });
 }
+
+// ---------- What if, vessels, prices and start-up (author's additions, built on the equations above) ----------
+export const G0 = g;
+export const HEADF = 0.2;                                         // depth of a head / diameter, as drawn: 0.24 m puts the top seam at the 2.16 m of the sketch on p. 608
+export const tMin = D => D <= 1 ? 5 : 7;                          // least practical wall, mm, Towler p. 450 (corrosion allowance of 2 mm included)
+export const mass = (D, L) => 240 * (D + tMin(D) / 1000) * L * tMin(D) / g;   // cylinder only, steel as in Eq 14.33 with Cw = 1, kg
+export const costV = S => 11600 + 34 * S ** 0.85, costH = S => 10200 + 31 * S ** 0.85;   // Table 7.2, p. 254: pressure vessels, carbon steel, US$ January 2010, 160 kg and more
+export const costSS = S => 17400 + 79 * S ** 0.85;                // vertical, 304 stainless, from 120 kg
+// upright vessel of diameter D, height 2D, oil out at 0.9 of the height
+export function upright(D, p = EX) {
+  const H = 2 * D, hd = HEADF * D, Ls = H - 2 * hd, A = Math.PI / 4 * D * D, z1 = EX.offFrac * H, ud = Math.min(stokes(p.dd, p.rhoW - p.rhoO, p.muW), EX.udMax), Lc = flow(p.water, p.rhoW), Lo = flow(p.oil, p.rhoO), band = EX.bandFrac * H;
+  const V = A * (z1 - hd / 3), m = mass(D, Ls);                   // a bottom head of depth hd holds 2/3 A hd
+  return { kind: 'v', D, H, Ls, hd, z1, A, V, uc: Lc / A, ratio: Lc / A / ud, hold: V / (Lc + Lo), band, tBand: band / ud, uo: Lo / A, dW: dropFor(Lo / A, p.rhoW - p.rhoO, p.muO), mass: m, price: costV(m), t: tMin(D), gap: z1 - EX.intFrac * H - band / 2 };
+}
+// vessel on its side, interface half-way up: Ai = w l with w = 2(2rz − z²)^½ (pp. 606–607); heads left out
+export function lying(D, L, p = EX) {
+  const r = D / 2, z = r, w = 2 * Math.sqrt(2 * r * z - z * z), A = w * L, ud = Math.min(stokes(p.dd, p.rhoW - p.rhoO, p.muW), EX.udMax), Lc = flow(p.water, p.rhoW), Lo = flow(p.oil, p.rhoO), band = EX.bandFrac * D, Aw = Math.PI * D * D / 8;
+  const V = 2 * Aw * L, m = mass(D, L), uh = Lc / Aw, Dh = 4 * Aw / (Math.PI * r + w);
+  return { kind: 'h', D, L, w, A, V, uc: Lc / A, ratio: Lc / A / ud, hold: V / (Lc + Lo), band, tBand: band / ud, uo: Lo / A, dW: dropFor(Lo / A, p.rhoW - p.rhoO, p.muO), mass: m, price: costH(m), t: tMin(D), gap: r - band / 2, uh, uho: Lo / Aw, Re: uh * Dh * p.rhoW / (p.muW * 1e-3) };
+}
+export const V12 = upright(EX.D), V135 = upright(1.35), VH = lying(0.6, 2.4);   // the example; one with uc = 0.8 ud, rounded up to 1.35 m; one on its side, 24 % more interface than the example needs
+export const DMARGIN = book().D / Math.sqrt(0.8);                 // diameter at which uc is 0.8 of ud
+// a pressure difference between the two gas spaces moves the interface (Pa in the vessel above that at the leg → m down)
+export const pShift = (dP, rO = EX.rhoO, rW = EX.rhoW) => dP / g / (rW - rO);
+// start-up: water alone up to z0, then the feed of the example; the leg runs once hw + ho·ρo/ρw reaches z2, the oil overflows at z1 (cylinder only)
+export function startUp(z0 = EX.H / 2, z2 = takeoff(EX.offFrac * EX.H, EX.H / 2, EX.rhoO, EX.rhoW)) {
+  const A = Math.PI / 4 * EX.D ** 2, vw = flow(EX.water, EX.rhoW) / A, vo = flow(EX.oil, EX.rhoO) / A, q = EX.rhoO / EX.rhoW, z1 = EX.offFrac * EX.H;
+  const tFill = z0 / vw, tLeg = (z2 - z0) / (vw + vo * q), hoEnd = (z1 - z2) / (1 - q), tOil = hoEnd / vo;
+  return { tFill, tLeg, tOil, at: t => t < tLeg ? { hw: z0 + vw * t, ho: vo * t } : t < tOil ? { hw: z2 - q * vo * t, ho: vo * t } : { hw: z2 - q * hoEnd, ho: hoEnd } };
+}
+export const treybal1072 = (Q = flow(EX.water, EX.rhoW) + flow(EX.oil, EX.rhoO)) => 8.4 * Math.sqrt(Q);   // Treybal (1980) Eq 10.72, p. 528, settler diameter in m for L/D = 4

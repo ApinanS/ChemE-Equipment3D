@@ -1,5 +1,8 @@
 // Horizontal gas–liquid separator — Towler & Sinnott (2022) Example 16.3, pp. 603–604; method §16.3.1, §16.3.3, pp. 601, 603.
 
+import { fall, cut, G0 } from '../vsep/model.js';                                  // falling speed of a drop: Stewart & Arnold (2008) Eqs 3.6–3.7, pp. 110–112, checked there against Ex 3.1
+export { fall, cut, G0 };
+
 export const EX = { L: 10000, V: 12500, rhoL: 962.0, rhoV: 23.6, P: 21, hvFrac: 0.5, LD: 4, hold: 10, Dstd1: 0.92, Dnew: 1.1, factor: 0.15 };
 export const ut = (rhoL, rhoV) => 0.07 * Math.sqrt((rhoL - rhoV) / rhoV);          // Eq 16.6
 
@@ -34,20 +37,51 @@ export function book(g = EX) {
     b_t1: 1.23 / 0.00289, b_V2: Math.PI * 1.1 ** 2 / 4 * 0.5 * (4 * 1.1), b_t2: 2.09 / 0.00289, b_Vh1: 0.332 * 3.7 };
 }
 
-// Live panel: the drawn vessel is D 1.1 m × 4.4 m (final design of Ex 16.3); the weir is not part of the calculation
+// Falling drops. Ex 16.3 gives no viscosity; the author takes 0.013 cP, the gas viscosity of Stewart & Arnold (2008) Ex 3.1, p. 126
+export const MU = 0.013e-3;
+export const dropCut = u => cut(u, EX.rhoL, EX.rhoV, MU), dropFall = d => fall(d, EX.rhoL, EX.rhoV, MU).v;
+
+// Wall: Towler Eq 14.13 with killed carbon steel A515 Gr 60 (17.1 ksi from 100 to 500 °F, Table 14.2, p. 448), fully radiographed welds (Table 14.3, p. 449: E = 1),
+// design pressure 10 % above the operating gauge pressure (p. 447), 2 mm for corrosion (p. 450). The author reads 21 bar as absolute and rounds up to whole millimetres.
+export const WL = { Pd: (EX.P - 1) * 1.1 * 0.1, S: 17.1 * 6.8948, E: 1, ca: 2 };   // N/mm²
+export const tCalc = D => WL.Pd * D * 1000 / (2 * WL.S * WL.E - 1.2 * WL.Pd) + WL.ca, tWall = D => Math.ceil(tCalc(D));
+export const mass = (D, L) => 240 * (D + tWall(D) / 1000) * L * tWall(D) / G0;     // Eq 14.33 with Cw = 1, cylinder only, kg
+export const costH = S => 10200 + 31 * S ** 0.85, costV = S => 11600 + 34 * S ** 0.85;   // Table 7.2, p. 254: carbon steel, US$ January 2010
+
+// Live panel. D is the diameter of the vessel looked at (1.1 m unless the caller changes it), its length is 4 D
 export function live(p) {
   const hvD = 1 - p.hL, fv = segFrac(hvD), g = { ...EX, V: p.V, L: p.L, LD: p.LD, hold: p.hold, demister: p.demister, hvD, fv };
   const need = design(g);
   let Dfit = Math.max(Math.ceil(need.Dmin * 100) / 100, 0.1); while (design({ ...g, D: Dfit }).t < p.hold * 60 && Dfit < 6) Dfit = Math.round((Dfit + 0.01) * 100) / 100;
-  const D = EX.Dnew, Lv = EX.LD * D, A = Math.PI / 4 * D * D;                     // drawn vessel
-  const uv = need.Vv / (fv * A), treq = hvD * D / need.us, tact = Lv / uv, thold = A * (1 - fv) * Lv / need.QL;
-  return { g, need, Dfit, drawn: { uv, treq, tact, thold }, ok: { settle: tact >= treq, hold: thold >= p.hold * 60 } };
+  const D = p.D ?? EX.Dnew, Lv = EX.LD * D, A = Math.PI / 4 * D * D;              // vessel drawn
+  const uv = need.Vv / (fv * A), treq = hvD * D / need.us, tact = Lv / uv, thold = A * (1 - fv) * Lv / need.QL, vneed = hvD * D / tact;
+  return { g, need, Dfit, D, Lv, drawn: { uv, treq, tact, thold, use: treq / tact, vneed, dcut: dropCut(vneed) }, ok: { settle: tact >= treq, hold: thold >= p.hold * 60 } };
 }
+
+// Upright vessel for the same duty, sized as in §16.3.2 (Eq 16.7) without a pad; diameter rounded up to the next 0.05 m, heights from Fig 16.11
+export function upright(i = EX) {
+  const u_t = ut(i.rhoL, i.rhoV), us = i.factor * u_t, Vv = i.V / 3600 / i.rhoV, Dv = Math.sqrt(4 * Vv / (Math.PI * us)), D = Math.ceil(Dv * 20 - 1e-9) / 20, A = Math.PI / 4 * D * D;
+  const hL = i.L / 3600 / i.rhoL * i.hold * 60 / A, below = Math.max(D / 2, 0.6), above = Math.max(D, 1), H = hL + below + above, u = Vv / A;
+  return { us, Dv, D, hL, below, above, H, u, use: u / us, dcut: dropCut(u), mass: mass(D, H) };
+}
+
+// Liquid volumes in the drawn vessel (m³), level h above its bottom. 2:1 ellipsoidal heads: half an ellipsoid of revolution on its side
+export const LW = 0.75;                                                            // weir to the tangent line, m (visual)
+export const headVol = (D, h) => { const x = Math.min(Math.max(h / D, 0), 1); return Math.PI * D ** 3 / 24 * (3 * x * x - 2 * x ** 3); };
+export const cylVol = (D, L, h) => Math.PI / 4 * D * D * segFrac(h / D) * L;
+export const endVol = h => cylVol(EX.Dnew, LW, h) + headVol(EX.Dnew, h), allVol = h => cylVol(EX.Dnew, EX.LD * EX.Dnew, h) + 2 * headVol(EX.Dnew, h), mainVol = h => allVol(h) - endVol(h);
+export const QL0 = EX.L / 3600 / EX.rhoL, HEND = 0.30, HCREST = EX.Dnew / 2;       // feed; normal level beyond the weir (author's); crest of the weir
+export const levelOf = (f, V) => { let a = 0, b = EX.Dnew; for (let i = 0; i < 50; i++) { const m = (a + b) / 2; if (f(m) < V) a = m; else b = m; } return (a + b) / 2; };
+// Level control valve stuck open and passing k times the feed: seconds until the liquid at the outlet has gone, with and without a weir (the weir still sends the feed over)
+export const emptyWeir = (k = 2) => endVol(HEND) / (QL0 * (k - 1)), emptyOpen = (k = 2) => allVol(HCREST) / (QL0 * (k - 1));
+// Stuck shut for t seconds, starting from the normal levels with a weir
+export const fillWeir = t => { const V = endVol(HEND) + QL0 * t; if (V < endVol(HCREST)) return { main: HCREST, end: levelOf(endVol, V) }; const h = levelOf(allVol, mainVol(HCREST) + V); return { main: h, end: h }; };
+export const timeToEnd = h => (h <= HCREST ? endVol(h) - endVol(HEND) : allVol(h) - mainVol(HCREST) - endVol(HEND)) / QL0;
 
 export const EXPLAIN = {
   H11: ['Rounding: 4 × 0.92 = 3.68 m, printed 3.7 m.', 'การปัด: 4 × 0.92 = 3.68 m หนังสือพิมพ์ 3.7 m'],
   H12: ['Carries H11: the book multiplies by its rounded 3.7 m (0.332 × 3.7 = 1.228 m³, H12b); with 3.68 m the volume is 1.223 m³.', 'ผลจาก H11: หนังสือคูณด้วย 3.7 m ที่ปัดแล้ว (0.332 × 3.7 = 1.228 m³, H12b) ถ้าใช้ 3.68 m ได้ 1.223 m³'],
-  H13: ['Carries H11–H12: 1.223/0.002888 = 424 s; the book’s own 1.23/0.00289 gives 426 s (H13b). Both are about 7 minutes, below the 10 minutes required.', 'ผลจาก H11–H12: 1.223/0.002888 = 424 s ถ้าใช้ 1.23/0.00289 ของหนังสือได้ 426 s (H13b) ทั้งสองค่าราว 7 นาที ต่ำกว่า 10 นาทีที่ต้องการ'],
+  H13: ['Carries H11–H12: 1.223/0.002888 = 424 s; the book’s own 1.23/0.00289 gives 426 s (H13b). Both are about 7 minutes, below the 10 minutes required.', 'ผลจาก H11–H12: 1.223/0.002888 = 424 s ถ้าใช้ 1.23/0.00289 ของหนังสือได้ 426 s (H13b) ทั้งสองค่าประมาณ 7 นาที ต่ำกว่า 10 นาทีที่ต้องการ'],
 };
 
 export function testPoints() {
