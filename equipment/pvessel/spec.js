@@ -238,7 +238,7 @@ export default {
     'BP Pakistan Exploration &amp; Production. (2001). <i>Energy isolation</i> (PRO/SFTY/006, Rev. 3), p. 4.',
     'American Petroleum Institute. (1997). <i>Pressure vessel inspection code: Maintenance inspection, rating, repair, and alteration</i> (API 510, 8th ed., with addenda to 2001). 5.2, 6.5, 7.2.10.',
     'American Petroleum Institute. (2001). <i>Inspection of pressure vessels (towers, drums, reactors, heat exchangers, and condensers)</i> (API RP 572, 2nd ed.). 10.8.1–10.8.3, pp. 34–36.',
-    'American Society of Mechanical Engineers. (2007). <i>ASME boiler and pressure vessel code, Section VIII, Division 1: Rules for construction of pressure vessels</i>. UG-99, UG-100, pp. 74–75; UG-102, p. 80.',
+    'American Society of Mechanical Engineers. (2007). <i>ASME BPVC Section VIII, Division 1: Rules for construction of pressure vessels</i>. UG-99, UG-100, pp. 74–75; UG-102, p. 80.',
     '<i>Pressure vessels: The ASME code simplified</i>. (2004). McGraw-Hill (first author Ellenberger, from the data of the file; the title page was not in the copy read). Ch. 4, p. 126; ch. 5, pp. 147, 161–163.',
     'Occupational Safety and Health Administration. (2002). 29 CFR 1910.147 The control of hazardous energy (lockout/tagout), (d)(3)–(4), p. 493; (e)(1)–(3), p. 494.',
   ],

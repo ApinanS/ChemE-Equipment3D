@@ -144,7 +144,7 @@ export function createViewer(spec) {
   function views() {                 // one viewport, or two while comparing
     const W = stage.clientWidth, H = stage.clientHeight, f = freeArea();
     if (!whatif.comparing()) { const m = labels.margins(W, H); return [{ x: 0, y: 0, w: W, h: H, free: { x0: f.x0 + m.x, x1: f.x1 - m.x, y0: f.y0 + m.y, y1: f.y1 - m.y } }]; }
-    const pad = 46, wide = !spec.whatIf.stack && (f.x1 - f.x0) > (f.y1 - f.y0) * (spec.whatIf.tall ? 0.7 : 1.25);      // side by side only when each half stays wide enough; a tall machine fits a narrow half, a long one (stack) needs the full width
+    const pad = W < 700 ? 74 : 46, wide = !spec.whatIf.stack && (f.x1 - f.x0) > (f.y1 - f.y0) * (spec.whatIf.tall ? 0.7 : 1.25);      // side by side only when each half stays wide enough; a tall machine fits a narrow half, a long one (stack) needs the full width
     const cells = wide ? [[f.x0, f.y0, (f.x0 + f.x1) / 2, f.y1], [(f.x0 + f.x1) / 2, f.y0, f.x1, f.y1]] : [[f.x0, f.y0, f.x1, (f.y0 + f.y1) / 2], [f.x0, (f.y0 + f.y1) / 2, f.x1, f.y1]];
     return cells.map(([x0, y0, x1, y1]) => ({ x: x0, y: y0, w: x1 - x0, h: y1 - y0, free: { x0: 4, x1: x1 - x0 - 4, y0: Math.min(pad, (y1 - y0) * 0.3), y1: y1 - y0 - 4 } }));
   }
@@ -155,6 +155,7 @@ export function createViewer(spec) {
   function frame({ keepDir = false, smooth = false } = {}) {
     if (!stage.clientWidth || !stage.clientHeight) return;
     const focus = S.mode === 'whatif' ? spec.whatIf.focus : null;   // what-if zooms in on the parts where the effect shows
+    if (focus && spec.whatIf.onFit) spec.whatIf.onFit(api);   // a spec that scales its parts per scenario shows the largest one while the view is fitted
     const pts = [], all = new THREE.Box3(), dEx = S.explodeTarget - S.explode;
     const fb = S.mode === 'field' ? spec.fieldSteps[S.step]?.frame : null;   // a field step may frame a box [[x0, y0, z0], [x1, y1, z1]] so that small moves on a tall item can be seen
     if (fb) { all.set(new THREE.Vector3(...fb[0]), new THREE.Vector3(...fb[1])); for (const x of [all.min.x, all.max.x]) for (const y of [all.min.y, all.max.y]) for (const z of [all.min.z, all.max.z]) pts.push(new THREE.Vector3(x, y, z)); }
@@ -449,7 +450,7 @@ export function createViewer(spec) {
     if (two) { renderer.setViewport(0, 0, W, H); renderer.setScissorTest(false); renderer.setClearColor(scene.background, 1); renderer.clear(); renderer.setScissorTest(true); }
     vs.forEach((v, i) => {
       setProjection(v); whatif.show(i); setProjection(v);   // the shape of this view first, so that a spec can place its own labels to fit
-      if (two) { renderer.setViewport(v.x, H - v.y - v.h, v.w, v.h); renderer.setScissor(v.x, H - v.y - v.h, v.w, v.h); renderer.shadowMap.autoUpdate = i === 0; }
+      if (two) { renderer.setViewport(v.x, H - v.y - v.h, v.w, v.h); renderer.setScissor(v.x, H - v.y - v.h, v.w, v.h); renderer.shadowMap.autoUpdate = i === 0 || !!spec.whatIf.onFit; }
       renderer.render(scene, camera);
     });
     renderer.shadowMap.autoUpdate = true;

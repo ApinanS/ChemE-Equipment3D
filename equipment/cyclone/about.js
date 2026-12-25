@@ -107,7 +107,7 @@ export const proportions = [
 // ---------- About ----------
 export const NM = DEF.Q / 3600 * 273 / (273 + DEF.T);                                                 // Nm³/s at 0 °C and 1 atm
 export const COST = S => 35000 * (S / 10) ** 0.56;                                                    // Woods (2007), Appendix D, at CEPCI = 1000
-const ACFM = DEF.Q / 0.3048 ** 3 / 60, SEI = 3350.78 * (ACFM / 200) ** 0.6376, MULTI = 25000 * (NM / 10) ** 0.66;   // Seider et al. (2016) at CEPCI 567; Woods, multicyclones
+const ACFM = DEF.Q / 0.3048 ** 3 / 60, SEI = 3350.78 * 0.567 * (ACFM / 200) ** 0.6376, MULTI = 25000 * (NM / 10) ** 0.66;   // Seider et al. (2016) at CEPCI 567 (the Studio keeps the record on index 1000); Woods, multicyclones
 const r2 = v => n0(Math.round(v / 100) * 100), WD = T('Economics Studio (ผู้สอน) รายการ Woods (2007), Appendix D, § 5.2', 'Economics Studio (the instructor’s), record Woods (2007), Appendix D, § 5.2'), D0 = solve('q4'), SVR = [40, 100].map(x => x * D0.h.rho * 9.81 / 100), ONE = L({ N: 1, D: 0.84 }), TWO = L({ N: 2, Q: 2000 }), H2 = solve('q2');
 const by = (s, th, en) => T(thr(s).replace(TW.replace(' & ', ' และ '), TW) + '; ' + th, s + '; ' + en);
 export const about = {

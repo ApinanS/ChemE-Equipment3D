@@ -1,6 +1,6 @@
 {
  "name": "Equipment3D",
- "version": "1.26.0-about5",
+ "version": "1.27.0-about6",
  "license": {
   "code": "MIT",
   "content": "CC BY-NC 4.0"
@@ -66,7 +66,7 @@
     "total": 13
    },
    "thumb": "thumbs/pump.jpg",
-   "bytes": 946043
+   "bytes": 946149
   },
   {
    "key": "hx-aes",
@@ -98,7 +98,7 @@
     "total": 17
    },
    "thumb": "thumbs/hx-aes.jpg",
-   "bytes": 941481
+   "bytes": 941587
   },
   {
    "key": "tray-column",
@@ -130,7 +130,7 @@
     "total": 34
    },
    "thumb": "thumbs/tray-column.jpg",
-   "bytes": 1078323
+   "bytes": 1078429
   },
   {
    "key": "packed-column",
@@ -162,7 +162,7 @@
     "total": 41
    },
    "thumb": "thumbs/packed-column.jpg",
-   "bytes": 961921
+   "bytes": 962027
   },
   {
    "key": "vertical-separator",
@@ -194,7 +194,7 @@
     "total": 11
    },
    "thumb": "thumbs/vertical-separator.jpg",
-   "bytes": 917676
+   "bytes": 917782
   },
   {
    "key": "horizontal-separator",
@@ -226,7 +226,7 @@
     "total": 20
    },
    "thumb": "thumbs/horizontal-separator.jpg",
-   "bytes": 915490
+   "bytes": 915596
   },
   {
    "key": "decanter",
@@ -258,7 +258,7 @@
     "total": 21
    },
    "thumb": "thumbs/decanter.jpg",
-   "bytes": 945187
+   "bytes": 945293
   },
   {
    "key": "psa-adsorber",
@@ -290,7 +290,7 @@
     "total": 13
    },
    "thumb": "thumbs/psa-adsorber.jpg",
-   "bytes": 972382
+   "bytes": 972488
   },
   {
    "key": "jacketed-reactor",
@@ -322,7 +322,7 @@
     "total": 17
    },
    "thumb": "thumbs/jacketed-reactor.jpg",
-   "bytes": 1019697
+   "bytes": 1019803
   },
   {
    "key": "plate-hx",
@@ -354,7 +354,7 @@
     "total": 46
    },
    "thumb": "thumbs/plate-hx.jpg",
-   "bytes": 1140286
+   "bytes": 1140392
   },
   {
    "key": "air-cooler",
@@ -386,7 +386,7 @@
     "total": 48
    },
    "thumb": "thumbs/air-cooler.jpg",
-   "bytes": 1130384
+   "bytes": 1130490
   },
   {
    "key": "kettle-reboiler",
@@ -418,7 +418,7 @@
     "total": 29
    },
    "thumb": "thumbs/kettle-reboiler.jpg",
-   "bytes": 1062496
+   "bytes": 1062602
   },
   {
    "key": "thermosiphon-reboiler",
@@ -450,7 +450,7 @@
     "total": 65
    },
    "thumb": "thumbs/thermosiphon-reboiler.jpg",
-   "bytes": 1250377
+   "bytes": 1250484
   },
   {
    "key": "reverse-osmosis",
@@ -482,7 +482,7 @@
     "total": 29
    },
    "thumb": "thumbs/reverse-osmosis.jpg",
-   "bytes": 1171855
+   "bytes": 1171961
   },
   {
    "key": "cyclone",
@@ -514,7 +514,7 @@
     "total": 34
    },
    "thumb": "thumbs/cyclone.jpg",
-   "bytes": 1178552
+   "bytes": 1178663
   },
   {
    "key": "ion-exchange",
@@ -546,7 +546,7 @@
     "total": 13
    },
    "thumb": "thumbs/ion-exchange.jpg",
-   "bytes": 1078921
+   "bytes": 1079028
   },
   {
    "key": "liquid-extraction",
@@ -578,7 +578,7 @@
     "total": 69
    },
    "thumb": "thumbs/liquid-extraction.jpg",
-   "bytes": 1089168
+   "bytes": 1089274
   },
   {
    "key": "fixed-bed-reactor",
@@ -610,7 +610,7 @@
     "total": 58
    },
    "thumb": "thumbs/fixed-bed-reactor.jpg",
-   "bytes": 1092938
+   "bytes": 1093045
   },
   {
    "key": "falling-film-evaporator",
@@ -642,7 +642,7 @@
     "total": 26
    },
    "thumb": "thumbs/falling-film-evaporator.jpg",
-   "bytes": 1175334
+   "bytes": 1175440
   },
   {
    "key": "ball-mill",
@@ -674,7 +674,7 @@
     "total": 14
    },
    "thumb": "thumbs/ball-mill.jpg",
-   "bytes": 1146954
+   "bytes": 1147587
   },
   {
    "key": "shell-side-condenser",
@@ -706,7 +706,7 @@
     "total": 47
    },
    "thumb": "thumbs/shell-side-condenser.jpg",
-   "bytes": 1078501
+   "bytes": 1078607
   },
   {
    "key": "fermenter",
@@ -738,7 +738,7 @@
     "total": 47
    },
    "thumb": "thumbs/fermenter.jpg",
-   "bytes": 1074863
+   "bytes": 1074969
   },
   {
    "key": "control-valve",
@@ -770,7 +770,7 @@
     "total": 22
    },
    "thumb": "thumbs/control-valve.jpg",
-   "bytes": 1097316
+   "bytes": 1236076
   },
   {
    "key": "decanter-centrifuge",
@@ -802,7 +802,7 @@
     "total": 8
    },
    "thumb": "thumbs/decanter-centrifuge.jpg",
-   "bytes": 1166183
+   "bytes": 1166289
   },
   {
    "key": "pressure-vessel",
@@ -834,7 +834,7 @@
     "total": 49
    },
    "thumb": "thumbs/pressure-vessel.jpg",
-   "bytes": 1183637
+   "bytes": 1183715
   }
  ]
 }
