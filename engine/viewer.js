@@ -144,7 +144,7 @@ export function createViewer(spec) {
   function views() {                 // one viewport, or two while comparing
     const W = stage.clientWidth, H = stage.clientHeight, f = freeArea();
     if (!whatif.comparing()) { const m = labels.margins(W, H); return [{ x: 0, y: 0, w: W, h: H, free: { x0: f.x0 + m.x, x1: f.x1 - m.x, y0: f.y0 + m.y, y1: f.y1 - m.y } }]; }
-    const pad = 46, wide = (f.x1 - f.x0) > (f.y1 - f.y0) * 1.25;      // side by side only when each half stays wide enough
+    const pad = 46, wide = !spec.whatIf.stack && (f.x1 - f.x0) > (f.y1 - f.y0) * (spec.whatIf.tall ? 0.7 : 1.25);      // side by side only when each half stays wide enough; a tall machine fits a narrow half, a long one (stack) needs the full width
     const cells = wide ? [[f.x0, f.y0, (f.x0 + f.x1) / 2, f.y1], [(f.x0 + f.x1) / 2, f.y0, f.x1, f.y1]] : [[f.x0, f.y0, f.x1, (f.y0 + f.y1) / 2], [f.x0, (f.y0 + f.y1) / 2, f.x1, f.y1]];
     return cells.map(([x0, y0, x1, y1]) => ({ x: x0, y: y0, w: x1 - x0, h: y1 - y0, free: { x0: 4, x1: x1 - x0 - 4, y0: Math.min(pad, (y1 - y0) * 0.3), y1: y1 - y0 - 4 } }));
   }
@@ -237,7 +237,7 @@ export function createViewer(spec) {
   function button(key, fn, cls = '') { const b = el('button', 'eq-btn ' + cls); b.onclick = fn; bar.appendChild(b); btns[key] = b; return b; }
   if (spec.about) button('about', () => S.mode === 'about' ? exitMode() : enterAbout());
   button('play', () => { S.playing = !S.playing; refreshUI(); }, 'primary');
-  button('explode', () => { if (S.mode === 'field') exitMode(); S.explodeTarget = S.explodeTarget > 0.5 ? 0 : 1; if (!userMoved) frame({ keepDir: true, smooth: true }); refreshUI(); });
+  button('explode', () => { if (S.mode === 'field' || S.mode === 'whatif') exitMode(); S.explodeTarget = S.explodeTarget > 0.5 ? 0 : 1; if (!userMoved) frame({ keepDir: true, smooth: true }); refreshUI(); });
   button('field', () => S.mode === 'field' ? exitMode() : enterField());
   button('cut', () => { S.cut = !S.cut; applyCut(); refreshUI(); });
   if (spec.flowPaths) button('flow', () => { S.flow = !S.flow; flowGroup.visible = S.flow; refreshUI(); });
@@ -258,7 +258,7 @@ export function createViewer(spec) {
   menuItem('reset', () => frame()); menuItem('fps', () => { S.showFps = !S.showFps; fpsBox.classList.toggle('hidden', !S.showFps); });
   function menuItem(k, fn) { const b = el('button', 'eq-mi'); b.dataset.k = k; b.onclick = () => { toolsMenu.classList.add('hidden'); fn(); }; toolsMenu.appendChild(b); }
   const slider = el('input', 'eq-slider'); Object.assign(slider, { type: 'range', min: 0, max: 1, step: 0.01, value: 0 });
-  slider.oninput = () => { if (S.mode === 'field') exitMode(); S.explodeTarget = S.explode = +slider.value; };
+  slider.oninput = () => { if (S.mode === 'field' || S.mode === 'whatif') exitMode(); S.explodeTarget = S.explode = +slider.value; };
   foot.appendChild(slider);
   const hint = el('div', 'eq-hint'); foot.appendChild(hint);
 
@@ -420,7 +420,7 @@ export function createViewer(spec) {
 
   // ---------- flow particles ----------
   const flowGroup = new THREE.Group(); flowGroup.visible = false; scene.add(flowGroup);
-  const flowCurves = (spec.flowPaths ?? []).map(fp => ({ curve: new THREE.CatmullRomCurve3(fp.pts.map(v => new THREE.Vector3(...v))), color: fp.color, n: fp.n ?? 60 }));
+  const flowCurves = (spec.flowPaths ?? []).map(fp => ({ curve: new THREE.CatmullRomCurve3(fp.pts.map(v => new THREE.Vector3(...v))), color: fp.color, n: fp.n ?? 60, wi: fp.wi }));   // wi(point): where the path is drawn in What if
   const flowMeshes = flowCurves.map(fc => {
     const g = new THREE.SphereGeometry(spec.particleR ?? 0.006, 8, 6);
     const m = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ color: fc.color, transparent: true, opacity: 0.85, depthTest: false }), fc.n);
@@ -430,7 +430,7 @@ export function createViewer(spec) {
   function placeFlow(phase) {
     flowCurves.forEach((fc, k) => {
       const m = flowMeshes[k];
-      for (let i = 0; i < fc.n; i++) { const u = ((i / fc.n) + phase) % 1; dummy.position.copy(fc.curve.getPointAt(u)); dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix); }
+      for (let i = 0; i < fc.n; i++) { const u = ((i / fc.n) + phase) % 1; dummy.position.copy(fc.curve.getPointAt(u)); if (fc.wi && S.mode === 'whatif' && !fc.wi(dummy.position)) dummy.position.y = -99; dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix); }
       m.instanceMatrix.needsUpdate = true;
     });
   }
@@ -448,7 +448,7 @@ export function createViewer(spec) {
     const W = stage.clientWidth, H = stage.clientHeight, two = vs.length > 1;
     if (two) { renderer.setViewport(0, 0, W, H); renderer.setScissorTest(false); renderer.setClearColor(scene.background, 1); renderer.clear(); renderer.setScissorTest(true); }
     vs.forEach((v, i) => {
-      whatif.show(i); setProjection(v);
+      setProjection(v); whatif.show(i); setProjection(v);   // the shape of this view first, so that a spec can place its own labels to fit
       if (two) { renderer.setViewport(v.x, H - v.y - v.h, v.w, v.h); renderer.setScissor(v.x, H - v.y - v.h, v.w, v.h); renderer.shadowMap.autoUpdate = i === 0; }
       renderer.render(scene, camera);
     });
@@ -480,7 +480,7 @@ export function createViewer(spec) {
     info: () => ({ triangles: renderer.info.render.triangles, calls: renderer.info.render.calls, parts: parts.size, lang }),
     measureProportions, placeFlow, el, whatif, labels, stage, panel, openPanel, refreshUI, frame, resize, views, leaveField, srcLine, setGhost,
     ui: { enterWhatIf: (a, b) => whatif.enter(a, b), setLabels: v => labels.toggle(v), enterField, enterPerf, enterFaults, enterQuiz, enterParts, enterRefs, enterAbout, exitMode, select, setStep: i => { S.step = i; applyStep(); rerenderPanel(); },
-      setExplode: v => { S.explode = S.explodeTarget = v; if (!userMoved) { update(0); frame({ keepDir: true }); } }, setCut: v => { S.cut = v; applyCut(); refreshUI(); }, setFlow: v => { S.flow = v; flowGroup.visible = v; refreshUI(); },
+      setExplode: v => { S.explode = S.explodeTarget = v; refreshUI(); if (!userMoved) { update(0); frame({ keepDir: true }); } }, setCut: v => { S.cut = v; applyCut(); refreshUI(); }, setFlow: v => { S.flow = v; flowGroup.visible = v; refreshUI(); },
       setLang, quizAnswer, frame },
     testPoints: spec.testPoints, specId: spec.id };
   window.__eq = api;

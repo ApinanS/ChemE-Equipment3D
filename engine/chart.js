@@ -4,7 +4,7 @@ export function drawChart(canvas, o) {
   const W = canvas.clientWidth || 320, H = canvas.clientHeight || 220;
   canvas.width = W * dpr; canvas.height = H * dpr;
   const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-  const m = { l: o.ml ?? 44, r: o.y2 ? 40 : o.mr ?? 12, t: 24, b: 34 };
+  const m = { l: o.ml ?? 44, r: o.y2 ? (ticks(o.y2).some(v => fmt(v).length > 3) ? 54 : 44) : o.mr ?? 12, t: 24, b: 34 };
   const pw = W - m.l - m.r, ph = H - m.t - m.b;
   const X = x => m.l + (x - o.x[0]) / (o.x[1] - o.x[0]) * pw;
   const Y = (y, ax = o.y) => m.t + ph - (y - ax[0]) / (ax[1] - ax[0]) * ph;
@@ -17,7 +17,7 @@ export function drawChart(canvas, o) {
   g.strokeStyle = '#9ca3af'; g.strokeRect(m.l, m.t, pw, ph);
   g.textAlign = 'center'; g.fillStyle = '#111827'; g.fillText(o.xLabel ?? '', m.l + pw / 2, H - 4);
   g.save(); g.translate(11, m.t + ph / 2); g.rotate(-Math.PI / 2); g.fillText(o.yLabel ?? '', 0, 0); g.restore();
-  if (o.y2Label) { g.save(); g.translate(W - 6, m.t + ph / 2); g.rotate(Math.PI / 2); g.fillText(o.y2Label, 0, 0); g.restore(); }
+  if (o.y2Label) { g.save(); g.translate(W - 12, m.t + ph / 2); g.rotate(Math.PI / 2); g.fillText(o.y2Label, 0, 0); g.restore(); }
   g.save(); g.beginPath(); g.rect(m.l, m.t, pw, ph); g.clip();
   for (const s of o.series ?? []) {
     const ax = s.axis === 2 ? o.y2 : o.y; g.strokeStyle = s.color; g.lineWidth = s.width ?? 2; g.setLineDash(s.dash ?? []);

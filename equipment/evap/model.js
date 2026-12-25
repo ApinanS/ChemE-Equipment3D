@@ -56,7 +56,7 @@ export function wet(p) {                                                        
 }
 export const BOOK = { Q: 978, A: 32.6, W: 12000, P: 8000, q: 14456000, S: 15400, Skg: 6990, eco: 0.78, A1: 930, A1m: 86.4, kW: 4115.7, A2: 906, A2m: 84.2, d: [11.8, 14.7, 29.5], T: [96.2, 81.5], G: [0.191, 0.227], Re: [3638, 4324], y: [0.165, 0.172], h: [6554, 6832], cacl: 9.7 };
 export const EXPLAIN = {
-  E1: ['The book takes 40 % of the whole feed, although the text says 40 % of the water in it, and about 2,200 kJ/kg for boiling at 100 °C (steam table: 2,256). Both can be switched in the first tab.', 'หนังสือใช้ 40 % ของน้ำผลไม้ทั้งหมด แม้โจทย์เขียนว่า 40 % ของน้ำในนั้น และใช้ความร้อนแฝงราว 2,200 kJ/kg ที่ 100 °C (ตารางไอน้ำให้ 2,256) สลับทั้งสองค่าได้ในแท็บแรก'],
+  E1: ['The book takes 40 % of the whole feed, although the text says 40 % of the water in it, and about 2,200 kJ/kg for boiling at 100 °C (steam table: 2,256). Both can be switched in the first tab.', 'หนังสือใช้ 40 % ของน้ำผลไม้ทั้งหมด แม้โจทย์เขียนว่า 40 % ของน้ำในนั้น และใช้ความร้อนแฝงประมาณ 2,200 kJ/kg ที่ 100 °C (ตารางไอน้ำให้ 2,256) สลับทั้งสองค่าได้ในแท็บแรก'],
   N2: ['The enthalpies and the boiling point of the solution are the book’s own chart readings and are used as inputs.', 'ค่าเอนทัลปีและจุดเดือดของสารละลายเป็นค่าที่หนังสืออ่านจากกราฟเอง ที่นี่ใช้เป็นข้อมูลเข้า'],
   N9: ['The book prints 4,115.7 kW; the conversion of its own Btu/h gives 4,113.6 kW.', 'หนังสือพิมพ์ 4,115.7 kW แต่แปลงหน่วยจาก Btu/h ของหนังสือเองได้ 4,113.6 kW'],
   C3: ['Read from the digitized Fig. 19.39 at a Prandtl number of 1.27, between the lines for 1 and 5.', 'อ่านจาก Fig. 19.39 ที่แปลงเป็นตัวเลข ที่ค่า Prandtl 1.27 ระหว่างเส้น 1 กับ 5'],

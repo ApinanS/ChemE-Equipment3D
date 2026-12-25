@@ -46,12 +46,13 @@ export function createWhatIf({ spec, S, stage, api, L, lang }) {
     comparing, current: () => [A, B], cases: () => W ? W.groups.flatMap(g => g.cases.map(c => c.id)) : [],
     enter(a, b) {
       if (!W) return; const a0 = api(); a0.leaveField(); a0.setHighlight([]); a0.setGhost(null); S.selected = null;
+      if (S.mode !== 'whatif') { S.mode = 'view'; S.view = null; if (spec.onFrame) spec.onFrame(a0, 0); }   // a spec that opened the cutaway for the mode before puts it back first, so that the state saved below is the reader's own
       const all = W.groups.flatMap(g => g.cases.map(c => c.id)); A = all.includes(a) ? a : A ?? all[0]; B = all.includes(b) && b !== A && groupOf(b) === groupOf(A) ? b : null;
-      saved = { cut: S.cut, flow: S.flow }; S.mode = 'whatif'; S.explodeTarget = S.explode = 0; a0.ui.setCut(true); a0.ui.setFlow(true);
+      if (S.mode !== 'whatif') saved = { cut: S.cut, flow: S.flow }; S.mode = 'whatif'; S.explodeTarget = S.explode = 0; a0.ui.setCut(true); a0.ui.setFlow(true);
       a0.openPanel(render); refit(); a0.refreshUI();
     },
     leave() {
-      if (S.mode !== 'whatif') return; S.mode = 'view'; S.view = null; tags(); const a0 = api();
+      if (S.mode !== 'whatif') return; S.mode = 'view'; S.view = null; tags(); const a0 = api(); if (spec.onFrame) spec.onFrame(a0, 0);   // the spec restores its own state before the engine does
       a0.ui.setCut(saved.cut); a0.ui.setFlow(saved.flow); a0.resize(); a0.frame({ keepDir: true });
     },
     advance(dt) { if (!S.playing) return; (B ? [0, 1] : [0]).forEach(i => { const r = state(i); ang[i] += dt * 6 * r.speed; ph[i] += dt * 0.12 * r.flow; }); },

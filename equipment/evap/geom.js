@@ -10,7 +10,7 @@ export { plain, boxG, rev, ring, cY, cZ, cX, ringZ, rX, tube, at, group, blindG,
 
 export const RT = GEO.od / 2, RTI = RT - GEO.tw, PT = GEO.pitch, RS = 0.235, TS = 0.008, RV = GEO.Dsep / 2, RC = GEO.Dcol / 2;     // tube, pitch, steam chest, separator, collar
 export const Y = { suc: 0.60, out: 0.92, t0: 1.25, lev: 1.55, col: 1.98, m0: 2.40, m1: 2.52, vap: 2.96, sc: 3.20, ts0: 3.22, ts1: 3.25, ut0: 8.85, ut1: 8.88, pl: 9.03, liq: 9.27, ch: 9.40, cr: 9.62, pf: 8.12 };   // suction, separator outlet, tangent, level, collar end, mesh, vapour nozzle, closure, tubesheets, distributor plate, liquid on it, top flange, crown, platform
-export const RCH = 0.262, XR = 0.98, ZR = -0.36, XS = 1.78, YSN = 7.90, YSB = 3.05, YSE = 2.25, XSV = 2.30, YRI = 9.20;            // top chamber; riser; steam: downcomer, nozzle, blind, elbow, valve; juice inlet
+export const RCH = 0.262, XR = 0.98, ZR = -0.36, XS = 1.78, YSN = 7.90, YSB = 3.05, YSE = 2.25, XSV = 2.30, YRI = 9.15;            // top chamber; riser; steam: downcomer, nozzle, blind, elbow, valve; juice inlet
 export const XK = 1.36, YK = 3.38, YKB = 2.45, YKV = 1.80, YA = 3.62, XAB = -0.86, XAV = -1.30;                                    // condensate: line, nozzle, blind, valve; air vent
 export const XVB = -0.98, XVV = -1.50, XC = -2.75, RVN = 0.15;                                                                     // vapour line: blind, valve, condenser, bore
 export const YP = 1.12, XPB = 1.40, XPV = 1.95, XJB = -0.62, XF = -1.10, XW = -1.50, XCL = -1.90, YH = 0.98, XBV = 0.78, YBV = 2.96, YD = 0.33;   // product; juice header: blind, feed, water, cleaning; vacuum break; drain
@@ -35,7 +35,8 @@ export const bafGeo = T3 => plain([4.65, 6.05, 7.45].map((y, k) => { const s = n
 
 // ---------- top chamber, distributor, head ----------
 export const chamGeo = T3 => plain([ring(T3, RCH, RCH + 0.008, Y.ut1, Y.ch, 0, 0, 56), ring(T3, RCH + 0.008, 0.335, Y.ch - 0.022, Y.ch, 0, 0, 56), ring(T3, RCH + 0.008, 0.315, Y.ut1, Y.ut1 + 0.018, 0, 0, 56), ring(T3, RCH - 0.022, RCH, Y.pl - 0.012, Y.pl - 0.0005, 0, 0, 48), cZ(T3, 0.034, -0.40, -RCH, 0, YRI, 20), ringZ(T3, 0.034, 0.075, -0.40, -0.386, 0, YRI)]);
-export function plateGeo(T3) { const s = new T3.Shape(); s.absarc(0, 0, RCH - 0.003, 0, 2 * Math.PI); HOLES.forEach(([x, z]) => { const h = new T3.Path(); h.absarc(x, -z, 0.003175, 0, 2 * Math.PI, true); s.holes.push(h); }); const g = new T3.ExtrudeGeometry(s, { depth: 0.0095, bevelEnabled: false, curveSegments: 24 }); g.rotateX(-Math.PI / 2); return plain([g, ...[-1, 1].map(k => box(T3, 0.012, 0.05, 0.012, [k * 0.236, 0.030, 0])), ...[-1, 1].map(k => box(T3, 0.012, 0.012, 0.05, [k * 0.236, 0.055, 0]))]); }   // drawn about its own height
+export function plateGeo(T3) { const s = new T3.Shape(); s.absarc(0, 0, RCH - 0.003, 0, 2 * Math.PI); HOLES.forEach(([x, z]) => { const h = new T3.Path(); h.absarc(x, -z, 0.003175, 0, 2 * Math.PI, true); s.holes.push(h); }); const g = new T3.ExtrudeGeometry(s, { depth: 0.0095, bevelEnabled: false, curveSegments: 24 }); g.rotateX(-Math.PI / 2); return plain([g]); }   // drawn about its own height
+export const plateLugs = T3 => plain([...[-1, 1].map(k => box(T3, 0.012, 0.05, 0.012, [k * 0.236, 0.030, 0])), ...[-1, 1].map(k => box(T3, 0.012, 0.012, 0.05, [k * 0.236, 0.055, 0]))]);
 export const headGeo = T3 => { const p = [], q = [], n = 16, d = Y.cr - Y.ch - 0.022; for (let i = 0; i <= n; i++) { const a = i / n * Math.PI / 2; p.push([RCH * Math.cos(a), Y.ch + 0.022 + (d - 0.008) * Math.sin(a)]); q.push([(RCH + 0.008) * Math.cos(a), Y.ch + 0.022 + d * Math.sin(a)]); } return plain([rev(T3, [...p, ...q.reverse(), p[0]].reverse(), 0, 0, 56), ring(T3, RCH, 0.335, Y.ch + 0.002, Y.ch + 0.024, 0, 0, 56), ring(T3, 0.012, 0.022, Y.cr - 0.004, Y.cr + 0.07, 0, 0, 14), cY(T3, 0.05, Y.cr + 0.06, Y.cr + 0.075, 0, 0, 20)]); };
 export const headBolts = T3 => plain(bY(T3, 0.312, Y.ch - 0.045, Y.ch + 0.048, 20));
 export const gasketGeo = T3 => ring(T3, RCH + 0.004, 0.292, Y.ch - 0.0005, Y.ch + 0.0035, 0, 0, 56);
@@ -44,7 +45,8 @@ export const poolGeo = (T3, y0, y1, r) => cY(T3, r, y0, y1, 0, 0, 40);
 export const jetsGeo = T3 => plain(HOLES.map(([x, z]) => cY(T3, 0.0030, Y.ut1 + 0.010, Y.pl, x, z, 8)));
 
 // ---------- separator ----------
-export const sepGeo = T3 => plain([ring(T3, RV, RV + 0.006, Y.t0, Y.vap - RVN - 0.005, 0, 0, 64), ring(T3, RV, RV + 0.006, Y.vap - RVN - 0.005, Y.vap + RVN + 0.005, 0, 0, 56, 3 * Math.PI / 2 + 0.29, 2 * Math.PI - 0.58), ring(T3, RV, RV + 0.006, Y.vap + RVN + 0.005, Y.sc, 0, 0, 64), rev(T3, [[0.05, Y.out], [0.056, Y.out], [RV + 0.006, Y.t0], [RV, Y.t0], [0.05, Y.out]], 0, 0, 64), ring(T3, RC, RV + 0.006, Y.sc - 0.010, Y.sc, 0, 0, 64), ring(T3, RC, 0.305, Y.sc, Y.ts0, 0, 0, 48),
+export const sepGeo = T3 => plain([ring(T3, RV, RV + 0.006, Y.t0, Y.vap - RVN - 0.005, 0, 0, 64), ring(T3, RV, RV + 0.006, Y.vap - RVN - 0.005, Y.vap + RVN + 0.005, 0, 0, 56, 3 * Math.PI / 2 + 0.29, 2 * Math.PI - 0.58), ring(T3, RV, RV + 0.006, Y.vap + RVN + 0.005, Y.sc, 0, 0, 64), rev(T3, [[0.05, Y.out], [0.056, Y.out], [RV + 0.006, Y.t0], [RV, Y.t0], [0.05, Y.out]], 0, 0, 64), ring(T3, RC, RV + 0.006, Y.sc - 0.010, Y.sc, 0, 0, 64)]);
+export const sepFix = T3 => plain([ring(T3, RC, 0.305, Y.sc, Y.ts0, 0, 0, 48),
   rX(T3, RVN, RVN + 0.006, -0.76, -RV + 0.04, Y.vap, 0, 36), cX(T3, 0.022, RV - 0.005, 0.62, YBV, 0, 16), ring(T3, 0.045, 0.050, Y.out - 0.08, Y.out, 0, 0, 24), ...flY(T3, 0.05, Y.out - 0.09, 0),
   ...[0.79, 2.36, 3.93, 5.50].flatMap(a => { const x = 0.60 * Math.sin(a), z = 0.60 * Math.cos(a); return [box(T3, 0.075, 1.62, 0.075, [x, 0.81, z]), box(T3, 0.19, 0.02, 0.19, [x, 0.01, z])]; })]);
 export const collarGeo = T3 => ring(T3, RC, RC + 0.005, Y.col, Y.sc - 0.010, 0, 0, 56);
@@ -87,18 +89,26 @@ export const GAU = [[-0.40, 4.10, 0.10, 'chest'], [-0.58, 2.30, 0.30, 'sep']];
 export const gaugeGeo = T3 => ({ body: plain([...GAU.map(([x, y, z]) => cZ(T3, 0.085, z - 0.03, z + 0.03, x, y, 30)), tube(T3, [[-RS, 4.0, 0], [-0.40, 4.0, 0], [-0.40, 4.04, 0.08]], 0.010, 8), tube(T3, [[-0.52, 2.20, 0.18], [-0.58, 2.20, 0.28], [-0.58, 2.24, 0.29]], 0.010, 8)]), face: plain(GAU.map(([x, y, z]) => cZ(T3, 0.074, z + 0.03, z + 0.033, x, y, 30))) });
 
 // ---------- structure, field equipment ----------
+const LX = -0.80;   // middle of the ladder
 export const structGeo = T3 => { const y = Y.pf, x0 = -1.30, x1 = 0.86, z0 = -1.05, z1 = 0.95, g = [], s = new T3.Shape(); s.moveTo(x0, -z0); s.lineTo(x1, -z0); s.lineTo(x1, -z1); s.lineTo(x0, -z1); s.closePath(); const h = new T3.Path(); h.absarc(0, 0, 0.31, 0, 2 * Math.PI, true); s.holes.push(h); const e = new T3.ExtrudeGeometry(s, { depth: 0.03, bevelEnabled: false }); e.rotateX(-Math.PI / 2); e.translate(0, y, 0); g.push(e);
   for (const x of [x0 + 0.05, x1 - 0.05]) { g.push(box(T3, 0.09, y, 0.09, [x, y / 2, z0 + 0.05]), box(T3, 0.06, 0.07, z1 - z0, [x, y - 0.035, (z0 + z1) / 2])); g.push(tube(T3, [[x, y - 1.2, z0 + 0.05], [x, y - 0.05, z1 - 0.25]], 0.022, 8)); }
   for (const yy of [2.6, 5.2]) g.push(box(T3, x1 - x0, 0.07, 0.07, [(x0 + x1) / 2, yy, z0 + 0.05]));
-  for (const [a, b] of [[[x0, z0], [x1, z0]], [[x0, z0], [x0, z1]], [[x1, z0], [x1, z1]], [[x0, z1], [x1, z1]]]) for (const q of [0.55, 1.05]) g.push(tube(T3, [[a[0], y + q, a[1]], [b[0], y + q, b[1]]], 0.014, 8));
-  for (const [x, z] of [[x0, z0], [x1, z0], [x0, z1], [x1, z1], [-0.22, z1], [-0.22, z0]]) g.push(cY(T3, 0.016, y, y + 1.07, x, z, 8));
-  for (const x of [-1.02, -0.62]) g.push(cY(T3, 0.018, 0, y + 1.0, x, z0 - 0.16, 8)); for (let k = 0; k < 26; k++) g.push(cX(T3, 0.010, -1.02, -0.62, 0.3 + k * 0.3, z0 - 0.16, 6));
+  for (const [a, b] of [[[x0, z0], [x1, z0]], [[x0, z0], [x0, z1]], [[x1, z0], [x1, z1]], [[x0, z1], [x1, z1]]]) for (const q of z0 === a[1] && z0 === b[1] ? [] : [0.55, 1.10]) g.push(tube(T3, [[a[0], y + q, a[1]], [b[0], y + q, b[1]]], 0.014, 8));
+  for (const [x, z] of [[x0, z0], [x1, z0], [x0, z1], [x1, z1], [-0.22, z1], [LX - 0.26, z0], [LX + 0.26, z0], [0.10, z0]]) g.push(cY(T3, 0.016, y, y + 1.11, x, z, 8));
+  for (const [a, b] of [[x0, LX - 0.26], [LX + 0.26, x1]]) for (const q of [0.55, 1.10]) g.push(tube(T3, [[a, y + q, z0], [b, y + q, z0]], 0.014, 8));   // back rail, open at the ladder
+  for (const q of [0.55, 1.10]) g.push(tube(T3, [[LX - 0.26, y + q, z0], [LX - 0.13, y + q - 0.045, z0], [LX, y + q - 0.06, z0], [LX + 0.13, y + q - 0.045, z0], [LX + 0.26, y + q, z0]], 0.008, 6));   // two chains across the opening
+  const zl = z0 - 0.20, yt = y + 1.10, n = 27, w = 0.225, c0 = 2.30;   // ladder: 27 equal rung spaces, the last rung level with the platform; cage from 2.3 m, open towards the platform
+  for (const x of [LX - w, LX + w]) { g.push(cY(T3, 0.018, 0, yt, x, zl, 8)); for (const yy of [2.6, 5.2, y - 0.035]) g.push(box(T3, 0.03, 0.05, 0.20 + (yy < 7 ? 0.05 : 0), [x, yy, z0 - 0.10 + (yy < 7 ? 0.025 : 0)])); }
+  for (let k = 1; k <= n; k++) g.push(cX(T3, 0.010, LX - w, LX + w, k * (y + 0.03) / n, zl, 6));
+  for (let i = 0; i <= 7; i++) g.push(tube(T3, Array.from({ length: 13 }, (_, q) => [LX + 0.36 * Math.cos(Math.PI * q / 12), c0 + (yt - c0) * i / 7, zl - 0.70 * Math.sin(Math.PI * q / 12)]), 0.012, 6));
+  for (let i = 0; i <= 7; i++) for (const s_ of [-1, 1]) g.push(cX(T3, 0.012, LX + s_ * (s_ < 0 ? 0.36 : w), LX + s_ * (s_ < 0 ? w : 0.36), c0 + (yt - c0) * i / 7, zl, 6));
+  for (let i = 1; i < 8; i++) { const a = Math.PI * i / 8; g.push(box(T3, 0.03, yt - c0, 0.008, [LX + 0.36 * Math.cos(a), (c0 + yt) / 2, zl - 0.70 * Math.sin(a)])); }
   g.push(cY(T3, 0.035, y, 10.35, -0.62, -0.42, 14), cY(T3, 0.045, 10.28, 10.42, -0.62, -0.42, 16)); return plain(g); };
 export const davitArm = T3 => cX(T3, 0.028, 0, Math.hypot(0.62, 0.42), 0, 0, 12);
 export const rinseHose = T3 => plain([tube(T3, [[1.45, 0.03, 1.25], [1.05, 0.04, 1.35], [0.80, 0.95, 1.22], [0.52, 1.72, 0.98], [0.30, 1.96, 0.64]], 0.014, 8)]);   // the davit stands on the platform behind the head
 export const barrGeo = T3 => { const c = [[-2.3, 1.75], [2.7, 1.75], [2.7, 0.75], [-2.3, 0.75]], g = []; c.forEach(([x, z]) => g.push(cY(T3, 0.025, 0, 1.02, x, z, 10), cY(T3, 0.12, 0, 0.03, x, z, 16))); [[0, 1], [1, 2], [0, 3]].forEach(([a, b]) => [0.6, 0.98].forEach(y => g.push(tube(T3, [[c[a][0], y, c[a][1]], [c[b][0], y, c[b][1]]], 0.012, 6)))); return plain(g); };
 export const LNX = 0.0635, lanceGeo = T3 => plain([cY(T3, 0.0065, 0, 6.6, 0, 0, 10), cY(T3, 0.015, -0.04, 0.03, 0, 0, 12)]);         // lance drawn from its nozzle at y = 0
-export const lanceHose = T3 => plain([tube(T3, [[0.45, Y.pf + 0.03, 0.75], [0.70, Y.pf + 0.03, 0.60], [0.95, 7.0, 1.05], [1.0, 3.5, 1.15], [1.15, 0.35, 1.30], [1.45, 0.30, 1.35]], 0.016, 8)]);
+export const lanceHose = T3 => plain([tube(T3, [[0.40, Y.pf + 0.06, 0.75], [0.24, Y.pf + 0.06, 0.66], [0.22, 8.70, 0.52], [0.42, 9.10, 0.55]], 0.012, 8), tube(T3, [[0.50, Y.pf + 0.05, 0.75], [0.70, Y.pf + 0.05, 0.62], [0.90, Y.pf + 0.05, 0.62], [0.97, 8.0, 0.68], [0.97, 7.0, 1.05], [1.0, 3.5, 1.15], [1.15, 0.35, 1.30], [1.45, 0.30, 1.35]], 0.016, 8)]);
 export const jetPump = T3 => plain([box(T3, 0.80, 0.42, 0.45, [1.85, 0.40, 1.38]), ...[-1, 1].flatMap(s => [-1, 1].map(q => cZ(T3, 0.10, 1.38 + q * 0.20 - 0.03, 1.38 + q * 0.20 + 0.03, 1.85 + s * 0.28, 0.10, 18))), cX(T3, 0.07, 1.6, 2.1, 0.70, 1.38, 18)]);
 export const pedalGeo = T3 => plain([box(T3, 0.16, 0.05, 0.11, [0.45, Y.pf + 0.055, 0.75]), box(T3, 0.10, 0.012, 0.09, [0.44, Y.pf + 0.095, 0.75])]);
 export const hoseGeo = T3 => plain([tube(T3, [[0, 0.10, 0], [0.05, 0.04, 0.25], [0.35, 0.03, 0.55]], 0.024, 10), ring(T3, 0.10, 0.16, 0.0, 0.012, 0.42, 0.60, 28), cY(T3, 0.10, 0.0, 0.006, 0.42, 0.60, 24)]);

@@ -74,7 +74,7 @@ export const EXPLAIN = {
   T36: CHAIN, T40: ['Chart reading. Fig 19.53 gives 0.241 here; the book reads 0.23.', 'การอ่านกราฟ Fig 19.53 ให้ 0.241 ที่จุดนี้ หนังสืออ่านได้ 0.23'], T41: CHAIN,
   T43: ['Two small causes add up: the chart gives 3.25 × 10⁻³ against 3.2 × 10⁻³ (1.5 %), and the book’s Reynolds number carries the rounded 0.34 m/s (0.8 %).', 'เกิดจากสาเหตุเล็ก ๆ สองข้อรวมกัน กราฟให้ 3.25 × 10⁻³ เทียบกับ 3.2 × 10⁻³ (1.5 %) และ Reynolds number ของหนังสือใช้ 0.34 m/s ที่ปัดแล้ว (0.8 %)'], T45: CHAIN, T46: CHAIN,
   T47: ['The book finds ΔT = 158.8 − 120 = 38.8 °C but divides by 38.3.', 'หนังสือหา ΔT = 158.8 − 120 = 38.8 °C แต่ตอนหารใช้ 38.3'],
-  S3: ['Chart reading. The author’s digitized Fig 19.55 gives about 25,800 between the lines of Tr 0.6 and 0.7; the book reads 25,000.', 'การอ่านกราฟ ค่าที่ผู้จัดทำอ่านจาก Fig 19.55 ระหว่างเส้น Tr 0.6 กับ 0.7 ได้ราว 25,800 หนังสืออ่านได้ 25,000'],
+  S3: ['Chart reading. The author’s digitized Fig 19.55 gives about 25,800 between the lines of Tr 0.6 and 0.7; the book reads 25,000.', 'การอ่านกราฟ ค่าที่ผู้จัดทำอ่านจาก Fig 19.55 ระหว่างเส้น Tr 0.6 กับ 0.7 ได้ประมาณ 25,800 หนังสืออ่านได้ 25,000'],
   S9: RND('0.313 m, written as 0.31.', 'ได้ 0.313 m เขียนเป็น 0.31'),
 };
 export function testPoints() {
