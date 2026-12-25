@@ -27,6 +27,7 @@ const EQUIPMENT = [
   ['fermenter', 'equipment/ferm/entry.js', 'Stirred Fed-Batch Fermenter — Equipment3D'],
   ['control-valve', 'equipment/cvalve/entry.js', 'Globe Control Valve — Equipment3D'],
   ['decanter-centrifuge', 'equipment/dcent/entry.js', 'Decanter (Scroll) Centrifuge — Equipment3D'],
+  ['pressure-vessel', 'equipment/pvessel/entry.js', 'Pressure Vessel (Tall Column on a Skirt) — Equipment3D'],
 ];
 async function one(id, entry, out, title) {
   const r = await build({ entryPoints: [entry], bundle: true, format: 'iife', minify: true, write: false, legalComments: 'eof',

@@ -1,6 +1,6 @@
 {
  "name": "Equipment3D",
- "version": "1.22.0-d2",
+ "version": "1.23.0-f1",
  "license": {
   "code": "MIT",
   "content": "CC BY-NC 4.0"
@@ -803,6 +803,38 @@
    },
    "thumb": "thumbs/decanter-centrifuge.jpg",
    "bytes": 1027282
+  },
+  {
+   "key": "pressure-vessel",
+   "group": "momentum",
+   "file": "pressure-vessel.html",
+   "specId": "pressure-vessel",
+   "kicker": {
+    "th": "Equipment3D · ถังความดัน",
+    "en": "Equipment3D · Pressure vessel"
+   },
+   "title": {
+    "th": "Pressure Vessel (Tall Column on a Skirt)",
+    "en": "Pressure Vessel (Tall Column on a Skirt)"
+   },
+   "subtitle": {
+    "th": "โมเดลเชิงสอน: หอกลั่นสูง 50 m เส้นผ่านศูนย์กลาง 2 m บน skirt สูง 3 m วาดตามมาตราส่วนจาก Towler & Sinnott Ex 14.2 และ 14.3 · ความหนาเปลือกถัง skirt และหัวถัง เทียบกับ Ex 14.1, 14.2 และ 14.3",
+    "en": "Teaching model: a 50 m distillation column of 2 m diameter on a 3 m skirt, drawn to scale from Towler & Sinnott Ex 14.2 and 14.3 · shell thickness, skirt and heads checked against Ex 14.1, 14.2 and 14.3"
+   },
+   "anchor": {
+    "th": "Towler & Sinnott (2022) Ex 14.1, 14.2, 14.3 · API 510 (1997) · API RP 572 (2001) · BP Hazards of Water (2004) · Kister (1990) · 29 CFR 1910.147",
+    "en": "Towler & Sinnott (2022) Ex 14.1, 14.2, 14.3 · API 510 (1997) · API RP 572 (2001) · BP Hazards of Water (2004) · Kister (1990) · 29 CFR 1910.147"
+   },
+   "parts": 27,
+   "steps": 12,
+   "faults": 6,
+   "quiz": 10,
+   "check": {
+    "pass": 41,
+    "total": 49
+   },
+   "thumb": "thumbs/pressure-vessel.jpg",
+   "bytes": 1156723
   }
  ]
 }

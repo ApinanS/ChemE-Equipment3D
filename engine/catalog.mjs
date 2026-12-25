@@ -26,16 +26,17 @@ const ITEMS = [   // key = file stem used by decks: equipment3d/<key>.html
   { key: 'fermenter', group: 'reaction', spec: 'equipment/ferm/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 15.6, Fig. 15.53 · Paul et al. (2004) · 29 CFR 1910.146', en: 'Towler & Sinnott (2022) Ex 15.6, Fig. 15.53 · Paul et al. (2004) · 29 CFR 1910.146' } },
   { key: 'control-valve', group: 'momentum', spec: 'equipment/cvalve/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 20.13 · Emerson (2019) Control Valve Handbook §5.8.4 · 29 CFR 1910.147', en: 'Towler & Sinnott (2022) Ex 20.13 · Emerson (2019) Control Valve Handbook §5.8.4 · 29 CFR 1910.147' } },
   { key: 'decanter-centrifuge', group: 'momentum', spec: 'equipment/dcent/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 18.3 · Perry’s (2008) Section 18 · Alfa Laval (2020) · 29 CFR 1910.147', en: 'Towler & Sinnott (2022) Ex 18.3 · Perry’s (2008) Section 18 · Alfa Laval (2020) · 29 CFR 1910.147' } },
+  { key: 'pressure-vessel', group: 'momentum', spec: 'equipment/pvessel/spec.js', anchor: { th: 'Towler & Sinnott (2022) Ex 14.1, 14.2, 14.3 · API 510 (1997) · API RP 572 (2001) · BP Hazards of Water (2004) · Kister (1990) · 29 CFR 1910.147', en: 'Towler & Sinnott (2022) Ex 14.1, 14.2, 14.3 · API 510 (1997) · API RP 572 (2001) · BP Hazards of Water (2004) · Kister (1990) · 29 CFR 1910.147' } },
 ];
 // Catalogue groups by unit operation. An item that touches more than one goes where its main duty lies (the reason is in `why`).
 const GROUPS = [
   { id: 'heat', th: 'หน่วยปฏิบัติการถ่ายเทความร้อน', en: 'Heat transfer operation units' },
   { id: 'mass', th: 'หน่วยปฏิบัติการถ่ายเทมวล', en: 'Mass transfer operation units' },
   { id: 'momentum', th: 'หน่วยปฏิบัติการถ่ายเทโมเมนตัม', en: 'Momentum transfer operation units',
-    why: { th: 'กลุ่มนี้รวมการไหลของของไหล (ปั๊ม วาล์วควบคุม) การแยกเฟสเชิงกลด้วยการตกตะกอนหรือแรงหนีศูนย์กลาง (ถังแยก decanter cyclone เครื่องเหวี่ยงแยก) และการลดขนาดของแข็ง (ball mill) ซึ่งเป็นปฏิบัติการเชิงกลที่ไม่มีกลุ่มของตัวเอง', en: 'This group holds fluid flow (pump, control valve), mechanical phase separation by settling or centrifugal force (separators, decanter, cyclone, centrifuge) and size reduction (ball mill), a mechanical operation with no group of its own.' } },
+    why: { th: 'กลุ่มนี้รวมการไหลของของไหล (ปั๊ม วาล์วควบคุม) การแยกเฟสเชิงกลด้วยการตกตะกอนหรือแรงหนีศูนย์กลาง (ถังแยก decanter cyclone เครื่องเหวี่ยงแยก) การลดขนาดของแข็ง (ball mill) และถังความดัน (pressure vessel) ซึ่งเป็นงานเชิงกลที่ไม่มีกลุ่มของตัวเอง', en: 'This group holds fluid flow (pump, control valve), mechanical phase separation by settling or centrifugal force (separators, decanter, cyclone, centrifuge) size reduction (ball mill) and the pressure vessel, mechanical subjects with no group of their own.' } },
   { id: 'reaction', th: 'หน่วยปฏิกิริยา', en: 'Reaction units' },
 ];
-const VERSION = '1.22.0-d2';
+const VERSION = '1.23.0-f1';
 const items = [];
 for (const it of ITEMS) {
   const out = `/tmp/cat_${it.key}.mjs`;
