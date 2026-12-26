@@ -40,7 +40,7 @@ const RND = (en, th) => ['Rounding in the book. ' + en, 'หนังสือ�
 export const EXPLAIN = {
   K6: RND('681 kW with U = 1000 gives 11.52 m², that is 25.5 tubes; the book writes 25 and then uses 26.', '681 kW กับ U = 1000 ได้ 11.52 m² คือ 25.5 ท่อ หนังสือเขียน 25 แล้วใช้จริง 26'),
   K6b: RND('Its own 11.5 m² divided by the area of one U-tube is 25.4.', '11.5 m² ของหนังสือหารด้วยพื้นที่ต่อท่อได้ 25.4'),
-  K9: ['Passes. The book assumed 1000 and finds 1341, 34 % more, and lets the design stand. The second part of the Live tab shows what this extra coefficient does.', 'ผ่าน หนังสือสมมติ 1000 แล้วได้ 1341 สูงกว่าราว 34 % และยังใช้แบบเดิม ส่วนที่สองของแท็บ Live แสดงผลของ U ที่เกินมานี้'],
+  K9: ['Passes. The book assumed 1000 and finds 1341, 34 % more, and lets the design stand. The second part of the Live tab shows what this extra coefficient does.', 'ผ่าน หนังสือสมมติ 1000 แล้วได้ 1341 สูงกว่าประมาณ 34 % และยังใช้แบบเดิม ส่วนที่สองของแท็บ Live แสดงผลของ U ที่เกินมานี้'],
   K12: ['Passes. A comparison only: laboratory data for butane, extrapolated by the book, give a coefficient more than three times higher, so 4855 is on the safe side.', 'ผ่าน เป็นค่าเทียบเท่านั้น ข้อมูลทดลองของบิวเทนซึ่งหนังสือต่อเส้นออกไป สูงกว่าสามเท่า ค่า 4855 จึงอยู่ข้างปลอดภัย'],
   K15: RND('It rounds 283 down to 280 before taking 70 %.', 'ปัด 283 ลงเป็น 280 ก่อนคูณ 0.7'),
   K18: ['The book reads 0.8 m from its sketch. The geometry of an 840 mm shell with 500 mm of liquid gives 0.825 m.', 'หนังสืออ่าน 0.8 m จากภาพร่าง เรขาคณิตของ shell 840 mm ที่ระดับ 500 mm ให้ 0.825 m'],

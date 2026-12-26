@@ -57,7 +57,7 @@ export const EXPLAIN = {
 export function testPoints() {
   const d = book(), b = bookChain(), t = 0.005, c = 0.02;
   const P = [
-    ['A1', 'Methane in the product gas', 'มีเทนในแก๊สผลิตภัณฑ์', d.cP, 0.054, 'kmol/h', t],
+    ['A1', 'Methane in the product gas', 'มีเทนในก๊าซผลิตภัณฑ์', d.cP, 0.054, 'kmol/h', t],
     ['A2', 'Methane mole fraction in the off-gas', 'สัดส่วนโมลมีเทนใน off-gas', d.yO, 0.870, '–', t],
     ['A3', 'Methane partial pressure in the feed', 'ความดันย่อยมีเทนในสายป้อน', d.p1, 10, 'atm', t],
     ['A4', 'Methane partial pressure in the off-gas', 'ความดันย่อยมีเทนใน off-gas', d.p2, 1.74, 'atm', t],

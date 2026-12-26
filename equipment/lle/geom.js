@@ -23,20 +23,27 @@ export const DEPTH = 0.10, dishAt = r => DEPTH * Math.sqrt(Math.max(0, 1 - (r / 
 
 // ---------- stage 1, the one shown in detail ----------
 const da = 0.17;
-export const mixGeo = T3 => plain([ring(T3, RM, RM + 0.006, YM, YS - 0.041, XM, 0, 56), ring(T3, RM, RM + 0.006, YS - 0.041, YS + 0.041, XM, 0, 56, Math.PI / 2 + da, 2 * Math.PI - 2 * da), ring(T3, RM, RM + 0.006, YS + 0.041, YT, XM, 0, 56), plate(T3, RM + 0.006, YM - 0.012, 0.012, XM, 0, [[XF - XM, RP], [XE2 - XM, RP]]), ring(T3, RM + 0.006, RM + 0.045, YT - 0.014, YT, XM, 0, 56),
+export const mixWall = T3 => plain([ring(T3, RM, RM + 0.006, YM, YS - 0.041, XM, 0, 56), ring(T3, RM, RM + 0.006, YS - 0.041, YS + 0.041, XM, 0, 56, Math.PI / 2 + da, 2 * Math.PI - 2 * da), ring(T3, RM, RM + 0.006, YS + 0.041, YT, XM, 0, 56)]);   // the straight wall alone, so that the real proportions are measured on it
+export const mixGeo = T3 => plain([plate(T3, RM + 0.006, YM - 0.012, 0.012, XM, 0, [[XF - XM, RP], [XE2 - XM, RP]]), ring(T3, RM + 0.006, RM + 0.045, YT - 0.014, YT, XM, 0, 56),
   rX(T3, 0.041, 0.046, XM + RM * 0.985, -0.775, YS, 0, 32), rX(T3, 0.046, 0.080, -0.789, -0.775, YS, 0, 32), ...[0.6, 2.54, 3.74, 5.68].map(a => boxG(T3, 0.035, YM - 0.01, 0.035, [XM + (RM - 0.01) * Math.sin(a), (YM - 0.01) / 2, (RM - 0.01) * Math.cos(a)]))]);
 export const lidGeo = T3 => plain([ring(T3, 0.014, RM + 0.045, YT + 0.002, YT + 0.016, XM, 0, 56), ...boltsY(T3, RM + 0.026, YT - 0.024, YT + 0.026, 16, XM), ring(T3, 0.014, 0.055, YT + 0.016, YT + 0.10, XM, 0, 32), ring(T3, 0.055, 0.075, YT + 0.016, YT + 0.028, XM, 0, 32)]);
 export const driveGeo = (T3, x = XM, z = 0) => plain([...[-1, 1].map(s => boxG(T3, 0.014, 0.17, 0.10, [x + s * 0.075, YT + 0.10, z])), boxG(T3, 0.20, 0.014, 0.20, [x, YT + 0.192, z]), cY(T3, 0.085, YT + 0.20, YT + 0.46, x, z, 28), ...Array.from({ length: 14 }, (_, k) => { const a = k / 14 * 2 * Math.PI, g = boxG(T3, 0.006, 0.22, 0.014, [0, YT + 0.33, 0.088]); g.rotateY(a); g.translate(x, 0, z); return g; }), cY(T3, 0.090, YT + 0.46, YT + 0.50, x, z, 28), boxG(T3, 0.09, 0.08, 0.05, [x, YT + 0.34, z + 0.115])]);
 export function rotorGeo(T3) {                                                                                     // about its own axis at the origin, height as built
   const h = 0.2 * DI, w = 0.25 * DI, rd = 0.375 * DI, g = [cY(T3, 0.010, YI - 0.02, YT + 0.20, 0, 0, 16), cY(T3, 0.020, YI - 0.022, YI + 0.022, 0, 0, 20), cY(T3, rd, YI - 0.002, YI + 0.002, 0, 0, 36), cY(T3, 0.026, YT + 0.105, YT + 0.165, 0, 0, 20), boxG(T3, 0.060, 0.022, 0.012, [0, YT + 0.135, 0])];
-  for (let k = 0; k < 6; k++) { const b = boxG(T3, w, h, 0.003, [DI / 2 - w / 2, YI, 0]); b.rotateY(k * Math.PI / 3 + 0.2); g.push(b); } return plain(g);
+  for (let k = 1; k < 6; k++) { const b = boxG(T3, w, h, 0.003, [DI / 2 - w / 2, YI, 0]); b.rotateY(k * Math.PI / 3); g.push(b); } return plain(g);
 }
+export const bladeGeo = T3 => plain([boxG(T3, 0.25 * DI, 0.2 * DI, 0.003, [DI / 2 - 0.125 * DI, YI, 0])]);   // the first blade, left along x so that it can be measured
+export const SPIN = { o: null };                                                                                   // the rotating group, so that the proportions are measured with it standing still
 export const spoolGeo = T3 => plain([rX(T3, 0.041, 0.046, -0.771, -0.144, YS, 0, 32), rX(T3, 0.046, 0.080, -0.771, -0.757, YS, 0, 32), rX(T3, 0.046, 0.080, -0.158, -0.144, YS, 0, 32), ...boltsX(T3, 0.063, -0.798, -0.748, 8, YS), ...boltsX(T3, 0.063, -0.167, -0.117, 8, YS)]);
 export const headGeo = T3 => plain([rX(T3, 0.041, RS + 0.055, -0.024, -0.004, YS, 0, 56), rX(T3, 0.041, 0.046, -0.140, -0.024, YS, 0, 32), rX(T3, 0.046, 0.080, -0.140, -0.126, YS, 0, 32), ...boltsX(T3, RS + 0.032, -0.036, 0.034, 20, YS), ...[-1, 1].map(s => boxG(T3, 0.012, 0.04, 0.012, [-0.045, YS + 0.17, s * 0.06])), boxG(T3, 0.012, 0.012, 0.132, [-0.065, YS + 0.17, 0])]);
+export function shellBore(T3) {                                                                                    // the straight shell alone, so that the real proportions are measured on it
+  const ro = RS + TW_, d = Math.asin(RP / RS), P = Math.PI;
+  return plain([rX(T3, RS, ro, 0, XH - RP, YS, 0, 64), arcX(T3, RS, ro, XH - RP, XH + RP, YS, P / 2 + d, 2 * P - 2 * d, 60), rX(T3, RS, ro, XH + RP, LS, YS, 0, 64)]);
+}
 export function shellGeo(T3) {                                                                                     // open at the heavy outlet (bottom) and, in the dished end, at the light outlet (top) and the rag nozzle (centre)
   const ro = RS + TW_, d = Math.asin(RP / RS), P = Math.PI, dish = (r0, r1, a, b, n = 6) => { const i = [], o = []; for (let k = 0; k <= n; k++) { const r = r0 + (r1 - r0) * k / n; i.push([r, LS + dishAt(r)]); o.push([r1 === RS && k === n ? ro : r, LS + dishAt(r) + (k === n && r1 === RS ? 0 : TW_)]); } const g = new T3.LatheGeometry([...i, ...o.reverse(), i[0]].map(p => new T3.Vector2(...p)), 56, a, b); g.rotateZ(-P / 2); g.translate(0, YS, 0); return g; };
   const rl = Z1 - YS, dl = 0.024, dd = 0.13;
-  return plain([rX(T3, RS, ro, 0, XH - RP, YS, 0, 64), arcX(T3, RS, ro, XH - RP, XH + RP, YS, P / 2 + d, 2 * P - 2 * d, 60), rX(T3, RS, ro, XH + RP, LS, YS, 0, 64), rX(T3, ro, RS + 0.055, 0, 0.020, YS, 0, 64),
+  return plain([rX(T3, ro, RS + 0.055, 0, 0.020, YS, 0, 64),
     dish(0.013, rl - dl, 0, 2 * P), dish(rl - dl, rl + dl, -P / 2 + dd, 2 * P - 2 * dd), dish(rl + dl, RS, 0, 2 * P, 8), ...[0.42, 1.50].flatMap(x => [boxG(T3, 0.10, 0.14, 0.40, [x, YB - 0.055, 0]), ...[-1, 1].map(s => boxG(T3, 0.05, YB - 0.12, 0.05, [x, (YB - 0.12) / 2, s * 0.17]))])]);
 }
 export const railGeo = T3 => plain([-1, 1].map(s => boxG(T3, 0.62, 0.008, 0.012, [0.32, YB + 0.044, s * 0.128])));

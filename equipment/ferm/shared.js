@@ -3,8 +3,9 @@ import * as M from './model.js';
 import { mat, cylY, ringY, at, group, mergeGeometries } from '../../engine/geo.js';
 
 export { at, group, cylY, ringY };
-export const T = (th, en) => ({ th, en });
-export const same = s => T(s, s);
+const thr = s => typeof s === 'string' ? s.replace(/ & /g, ' และ ') : s;          // Thai text joins names with "และ", not "&"
+export const T = (th, en) => ({ th: thr(th), en });
+export const same = s => T(s.replace(/ and /g, ' และ ').replace(/ & /g, ' และ '), s);
 export const TW = 'Towler & Sinnott (2022), ', PA = 'Paul et al. (2004), ', KI = 'Kister (1990), ', BS = 'BP Hazards of Steam (2004), ', OS = '29 CFR 1910.147', EN = '29 CFR 1910.146';
 export const TS_ = p => same(TW + p), VIS = T('เชิงภาพทั้งหมด', 'All visual'), OWN = T('คำอธิบายทั่วไปของผู้จัดทำ', 'General description by the author');
 export const E = M.EX, DEF = M.DEF, BOOK = M.book(), LIVE0 = M.live(DEF);

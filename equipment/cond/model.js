@@ -84,16 +84,16 @@ export function live(p = DEF) {
 
 const RND = (en, th) => ['Rounding in the book. ' + en, 'หนังสือปัดเลข ' + th];
 export const EXPLAIN = {
-  C4: ['Passes. The book reads 0.92 from Fig. 19.19; Eq 19.8, which the figure plots, gives 0.910. The points that follow from it (C5, C6, C8, C19, C20) carry this 1 % and are judged as chart readings; their “b” points use the book’s 16 °C.', 'ผ่าน หนังสืออ่าน 0.92 จาก Fig. 19.19 ส่วนสมการ 19.8 ซึ่งเป็นที่มาของกราฟให้ 0.910 จุดที่ต่อจากค่านี้ (C5, C6, C8, C19, C20) จึงต่างราว 1 % และตัดสินแบบค่าที่อ่านจากกราฟ จุด “b” ใช้ 16 °C ของหนังสือ'],
-  C7: ['Arithmetic slip in the book: π × 0.020 × 4.88 = 0.3066 m², printed as 0.305.', 'หนังสือคิดเลขคลาด π × 0.020 × 4.88 = 0.3066 m² แต่พิมพ์ 0.305'],
+  C4: ['Passes. The book reads 0.92 from Fig. 19.19; Eq 19.8, which the figure plots, gives 0.910. The points that follow from it (C5, C6, C8, C19, C20) carry this 1 % and are judged as chart readings; their “b” points use the book’s 16 °C.', 'ผ่าน หนังสืออ่าน 0.92 จาก Fig. 19.19 ส่วนสมการ 19.8 ซึ่งเป็นที่มาของกราฟให้ 0.910 จุดที่ต่อจากค่านี้ (C5, C6, C8, C19, C20) จึงต่างประมาณ 1 % และตัดสินแบบค่าที่อ่านจากกราฟ จุด “b” ใช้ 16 °C ของหนังสือ'],
+  C7: ['Arithmetic slip in the book: π × 0.020 × 4.88 = 0.3066 m², printed as 0.305.', 'หนังสือคำนวณคลาดเคลื่อน π × 0.020 × 4.88 = 0.3066 m² แต่พิมพ์ 0.305'],
   C11: RND('(52.5 + 42.0)/2 = 47.25, written as 47.', '(52.5 + 42.0)/2 = 47.25 เขียนเป็น 47'),
   C13: RND('12.5/(4.88 × 992) = 2.58 × 10⁻³, written as 2.6 × 10⁻³.', '12.5/(4.88 × 992) = 2.58 × 10⁻³ เขียนเป็น 2.6 × 10⁻³'),
-  C26: ['Slip in the book. Its own Eq 19.2 with its own 1447 and 7097 gives 794, not 773 (see C26b). The first trial, same equation, gives the printed 786 (C18b). A likely cause: the first trial’s 1375 with the new 7097 gives 772. The conclusion still holds: 794 is above the assumed 750.', 'หนังสือพิมพ์คลาด สมการ 19.2 ของหนังสือเองกับค่า 1447 และ 7097 ให้ 794 ไม่ใช่ 773 (ดู C26b) รอบแรกซึ่งใช้สมการเดียวกันได้ 786 ตรงกับที่พิมพ์ (C18b) สาเหตุที่น่าจะเป็นคือใช้ 1375 ของรอบแรกกับ 7097 ค่าใหม่ ซึ่งให้ 772 ข้อสรุปยังเหมือนเดิม เพราะ 794 สูงกว่าค่าสมมติ 750'],
+  C26: ['Slip in the book. Its own Eq 19.2 with its own 1447 and 7097 gives 794, not 773 (see C26b). The first trial, same equation, gives the printed 786 (C18b). A likely cause: the first trial’s 1375 with the new 7097 gives 772. The conclusion still holds: 794 is above the assumed 750.', 'ค่าที่หนังสือพิมพ์คลาดเคลื่อน เพราะสมการ 19.2 ของหนังสือเองกับค่า 1447 และ 7097 ให้ 794 ไม่ใช่ 773 (ดู C26b) รอบแรกซึ่งใช้สมการเดียวกันได้ 786 ตรงกับที่พิมพ์ (C18b) สาเหตุที่น่าจะเป็นคือใช้ 1375 ของรอบแรกกับ 7097 ค่าใหม่ ซึ่งให้ 772 ข้อสรุปยังเหมือนเดิม เพราะ 794 สูงกว่าค่าสมมติ 750'],
   C26b: ['1/U = 1/1447 + 1/6000 + 0.020 ln(20/16.8)/(2 × 50) + (20/16.8)/6000 + (20/16.8)/7097 gives U = 794. The printed 773 does not follow from the line above it.', '1/U = 1/1447 + 1/6000 + 0.020 ln(20/16.8)/(2 × 50) + (20/16.8)/6000 + (20/16.8)/7097 ได้ U = 794 ค่า 773 ที่พิมพ์ไม่ตรงกับบรรทัดก่อนหน้า'],
   C27: ['Passes. The book cites “Fig. 19.10” for the clearance; in this edition the clearance chart is Fig. 19.12 (p. 836). The pull-through line gives 95.6 mm at 1,035 mm.', 'ผ่าน หนังสืออ้าง “Fig. 19.10” สำหรับระยะห่าง แต่ในฉบับนี้กราฟระยะห่างคือ Fig. 19.12 (หน้า 836) เส้น pull-through ให้ 95.6 mm ที่ 1,035 mm'],
   C35: ['Passes as a chart reading. See C35b for the book’s own line.', 'ผ่านในฐานะค่าที่อ่านจากกราฟ ดู C35b สำหรับบรรทัดของหนังสือเอง'],
-  C35b: ['Arithmetic in the book: ½ × 8 × 0.022 × (1130/19.8) × (4.88/1.130) × 19.5 × 2.51²/2 = 1332 N/m², printed as 1322. Still 1.3 kPa.', 'หนังสือคิดเลขคลาด ½ × 8 × 0.022 × (1130/19.8) × (4.88/1.130) × 19.5 × 2.51²/2 = 1332 N/m² แต่พิมพ์ 1322 ยังคงเป็น 1.3 kPa'],
-  C37: ['The book reads 3.5 × 10⁻³ from Fig. 19.24 at Re = 44,208. The curve of that figure, digitized from the page, gives 3.3 × 10⁻³, about 6 % lower. The same curve reproduces the reading of Ex 19.3 within 2 %.', 'หนังสืออ่าน 3.5 × 10⁻³ จาก Fig. 19.24 ที่ Re = 44,208 เส้นกราฟของรูปนั้นซึ่งถอดค่าจากหน้าหนังสือให้ 3.3 × 10⁻³ ต่ำกว่าราว 6 % เส้นเดียวกันนี้ให้ค่าตรงกับที่ Ex 19.3 อ่านไว้ภายใน 2 %'],
+  C35b: ['Arithmetic in the book: ½ × 8 × 0.022 × (1130/19.8) × (4.88/1.130) × 19.5 × 2.51²/2 = 1332 N/m², printed as 1322. Still 1.3 kPa.', 'หนังสือคำนวณคลาดเคลื่อน ½ × 8 × 0.022 × (1130/19.8) × (4.88/1.130) × 19.5 × 2.51²/2 = 1332 N/m² แต่พิมพ์ 1322 เมื่อปัดแล้วยังได้ 1.3 kPa เท่ากัน'],
+  C37: ['The book reads 3.5 × 10⁻³ from Fig. 19.24 at Re = 44,208. The curve of that figure, digitized from the page, gives 3.3 × 10⁻³, about 6 % lower. The same curve reproduces the reading of Ex 19.3 within 2 %.', 'หนังสืออ่าน 3.5 × 10⁻³ จาก Fig. 19.24 ที่ Re = 44,208 เส้นกราฟของรูปนั้นซึ่งถอดค่าจากหน้าหนังสือให้ 3.3 × 10⁻³ ต่ำกว่าประมาณ 6 % เส้นเดียวกันนี้ให้ค่าตรงกับที่ Ex 19.3 อ่านไว้ภายใน 2 %'],
   C38: ['Follows from C37: with 3.3 × 10⁻³ the pressure drop is 51 kPa instead of 53 kPa. With the book’s 3.5 × 10⁻³ the printed value is reproduced (C38b).', 'เป็นผลจาก C37 เมื่อใช้ 3.3 × 10⁻³ ความดันลดเป็น 51 kPa แทน 53 kPa ถ้าใช้ 3.5 × 10⁻³ ของหนังสือจะได้ค่าที่พิมพ์ (C38b)'],
 };
 export function testPoints() {
@@ -112,9 +112,9 @@ export function testPoints() {
     ['C8b', 'Number of tubes, first trial' + b, 'จำนวนท่อ ลองครั้งแรก' + bt, 303 / 0.305, 992, '–', t],
     ['C9', 'Bundle diameter for 992 tubes', 'เส้นผ่านศูนย์กลาง bundle ของ 992 ท่อ', d.p1.Db * 1e3, 954, 'mm', t],
     ['C10', 'Tube wall temperature', 'อุณหภูมิผนังท่อ', d.Tw, 42.0, '°C', t],
-    ['C11', 'Mean condensate temperature', 'อุณหภูมิเฉลี่ยของฟิล์มคอนเดนเสท', d.Tc, 47, '°C', t],
+    ['C11', 'Mean condensate temperature', 'อุณหภูมิเฉลี่ยของฟิล์มของเหลวควบแน่น', d.Tc, 47, '°C', t],
     ['C12', 'Vapour density', 'ความหนาแน่นไอ', d.p1.rv, 19.5, 'kg/m³', t],
-    ['C13', 'Tube loading, 992 tubes', 'ภาระคอนเดนเสทต่อความยาวท่อ 992 ท่อ', d.p1.Gh * 1e3, 2.6, 'g/s·m', t],
+    ['C13', 'Tube loading, 992 tubes', 'ภาระของเหลวควบแน่นต่อความยาวท่อ 992 ท่อ', d.p1.Gh * 1e3, 2.6, 'g/s·m', t],
     ['C14', 'Condensing coefficient, 992 tubes', 'สัมประสิทธิ์การควบแน่น 992 ท่อ', d.p1.hc, 1375, W2, t],
     ['C14b', 'Condensing coefficient, 992 tubes' + b, 'สัมประสิทธิ์การควบแน่น 992 ท่อ' + bt, 0.95 * 0.13 * (551 * (551 - 19.5) * 9.81 / (0.16e-3 * 2.6e-3)) ** (1 / 3) * 25 ** (-1 / 6), 1375, W2, t],
     ['C15', 'Tube cross-section per pass, 992 tubes', 'พื้นที่หน้าตัดท่อต่อ pass 992 ท่อ', d.p1.At, 0.055, 'm²', t],
@@ -127,7 +127,7 @@ export function testPoints() {
     ['C20', 'Number of tubes, second trial', 'จำนวนท่อ ลองครั้งที่สอง', d.n2, 1194, '–', r],
     ['C20b', 'Number of tubes, second trial' + b, 'จำนวนท่อ ลองครั้งที่สอง' + bt, 364 / 0.305, 1194, '–', t],
     ['C21', 'Bundle diameter for 1,194 tubes', 'เส้นผ่านศูนย์กลาง bundle ของ 1,194 ท่อ', d.p2.Db * 1e3, 1035, 'mm', t],
-    ['C22', 'Tube loading, 1,194 tubes', 'ภาระคอนเดนเสทต่อความยาวท่อ 1,194 ท่อ', d.p2.Gh * 1e3, 2.15, 'g/s·m', t],
+    ['C22', 'Tube loading, 1,194 tubes', 'ภาระของเหลวควบแน่นต่อความยาวท่อ 1,194 ท่อ', d.p2.Gh * 1e3, 2.15, 'g/s·m', t],
     ['C23', 'Condensing coefficient, 1,194 tubes', 'สัมประสิทธิ์การควบแน่น 1,194 ท่อ', d.p2.hc, 1447, W2, t],
     ['C24', 'Water velocity, 1,194 tubes', 'ความเร็วน้ำในท่อ 1,194 ท่อ', d.p2.ut, 1.59, 'm/s', t],
     ['C25', 'Water-side coefficient, 1,194 tubes', 'สัมประสิทธิ์ฝั่งน้ำ 1,194 ท่อ', d.p2.hi, 7097, W2, t],

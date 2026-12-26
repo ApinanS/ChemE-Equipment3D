@@ -78,6 +78,7 @@ body.embed .eq-seg-b{padding:3px 7px;font-size:11.5px}
 .eq-wh{background:#f3f4f6;border-radius:8px;padding:8px 11px;margin:8px 0}.eq-wh h3{margin-top:2px}
 .eq-kv.cmp td{text-align:right}.eq-kv.cmp td:first-child{text-align:left}.eq-kv.cmp th{font-size:12px;text-align:right;padding:3px 4px}
 .eq-kv.cmp th.a{color:#b3312a}.eq-kv.cmp th.b{color:#2563eb}
+.eq-kv.cmp{table-layout:fixed}.eq-kv.cmp td:first-child{width:40%}.eq-kv.cmp .eq-badge{display:inline-block;max-width:100%;white-space:normal;text-align:right;border-radius:10px}
 .eq-btn:focus-visible,.eq-label:focus-visible,.eq-case:focus-visible{outline:2px solid #2563eb;outline-offset:1px}
 .eq-stage.narrow .eq-hint{display:none}
 

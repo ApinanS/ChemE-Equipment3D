@@ -1,6 +1,6 @@
 {
  "name": "Equipment3D",
- "version": "1.28.0-about7",
+ "version": "1.29.0-about8",
  "license": {
   "code": "MIT",
   "content": "CC BY-NC 4.0"
@@ -66,7 +66,7 @@
     "total": 13
    },
    "thumb": "thumbs/pump.jpg",
-   "bytes": 1056031
+   "bytes": 1056531
   },
   {
    "key": "hx-aes",
@@ -98,7 +98,7 @@
     "total": 17
    },
    "thumb": "thumbs/hx-aes.jpg",
-   "bytes": 1185301
+   "bytes": 1185801
   },
   {
    "key": "tray-column",
@@ -130,7 +130,7 @@
     "total": 34
    },
    "thumb": "thumbs/tray-column.jpg",
-   "bytes": 1078441
+   "bytes": 1078941
   },
   {
    "key": "packed-column",
@@ -162,7 +162,7 @@
     "total": 41
    },
    "thumb": "thumbs/packed-column.jpg",
-   "bytes": 1162610
+   "bytes": 1163110
   },
   {
    "key": "vertical-separator",
@@ -194,7 +194,7 @@
     "total": 14
    },
    "thumb": "thumbs/vertical-separator.jpg",
-   "bytes": 1116110
+   "bytes": 1116610
   },
   {
    "key": "horizontal-separator",
@@ -226,7 +226,7 @@
     "total": 20
    },
    "thumb": "thumbs/horizontal-separator.jpg",
-   "bytes": 1134077
+   "bytes": 1134577
   },
   {
    "key": "decanter",
@@ -258,7 +258,7 @@
     "total": 21
    },
    "thumb": "thumbs/decanter.jpg",
-   "bytes": 1144572
+   "bytes": 1145072
   },
   {
    "key": "psa-adsorber",
@@ -274,7 +274,7 @@
     "en": "Pressure Swing Adsorption Vessel"
    },
    "subtitle": {
-    "th": "โมเดลเชิงสอน: ขนาดตาม Towler & Sinnott Ex 16.1 (แยกมีเทน 40 % ออกจากแก๊สผสมไฮโดรเจน 1000 kmol/h ด้วย zeolite 5A สี่ถัง 2.74 × 11.0 m) · ถัง A ละเอียด อีกสามถังแบบย่อ",
+    "th": "โมเดลเชิงสอน: ขนาดตาม Towler & Sinnott Ex 16.1 (แยกมีเทน 40 % ออกจากก๊าซผสมไฮโดรเจน 1000 kmol/h ด้วย zeolite 5A สี่ถัง 2.74 × 11.0 m) · ถัง A ละเอียด อีกสามถังแบบย่อ",
     "en": "Teaching composite: sizes from Towler & Sinnott Ex 16.1 (40 % methane removed from 1000 kmol/h of hydrogen-rich gas on zeolite 5A, four vessels 2.74 × 11.0 m) · vessel A in detail, the other three simplified"
    },
    "anchor": {
@@ -290,7 +290,7 @@
     "total": 13
    },
    "thumb": "thumbs/psa-adsorber.jpg",
-   "bytes": 972500
+   "bytes": 1105941
   },
   {
    "key": "jacketed-reactor",
@@ -322,7 +322,7 @@
     "total": 17
    },
    "thumb": "thumbs/jacketed-reactor.jpg",
-   "bytes": 1019815
+   "bytes": 1150829
   },
   {
    "key": "plate-hx",
@@ -354,7 +354,7 @@
     "total": 46
    },
    "thumb": "thumbs/plate-hx.jpg",
-   "bytes": 1140404
+   "bytes": 1140904
   },
   {
    "key": "air-cooler",
@@ -386,7 +386,7 @@
     "total": 48
    },
    "thumb": "thumbs/air-cooler.jpg",
-   "bytes": 1130502
+   "bytes": 1131002
   },
   {
    "key": "kettle-reboiler",
@@ -418,7 +418,7 @@
     "total": 29
    },
    "thumb": "thumbs/kettle-reboiler.jpg",
-   "bytes": 1062614
+   "bytes": 1181959
   },
   {
    "key": "thermosiphon-reboiler",
@@ -450,7 +450,7 @@
     "total": 65
    },
    "thumb": "thumbs/thermosiphon-reboiler.jpg",
-   "bytes": 1250496
+   "bytes": 1250996
   },
   {
    "key": "reverse-osmosis",
@@ -482,7 +482,7 @@
     "total": 29
    },
    "thumb": "thumbs/reverse-osmosis.jpg",
-   "bytes": 1171973
+   "bytes": 1172473
   },
   {
    "key": "cyclone",
@@ -514,7 +514,7 @@
     "total": 34
    },
    "thumb": "thumbs/cyclone.jpg",
-   "bytes": 1178675
+   "bytes": 1179175
   },
   {
    "key": "ion-exchange",
@@ -546,7 +546,7 @@
     "total": 13
    },
    "thumb": "thumbs/ion-exchange.jpg",
-   "bytes": 1079040
+   "bytes": 1220766
   },
   {
    "key": "liquid-extraction",
@@ -578,7 +578,7 @@
     "total": 69
    },
    "thumb": "thumbs/liquid-extraction.jpg",
-   "bytes": 1089286
+   "bytes": 1236200
   },
   {
    "key": "fixed-bed-reactor",
@@ -594,7 +594,7 @@
     "en": "Fixed-Bed Reactor"
    },
    "subtitle": {
-    "th": "โมเดลเชิงสอน: Towler & Sinnott Ex 15.4 (benzene เป็น cyclohexane 200,000 t/y ที่ 50 bar ตัวเลขสมมติโดยหนังสือ) · หกชั้นในถังเดียว 2.44 × 9.1 m · เติมไฮโดรเจนเย็นระหว่างชั้น",
+    "th": "โมเดลเชิงสอน: Towler และ Sinnott Ex 15.4 (benzene เป็น cyclohexane 200,000 t/y ที่ 50 bar ตัวเลขสมมติโดยหนังสือ) · หกชั้นในถังเดียว 2.44 × 9.1 m · เติมไฮโดรเจนเย็นระหว่างชั้น",
     "en": "Teaching composite: Towler & Sinnott Ex 15.4 (benzene to cyclohexane, 200,000 t/y at 50 bar; the book calls its numbers fictitious) · six beds in one vessel of 2.44 × 9.1 m · cold hydrogen between the beds"
    },
    "anchor": {
@@ -610,7 +610,7 @@
     "total": 58
    },
    "thumb": "thumbs/fixed-bed-reactor.jpg",
-   "bytes": 1093057
+   "bytes": 1226313
   },
   {
    "key": "falling-film-evaporator",
@@ -642,7 +642,7 @@
     "total": 26
    },
    "thumb": "thumbs/falling-film-evaporator.jpg",
-   "bytes": 1175452
+   "bytes": 1175952
   },
   {
    "key": "ball-mill",
@@ -674,7 +674,7 @@
     "total": 14
    },
    "thumb": "thumbs/ball-mill.jpg",
-   "bytes": 1147599
+   "bytes": 1148099
   },
   {
    "key": "shell-side-condenser",
@@ -690,7 +690,7 @@
     "en": "Shell-Side Condenser (Horizontal)"
    },
    "subtitle": {
-    "th": "โมเดลเชิงสอน: งาน ท่อ และขนาด shell ตาม Towler & Sinnott Ex 19.7 (ควบแน่นไอไฮโดรคาร์บอนเบา 45,000 kg/h ที่ 10 bar ด้วยน้ำหล่อเย็น 30 °C ท่อ 1,194 ท่อ สี่ pass) · ชื่อชิ้นส่วนตาม TEMA แบบ AET",
+    "th": "โมเดลเชิงสอน: งาน ท่อ และขนาด shell ตาม Towler & Sinnott Ex 19.7 (ควบแน่นไอไฮโดรคาร์บอนเบา 45,000 kg/h ที่ 10 bar ด้วยน้ำหล่อเย็น 30 °C มีท่อ 1,194 ท่อและน้ำไหลสี่ pass) · ชื่อชิ้นส่วนตาม TEMA แบบ AET",
     "en": "Teaching composite: duty, tubes and shell size from Towler & Sinnott Ex 19.7 (45,000 kg/h of light hydrocarbon vapour condensed at 10 bar with cooling water at 30 °C, 1,194 tubes, four passes) · parts named after TEMA, type AET"
    },
    "anchor": {
@@ -706,7 +706,7 @@
     "total": 47
    },
    "thumb": "thumbs/shell-side-condenser.jpg",
-   "bytes": 1078619
+   "bytes": 1213438
   },
   {
    "key": "fermenter",
@@ -722,7 +722,7 @@
     "en": "Stirred Fed-Batch Fermenter"
    },
    "subtitle": {
-    "th": "โมเดลเชิงสอน: การจัดวางตาม Towler & Sinnott Fig. 15.53 ขนาดและเวลาตาม Ex 15.6 (ไรโบฟลาวิน 40 t/y ถัง 25 m³ แจ็กเก็ตไอน้ำ ขดท่อหล่อเย็น 44 รอบ ล้างและฆ่าเชื้อในที่) · สัดส่วนการกวน ซีล และชุดขับตาม Paul et al. (2004)",
+    "th": "โมเดลเชิงสอน: การจัดวางตาม Towler และ Sinnott Fig. 15.53 ขนาดและเวลาตาม Ex 15.6 (ไรโบฟลาวิน 40 t/y ถัง 25 m³ แจ็กเก็ตไอน้ำ ขดท่อหล่อเย็น 44 รอบ ล้างและฆ่าเชื้อในที่) · สัดส่วนการกวน ซีล และชุดขับตาม Paul et al. (2004)",
     "en": "Teaching composite: arrangement after Towler & Sinnott Fig. 15.53; sizes and times from Ex 15.6 (40 t/y of riboflavin, 25 m³ vessels, steam jacket, 44-turn cooling coil, cleaning and sterilization in place) · mixing proportions, seal and drive after Paul et al. (2004)"
    },
    "anchor": {
@@ -738,7 +738,7 @@
     "total": 47
    },
    "thumb": "thumbs/fermenter.jpg",
-   "bytes": 1074981
+   "bytes": 1215079
   },
   {
    "key": "control-valve",
@@ -770,7 +770,7 @@
     "total": 22
    },
    "thumb": "thumbs/control-valve.jpg",
-   "bytes": 1236088
+   "bytes": 1236588
   },
   {
    "key": "decanter-centrifuge",
@@ -802,7 +802,7 @@
     "total": 8
    },
    "thumb": "thumbs/decanter-centrifuge.jpg",
-   "bytes": 1166301
+   "bytes": 1166801
   },
   {
    "key": "pressure-vessel",
@@ -834,7 +834,7 @@
     "total": 49
    },
    "thumb": "thumbs/pressure-vessel.jpg",
-   "bytes": 1225952
+   "bytes": 1226452
   }
  ]
 }

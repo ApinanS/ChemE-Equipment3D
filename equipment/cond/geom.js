@@ -1,6 +1,6 @@
 // Geometry of the horizontal shell-side condenser (TEMA type AET). Real: tube size, length, pitch, count, passes, bundle and shell diameter, baffle spacing and cut (Ex 19.7).
 // Everything else here (thicknesses, flanges, nozzles, heads, saddles, piping, valves) is visual and chosen by the author.
-import { cylX, cylY, ringX, ringY, dishX, at, group, mergeGeometries } from '../../engine/geo.js';
+import { lathe, cylX, cylY, ringX, ringY, dishX, at, group, mergeGeometries } from '../../engine/geo.js';
 import * as M from './model.js';
 const E = M.EX, BK = M.book();
 export const YS = 1.75, RS = BK.d.Ds / 2, TW = 0.012, L = E.L, TS = 0.06, RF = BK.p2.Db / 2 + 0.022, RFL = RS + 0.095;      // shell axis; inside radius; wall; tube length; tubesheet thickness; floating tubesheet radius; flange radius
@@ -42,7 +42,8 @@ export const JOB = TUBES.find(([y, z]) => y > 0.10 && y < 0.13 && z < -0.10 && z
 
 // ---------- shell, heads, covers ----------
 const flange = (T3, x0, x1, ri = RS + TW, ro = RFL) => onAxis(ringX(T3, ri, ro, x0, x1, 64));
-export const shellGeo = T3 => plain([onAxis(ringX(T3, RS, RS + TW, 0, XR, 72)), flange(T3, 0, 0.07), flange(T3, XR - 0.07, XR)]);
+export const shellGeo = T3 => plain([onAxis(ringX(T3, RS + 0.0004, RS + TW, 0, XR, 72)), flange(T3, 0, 0.07), flange(T3, XR - 0.07, XR)]);
+export const boreGeo = T3 => onAxis(lathe(T3, [[XR, RS], [0, RS]], 72));                      // inside surface of the shell, a mesh of its own so that the bore can be measured
 export const shellCoverGeo = T3 => plain([onAxis(ringX(T3, RS, RS + TW, XR, XSC, 72)), flange(T3, XR, XR + 0.07), onAxis(dishX(T3, RS + TW, XSC, XEND - XSC, 1, TW, 72))]);
 export const channelGeo = T3 => plain([onAxis(ringX(T3, RS, RS + TW, XCH, -TS, 72)), flange(T3, -TS - 0.07, -TS), flange(T3, XCH, XCH + 0.07)]);
 export const coverGeo = T3 => onAxis(cylX(T3, RFL, XCV, XCH, 64));
@@ -66,7 +67,7 @@ export function baffleGeo(T3, x, side) {                                  // sid
   s.moveTo(...pts[0]); pts.slice(1).forEach(p => s.lineTo(...p)); s.closePath();
   const g = new T3.ExtrudeGeometry(s, { depth: 0.012, bevelEnabled: false }); g.rotateY(Math.PI / 2); g.translate(x - 0.006, YS, 0); return g;
 }
-export const bafflesGeo = T3 => plain(XB.map((x, i) => baffleGeo(T3, x, i % 2 ? 1 : -1)));       // the first plate leaves its window on the −z side, the next on the +z side
+export const bafflesGeo = T3 => XB.map((x, i) => baffleGeo(T3, x, i % 2 ? 1 : -1));       // the first plate leaves its window on the −z side, the next on the +z side
 // tie rods with spacers: the rods on the +z side hold the plates that cover that side (first and third), the others the second and fourth
 export const TIE = [[0, 0.522], [0, -0.522], [YLANE, 0.478], [YLANE, -0.478], [-YLANE, 0.478], [-YLANE, -0.478]];
 export const tieGeo = T3 => plain(TIE.flatMap(([y, z]) => { const xs = XB.filter((_, i) => (z > 0) === (i % 2 === 0)), end = xs[xs.length - 1];
@@ -101,7 +102,7 @@ export const oneBlind = (T3, k) => { const { x, y, r } = LN[k], R = r + 0.035, d
 export const reliefGeo = T3 => plain([cylY(T3, 0.075, YTOP + 0.18, YTOP + 0.42, 22).translate(XP, 0, 0), cylY(T3, 0.055, YTOP + 0.42, YTOP + 0.74, 20).translate(XP, 0, 0), new T3.SphereGeometry(0.055, 18, 10).translate(XP, YTOP + 0.74, 0),
   tube(T3, [[XP, LN.rel.y, 0], [LN.rel.x, LN.rel.y, 0], [LN.rel.x, LN.rel.y, -0.21]], LN.rel.r + 0.008, 18)]);
 // small connections: [id, x, y, z, direction]; 1 = up, −1 = down, 0 = towards −z
-export const TAPS = [['chTop', XD, YTOP, 0, 1], ['chBot', XD, YBOT, 0, -1], ['condLow', XC, 0.62 - NZ.cond - 0.008, -0.45, -1], ['b_vap', XV, LN.vap.y - NZ.vap - 0.008, (ZV1 + ZV2) / 2, -1], ['b_cond', XC, 0.62 - NZ.cond - 0.008, (ZV1 + ZV2) / 2, -1], ['shellTop', 2.0, YTOP, 0, 1]];
+export const TAPS = [['b_rel', LN.rel.x, LN.rel.y - LN.rel.r - 0.008, -1.22, -1], ['b_vent', XT, LN.vent.y - NZ.vent - 0.008, -1.22, -1], ['chTop', XD, YTOP, 0, 1], ['chBot', XD, YBOT, 0, -1], ['condLow', XC, 0.62 - NZ.cond - 0.008, -0.45, -1], ['b_vap', XV, LN.vap.y - NZ.vap - 0.008, (ZV1 + ZV2) / 2, -1], ['b_cond', XC, 0.62 - NZ.cond - 0.008, (ZV1 + ZV2) / 2, -1], ['shellTop', 2.0, YTOP, 0, 1]];
 export const tapGeo = (T3, [, x, y, z, s]) => ({ pipe: cylY(T3, 0.014, Math.min(y, y + s * 0.13), Math.max(y, y + s * 0.13), 10).translate(x, 0, z), valve: plain([cylY(T3, 0.026, Math.min(y + s * 0.05, y + s * 0.10), Math.max(y + s * 0.05, y + s * 0.10), 12).translate(x, 0, z), boxG(T3, 0.09, 0.012, 0.016, [x, y + s * 0.075, z + 0.03])]),
   cap: cylY(T3, 0.020, Math.min(y + s * 0.13, y + s * 0.155), Math.max(y + s * 0.13, y + s * 0.155), 10).translate(x, 0, z), end: [x, y + s * 0.14, z] });
 export const gaugeGeo = T3 => plain([cylY(T3, 0.010, YTOP, YTOP + 0.16, 8).translate(3.4, 0, 0), cylZ(T3, 0.06, -0.02, 0.02, 3.4, YTOP + 0.21, 24)]);                       // pressure gauge on the shell

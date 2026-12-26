@@ -72,7 +72,7 @@ export function testPoints() {
     ['R6', 'Ex 19.15 Reynolds number', 'Ex 19.15 Reynolds number', d.Rej, 57705, '–', t],
     ['R7', 'Ex 19.15 Jacket coefficient hj', 'Ex 19.15 hj ด้านแจ็กเก็ต', d.hj, 1606, 'W/m²°C', t],
     ['R8', 'Ex 19.15 Friction factor jf (Fig 19.24)', 'Ex 19.15 jf (กราฟ 19.24)', d.jf, 3.2e-3, '–', r],
-    ['R9', 'Ex 19.15 Jacket pressure drop', 'Ex 19.15 ความดันตกในแจ็กเก็ต', d.dP, 1003, 'N/m²', r],
+    ['R9', 'Ex 19.15 Jacket pressure drop', 'Ex 19.15 ความดันลดในแจ็กเก็ต', d.dP, 1003, 'N/m²', r],
     ['R10', 'Ex 19.16 Agitator Reynolds number', 'Ex 19.16 Reynolds number ของใบพัด', d.Rev, 7650, '–', t],
     ['R11', 'Ex 19.16 Prandtl number', 'Ex 19.16 Prandtl number', d.Prv, 530, '–', t],
     ['R12', 'Ex 19.16 Vessel-side coefficient hv', 'Ex 19.16 hv ด้านถัง', d.hv, 1564, 'W/m²°C', t],

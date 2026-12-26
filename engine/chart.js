@@ -4,7 +4,7 @@ export function drawChart(canvas, o) {
   const W = canvas.clientWidth || 320, H = canvas.clientHeight || 220;
   canvas.width = W * dpr; canvas.height = H * dpr;
   const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-  const m = { l: o.ml ?? (ticks(o.y).some(v => fmt(v).length > 3) ? 52 : 44), r: o.y2 ? (ticks(o.y2).some(v => fmt(v).length > 3) ? 54 : 44) : o.mr ?? 12, t: 24, b: 34 };
+  const m = { l: o.ml ?? (ticks(o.y).some(v => fmt(v).length > 5) ? 64 : ticks(o.y).some(v => fmt(v).length > 3) ? 52 : 44), r: o.y2 ? (ticks(o.y2).some(v => fmt(v).length > 5) ? 66 : ticks(o.y2).some(v => fmt(v).length > 3) ? 54 : 44) : o.mr ?? 12, t: 24, b: 34 };
   const pw = W - m.l - m.r, ph = H - m.t - m.b;
   const X = x => m.l + (x - o.x[0]) / (o.x[1] - o.x[0]) * pw;
   const Y = (y, ax = o.y) => m.t + ph - (y - ax[0]) / (ax[1] - ax[0]) * ph;
@@ -25,10 +25,11 @@ export function drawChart(canvas, o) {
     for (const [x, y] of s.pts) { if (y == null || !isFinite(y)) { pen = false; continue; } pen ? g.lineTo(X(x), Y(y, ax)) : g.moveTo(X(x), Y(y, ax)); pen = true; }
     g.stroke(); g.setLineDash([]);
   }
-  for (const p of o.points ?? []) { g.fillStyle = p.color; g.beginPath(); g.arc(X(p.x), Y(p.y, p.axis === 2 ? o.y2 : o.y), p.r ?? 5, 0, 7); g.fill(); if (p.label) { g.fillStyle = '#111827'; g.textAlign = 'left'; g.fillText(p.label, X(p.x) + (p.dx ?? 7), Y(p.y, p.axis === 2 ? o.y2 : o.y) - (p.dy ?? 6)); } }
+  for (const p of o.points ?? []) { g.fillStyle = p.color; g.beginPath(); g.arc(X(p.x), Y(p.y, p.axis === 2 ? o.y2 : o.y), p.r ?? 5, 0, 7); g.fill(); if (p.label) { g.fillStyle = '#111827'; g.textAlign = 'left'; const lw = g.measureText(p.label).width, lx = X(p.x) + (p.dx ?? 7), lx0 = Math.max(m.l + 3, Math.min(lx, m.l + pw - lw - 3)), yv = Y(p.y, p.axis === 2 ? o.y2 : o.y);   // kept inside the plot, so a long marker label is not clipped; a label moved left of its dot goes above it
+    g.fillText(p.label, lx0, yv - (lx0 < lx ? Math.abs(p.dy ?? 6) + 6 : (p.dy ?? 6))); } }
   g.restore();
   let lx = m.l; const ly = 12;   // legend in the top margin, outside the plot
   for (const s of (o.series ?? []).filter(s => s.label)) { g.strokeStyle = s.color; g.lineWidth = 2; g.setLineDash(s.dash ?? []); g.beginPath(); g.moveTo(lx, ly - 4); g.lineTo(lx + 18, ly - 4); g.stroke(); g.setLineDash([]); g.fillStyle = '#111827'; g.textAlign = 'left'; g.fillText(s.label, lx + 22, ly); lx += 30 + g.measureText(s.label).width; }
 }
 function ticks([a, b]) { const span = b - a, step = Math.pow(10, Math.floor(Math.log10(span / 5))); const k = [1, 2, 5, 10].find(k => span / (k * step) <= 7) * step; const out = []; for (let v = Math.ceil(a / k) * k; v <= b + 1e-9; v += k) out.push(+v.toFixed(6)); return out; }
-function fmt(v) { return Math.abs(v) >= 100 ? v.toFixed(0) : +v.toFixed(2) + ''; }
+function fmt(v) { return Math.abs(v) >= 1000 ? v.toLocaleString('en-US', { maximumFractionDigits: 0 }) : Math.abs(v) >= 100 ? v.toFixed(0) : +v.toFixed(2) + ''; }   // thousands separated, like the point labels

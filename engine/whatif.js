@@ -12,7 +12,7 @@ export function createWhatIf({ spec, S, stage, api, L, lang }) {
   const mk = c => { const e = document.createElement('div'); e.className = c; e.style.display = 'none'; stage.appendChild(e); return e; };
   const tag = [mk('eq-view'), mk('eq-view')], divi = mk('eq-divider');
   const groupOf = id => W.groups.find(g => g.cases.some(c => c.id === id)), caseOf = id => groupOf(id).cases.find(c => c.id === id);
-  const fmt = k => k.value == null ? '—' : k.value.toFixed(k.digits ?? 1) + (k.unit ? ' ' + k.unit : '');
+  const fmt = k => k.value == null ? '—' : k.value.toLocaleString('en-US', { minimumFractionDigits: k.digits ?? 1, maximumFractionDigits: k.digits ?? 1 }) + (k.unit ? ' ' + k.unit : '');   // thousands separated, as the prose writes them
   const state = i => W.solve(i ? B : A), comparing = () => S.mode === 'whatif' && !!B;
   function refit() { const a = api(); a.resize(); a.frame({ keepDir: true }); }
   function set(a, b) { const was = comparing(); A = a; B = b && b !== a && groupOf(b) === groupOf(a) ? b : null; api().rerenderPanel(); if (was !== comparing()) refit(); tags(); }

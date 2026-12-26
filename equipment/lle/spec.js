@@ -4,6 +4,7 @@
 import * as M from './model.js';
 import * as G from './geom.js';
 import { fieldSteps, faults as mkFaults, quiz, NUM, TW, TR, TL, PE, CO, NI, NF, OS, KI } from './text.js';
+import { about, whatIf, proportions, CASES } from './about.js';
 import { mat } from '../../engine/geo.js';
 
 const { at, group, YS, YB, RS, DS, LS, XM, RM, YM, HM, YT, YI, ZN, V, B, BL, DR, SW, DROP, RD, RP, XF, XE2, XR1, ZR1, XH, YL, XL, XD, Z1, DRUM } = G;
@@ -25,16 +26,17 @@ function mats(T3) {
 const LIVE = { step: -1, fault: null, perf: null, t: 6.5, t0: 0 };
 const hide = o => { o.visible = false; return o; };
 
+const nm = (o, name) => { o.name = name; return o; };                                     // named meshes are what the real proportions are measured on
 const parts = [
   { id: 'mixer', tag: '1', name: T('ถังผสม (mixer)', 'Mixer'), explode: [-0.55, 0, 0],
     func: T('ตีของเหลวสองชนิดเข้าด้วยกันจน acetone ย้ายจากน้ำเข้า TCE ได้เกือบถึงสมดุล ของเหลวเข้าที่ก้นและออกด้านบน ถังเดินแบบเต็มถัง จึงไม่มีผิวก๊าซและไม่เกิดน้ำวน ที่อัตราไหล 3.3 L/s ของเหลวอยู่ในถังราว 30 s', 'Beats the two liquids together until acetone has passed from the water into the TCE, close to equilibrium. The liquids enter at the bottom and leave near the top. The vessel runs full, so there is no gas surface and no vortex. At 3.3 L/s the liquids stay about 30 s.'), funcRef: same(TR + 'pp. 521, 525–526; ' + PE + 'pp. 15-86, 15-87'),
     note: T('โจทย์เรียกถังนี้ว่ามี baffle แต่ใช้สมการของถังไม่มี baffle ที่เดินเต็มถัง แบบจำลองจึงวาดแบบไม่มี baffle ตามสมการ', 'The illustration calls the vessel baffled but uses the equations of an unbaffled vessel that runs full. The model is drawn without baffles, as in the equations.'),
     dimRef: T('0.5 × 0.5 m จาก ' + TR + 'p. 525 ความหนา หน้าแปลน และขาเป็นเชิงภาพ', '0.5 × 0.5 m from ' + TR + 'p. 525; wall, flanges and legs are visual'),
-    build: T3 => { const m = mats(T3); LIVE.mixf = hide(at(T3, G.mixFace(T3), m.mixl, [0, 0, -0.004])); return group(T3, at(T3, G.mixGeo(T3), m.mix), at(T3, G.lidGeo(T3), m.lid)); } },
+    build: T3 => { const m = mats(T3); LIVE.mixf = hide(at(T3, G.mixFace(T3), m.mixl, [0, 0, -0.004])); return group(T3, nm(at(T3, G.mixWall(T3), m.mix), 'wall'), at(T3, G.mixGeo(T3), m.mix), at(T3, G.lidGeo(T3), m.lid)); } },
   { id: 'impeller', tag: '2', name: T('ใบกวน disk turbine หกใบ', 'Six-blade disk turbine'), explode: [-0.55, 0.75, 0], noCut: true,
     func: T(`ใบแบนหกใบบนจานตีของเหลวให้เป็นหยด ขนาด 0.15 m คือ 0.30 เท่าของถัง อยู่ในช่วงปกติ 0.25–0.33 ที่ 800 รอบ/นาที ใช้กำลัง ${num(L0.mx.P)} W และได้หยดราว ${f2(L0.mx.dp * 1e3)} mm ในกรณี benzoic acid ของตำรา`, `Six flat blades on a disk break the liquid into drops. Its 0.15 m are 0.30 of the vessel, inside the usual 0.25–0.33. At 800 r/min it takes ${num(L0.mx.P)} W and makes drops of about ${f2(L0.mx.dp * 1e3)} mm in the benzoic acid case of the book.`), funcRef: same(TR + 'pp. 521, 523, 525–526'),
     dimRef: T('เส้นผ่านศูนย์กลางและตำแหน่งกลางถังจาก ' + TR + 'p. 525 สัดส่วนใบและเพลาเป็นเชิงภาพ', 'Diameter and central position from ' + TR + 'p. 525; blade proportions and shaft are visual'),
-    build: T3 => { LIVE.rot = group(T3, at(T3, G.rotorGeo(T3), mats(T3).rotor)); LIVE.rot.position.set(XM, 0, 0); return group(T3, LIVE.rot); } },
+    build: T3 => { const m = mats(T3); LIVE.rot = group(T3, at(T3, G.rotorGeo(T3), m.rotor), nm(at(T3, G.bladeGeo(T3), m.rotor), 'b1')); LIVE.rot.position.set(XM, 0, 0); G.SPIN.o = LIVE.rot; return group(T3, LIVE.rot); } },
   { id: 'drive', tag: '3', name: T('มอเตอร์และซีลเพลา', 'Motor and shaft seal'), explode: [-0.55, 1.25, 0], noCut: true,
     func: T('หมุนใบกวนและกันไอไม่ให้รั่วที่เพลา ควรปรับความเร็วได้ เพราะความเร็วที่ดีที่สุดต้องหาจากของเหลวจริง เร็วไปได้หยดเล็กที่ไม่แยกชั้น ช้าไปถ่ายโอนได้ไม่พอ', 'Turns the impeller and keeps vapour from leaking at the shaft. Its speed should be adjustable, because the best speed has to be found with the real liquids: too fast gives fine drops that do not separate, too slow transfers too little.'), funcRef: au(PE + 'pp. 15-86, 15-89', 'ซีลเพลาจัดโดยผู้จัดทำ', 'shaft seal by the author'), dimRef: VIS,
     build: T3 => at(T3, G.driveGeo(T3), mats(T3).drive) },
@@ -47,7 +49,7 @@ const parts = [
   { id: 'settler', tag: '6', name: T('ถังแยก (settler)', 'Settler'), explode: [0.30, 0, -0.55],
     func: T(`ถังนอนที่ให้หยดตกและรวมตัวเป็นชั้น ขนาด ${f2(DS)} × ${f2(LS)} m คำนวณจากอัตราไหลของถังผสมด้วย Eq. (10.72) ซึ่งให้ความยาวสี่เท่าของเส้นผ่านศูนย์กลาง ตำราเตือนว่าวิธีออกแบบถังแยกทุกวิธียังไม่น่าเชื่อถือนัก จึงเป็นเพียงค่าเริ่มต้น`, `A horizontal vessel in which the drops fall and join a layer. Its ${f2(DS)} × ${f2(LS)} m come from the flow of the mixer by Eq. (10.72), with a length of four diameters. The book warns that no method for sizing settlers is very reliable, so this is only a first estimate.`), funcRef: same(TR + 'pp. 527–528, Eq. (10.72)'),
     dimRef: T('เส้นผ่านศูนย์กลางและความยาวคำนวณ ความหนา ปลาย และฐานรองเป็นเชิงภาพ', 'Diameter and length calculated; wall, ends and saddles are visual'),
-    build: T3 => at(T3, G.shellGeo(T3), mats(T3).shell) },
+    build: T3 => { const m = mats(T3); return group(T3, nm(at(T3, G.shellBore(T3), m.shell), 'bore'), at(T3, G.shellGeo(T3), m.shell)); } },
   { id: 'baffle', tag: '7', name: T('แผงกั้นซี่รั้ว (picket fence)', 'Picket-fence baffle'), explode: [0, 0.75, 0.45], noCut: true,
     func: T('ซี่ตั้งเรียงกันทำให้ของผสมที่เข้ามาช้าลงและกระจายทั่วหน้าตัด ชั้นที่แยกแล้วจึงไม่ถูกรบกวน', 'Upright bars slow the entering mixture and spread it over the cross-section, so that the settled layers are not disturbed.'), funcRef: same(TR + 'p. 527, Fig. 10.40'), dimRef: VIS,
     build: T3 => at(T3, G.baffleGeo(T3), mats(T3).baffle) },
@@ -374,6 +376,7 @@ export default {
   parts, fieldSteps, faults, quiz, flowPaths: PATHS, particleR: 0.013, onStep, onFrame, init(api) { const css = document.createElement('style'); css.textContent = '.eq-head{background:rgba(243,244,246,.80);border-radius:8px;box-shadow:0 0 0 6px rgba(243,244,246,.80)} .eq-badge,table.eq-nw td:last-child{white-space:nowrap} .eq-ctl output{white-space:nowrap} table.eq-nw td:first-child{white-space:normal} table.eq-mini{border-collapse:collapse;width:100%;font-size:11.5px;font-variant-numeric:tabular-nums} .eq-mini th,.eq-mini td{border-bottom:1px solid #e5e7eb;padding:3px 3px;text-align:right;white-space:nowrap} .eq-mini th{font-weight:600;vertical-align:bottom} .eq-mini td:first-child,.eq-mini th:first-child{text-align:left}'; document.head.appendChild(css); api.scene.traverse(o => { if (o.isDirectionalLight && o.castShadow) o.shadow.normalBias = 0.03; }); onFrame(api, 0); api.ui.exitMode(); api.controls.addEventListener('start', () => { fly = null; LIVE.refit = 0; }); },
   lotoAt: [...[-0.17, 0, 0.17].map(d => [SW[0] + d, SW[1] - 0.13, SW[2] + 0.10, 'switch']), ...VK.map(k => [V[k].p[0] + 0.02, V[k].p[1] - 0.09, V[k].p[2] + 0.20, 'valves']), ...B.map(b => [b.p[0] + (b.a === 'y' ? 0.09 : 0.02), b.p[1] - (b.a === 'y' ? 0.0 : 0.08), b.p[2] + 0.14, 'blinds'])], lotoScale: 0.75,
   perf: { render: perfRender, onClose }, testPoints: M.testPoints, capColor: 0x64748b,
+  about, proportions, whatIf: { ...whatIf, toPerf: id => { Object.assign(P, DEF, CASES[id], { tab: 'live' }); } },
   viewDir: [-0.42, 0.42, 1.0], get viewDist() { return typeof window !== 'undefined' && window.innerWidth < window.innerHeight ? 0.80 : 0.62; },
   refs: [
     '<b>โมเดลนี้เป็นโมเดลเชิงสอน / This is a teaching composite</b>: feed, solvent and target from Towler &amp; Sinnott Ex 17.10; mixer from Treybal Illustration 10.7, which is worked for benzoic acid, water and toluene; settler sized with Treybal Eq. (10.72) for the flow of that mixer. Ex 17.10 gives no flow and no equipment size, so the two are joined by the author. Wall, heads, drive, pipes, pumps, valves, blinds, drains, switches, drum, header and all positions are the author’s arrangement. Drops, colours and the shape of the dispersion band are not to scale. The settlers of stages 2 to 6 are drawn as large as the first; the Live tab shows that they could be smaller. No viscosity or interfacial tension of the acetone system was found, so the mixer part stays with benzoic acid. Left out: a recycle of settled liquid to the mixer, recovery of the solvent and the instruments of a real plant.',
